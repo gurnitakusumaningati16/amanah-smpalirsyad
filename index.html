@@ -1665,8 +1665,7 @@ _Bagian Keuangan SMP Al-Irsyad Surabaya_`;
         `Tanggal: ${tglSurat}`,
         `Ditandatangani oleh: ${kepsekName} (Kepala Sekolah)`,
         `Siswa: ${s.Nama_Siswa} (${s.Kelas} / NIS ${s.NIS})`
-      ].join('
-');
+      ].join('\n');
       const qrImageSrc = generateQrDataUrl(qrText);
 
       document.getElementById('printableLetterArea').innerHTML = `
@@ -1989,8 +1988,7 @@ _Bagian Keuangan SMP Al-Irsyad Surabaya_`;
         'Tanggal,No_VA,Nama_Siswa,Nominal,Referensi',
         '2026-12-14 08:15:00,887100821126001,Abdul Kadir BaAgil,1070000,VA-MUAMALAT-8821',
         '2026-12-14 09:42:00,887100821126002,Abdullah Khalid Alamudi,2140000,VA-MUAMALAT-8822'
-      ].join('
-');
+      ].join('\n');
       document.getElementById('csvRawTextarea').value = sample;
       parseCsvMuamalatPreview();
     }
@@ -2018,9 +2016,7 @@ _Bagian Keuangan SMP Al-Irsyad Surabaya_`;
         return;
       }
 
-      const lines = raw.split(/
-?
-/).filter(l => l.trim() !== '');
+      const lines = raw.split(/\r?\n/).filter(l => l.trim() !== '');
       const records = [];
 
       lines.forEach((line, index) => {
@@ -2242,7 +2238,7 @@ _Bagian Keuangan SMP Al-Irsyad Surabaya_`;
     }
 
     function escapeHtml(str) {
-      return String(str || '').replace(/'/g, "\'").replace(/"/g, '&quot;');
+      return String(str || '').replace(/'/g, "\\'").replace(/"/g, '&quot;');
     }
 
     function closeModal(id) {
