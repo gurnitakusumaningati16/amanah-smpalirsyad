@@ -1330,7 +1330,7 @@
                 <a href="${cardUrl}" target="_blank" class="text-[10px] font-mono font-bold text-emeraldDeep-700 hover:underline bg-emeraldDeep-50 px-1.5 py-0.5 rounded border border-emeraldDeep-200">
                   📱 ${s.Token_Kartu}
                 </a>
-                <button onclick="copyToClipboard('${cardUrl}', 'Link Kartu Digital ${s.Nama_Siswa} disalin!')" title="Salin Link Kartu Wali Murid" class="text-[10px] text-slate-500 hover:text-emeraldDeep-900 font-semibold">
+                <button onclick="copyToClipboard('${cardUrl}', 'Link Kartu Digital ${escapeHtml(s.Nama_Siswa)} disalin!')" title="Salin Link Kartu Wali Murid" class="text-[10px] text-slate-500 hover:text-emeraldDeep-900 font-semibold">
                   Salin Link
                 </button>
               </div>
