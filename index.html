@@ -55,7 +55,6 @@
     .tabular-nums {
       font-variant-numeric: tabular-nums;
     }
-    /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #F1F5F9; }
     ::-webkit-scrollbar-thumb { background: #94A3B8; border-radius: 9999px; }
@@ -70,7 +69,7 @@
 </head>
 <body class="min-h-screen flex flex-col font-sans antialiased selection:bg-emeraldDeep-100 selection:text-emeraldDeep-900">
 
-  <!-- TOAST NOTIFICATION CONTAINER (Pengganti alert()) -->
+  <!-- TOAST NOTIFICATION CONTAINER -->
   <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
   <!-- ======================================================================= -->
@@ -78,14 +77,16 @@
   <!-- ======================================================================= -->
   <div id="parentCardShell" class="hidden min-h-screen bg-gradient-to-b from-emeraldDeep-950 via-emeraldDeep-900 to-sandBg flex-col items-center py-6 px-4">
     <div class="w-full max-w-md space-y-4">
-      <!-- Header Sekolah -->
-      <div class="text-center text-white space-y-1 pb-2">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-[11px] font-semibold tracking-wider uppercase text-emerald-200">
-          <span>🕌</span>
+      <!-- Header Sekolah dengan Logo Resmi -->
+      <div class="text-center text-white space-y-1.5 pb-2">
+        <div class="w-16 h-16 rounded-2xl bg-white p-1.5 shadow-lg mx-auto flex items-center justify-center overflow-hidden">
+          <img src="./logo-spelsyad.png" alt="Logo SMP Al-Irsyad Surabaya" onerror="handleLogoFallback(this, 'YPAS')" class="w-full h-full object-contain" />
+        </div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-[11px] font-semibold tracking-wider uppercase text-emerald-200 mt-1">
           <span>Kartu Kendali Digital AMANAH</span>
         </div>
-        <h1 class="text-xl font-extrabold tracking-tight pt-1">SMP Al-Irsyad Surabaya</h1>
-        <p class="text-xs text-emerald-200/80">Aplikasi Manajemen dan Administrasi Keuangan Sekolah</p>
+        <h1 class="text-xl font-extrabold tracking-tight">SMP Al-Irsyad Surabaya</h1>
+        <p class="text-xs text-emerald-200/80">Aplikasi Manajemen Administrasi dan Keuangan Sekolah</p>
       </div>
 
       <!-- Kontainer Kartu Siswa -->
@@ -110,12 +111,12 @@
   <div id="staffLoginShell" class="hidden min-h-screen bg-gradient-to-br from-emeraldDeep-950 via-emeraldDeep-900 to-emeraldDeep-800 flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl overflow-hidden border border-white/10">
       <div class="bg-emeraldDeep-900 text-white p-7 text-center relative overflow-hidden">
-        <div class="w-14 h-14 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center mx-auto mb-3 shadow-inner text-2xl">
-          🏛️
+        <div class="w-20 h-20 rounded-2xl bg-white p-2 flex items-center justify-center mx-auto mb-3 shadow-lg overflow-hidden">
+          <img src="./logo-spelsyad.png" alt="Logo SMP Al-Irsyad Surabaya" onerror="handleLogoFallback(this, 'YPAS')" class="w-full h-full object-contain" />
         </div>
-        <span class="text-[11px] font-bold uppercase tracking-widest text-warmGold-500">Aplikasi Manajemen Administrasi dan Keuangan Sekolah</span>
+        <span class="text-[11px] font-bold uppercase tracking-widest text-warmGold-500 block">Aplikasi Manajemen Administrasi & Keuangan</span>
         <h1 class="text-2xl font-extrabold tracking-tight mt-0.5">AMANAH</h1>
-        <p class="text-xs text-emerald-200 mt-1">SMP Al-Irsyad Surabaya • Berintegritas dan Berprestasi</p>
+        <p class="text-xs text-emerald-200 mt-1">SMP Al-Irsyad Surabaya • Terakreditasi A</p>
       </div>
 
       <div class="p-6 sm:p-8 space-y-5">
@@ -140,7 +141,7 @@
             <button type="button" onclick="quickLogin('ADMIN', 'ALL', 'Admin Keuangan')" class="w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-200 hover:border-emeraldDeep-700 hover:bg-emeraldDeep-50/50 transition flex items-center justify-between group">
               <div>
                 <div class="text-xs font-bold text-slate-800 group-hover:text-emeraldDeep-900">Admin Keuangan (Akses Penuh)</div>
-                <div class="text-[11px] text-slate-500">Kelola 11 kelas, verifikasi transfer, blast WA & PDF</div>
+                <div class="text-[11px] text-slate-500">Kelola 11 kelas, upload CSV Muamalat, blast WA & PDF</div>
               </div>
               <span class="text-xs font-bold text-emeraldDeep-700">Masuk →</span>
             </button>
@@ -183,14 +184,14 @@
   <!-- VIEW C: DASHBOARD UTAMA STAF (ADMIN / KEPALA SEKOLAH / WALI KELAS)      -->
   <!-- ======================================================================= -->
   <div id="dashboardShell" class="hidden flex-1 flex flex-col">
-    <!-- Top Navbar -->
+    <!-- Top Navbar dengan Logo Resmi -->
     <header class="bg-emeraldDeep-900 text-white shadow-md sticky top-0 z-30 border-b border-emeraldDeep-800">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-wrap items-center justify-between py-3.5 gap-3">
-          <!-- Brand -->
+          <!-- Brand + Logo Sekolah -->
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-emeraldDeep-800 border border-emeraldDeep-700 flex items-center justify-center text-lg shadow-inner shrink-0">
-              🕌
+            <div class="w-11 h-11 rounded-xl bg-white p-1 flex items-center justify-center shadow-md shrink-0 overflow-hidden">
+              <img src="./logo-spelsyad.png" alt="Logo SMP Al-Irsyad" onerror="handleLogoFallback(this, 'YPAS')" class="w-full h-full object-contain" />
             </div>
             <div>
               <div class="flex items-center gap-2">
@@ -228,7 +229,7 @@
             👨‍🎓 Data Siswa & Penagihan
           </button>
           <button onclick="switchTab('transaksi')" id="tab-transaksi" class="tab-btn px-4 py-2.5 rounded-t-xl border-b-2 border-transparent text-emerald-100 hover:bg-emeraldDeep-800 whitespace-nowrap transition flex items-center gap-1.5">
-            <span>💳 Verifikasi Pembayaran</span>
+            <span>💳 Verifikasi & CSV Muamalat</span>
             <span id="pendingTrxBadge" class="bg-warmGold-500 text-emeraldDeep-950 text-[10px] font-extrabold px-1.5 py-0.5 rounded-full">0</span>
           </button>
           <button onclick="switchTab('logwa')" id="tab-logwa" class="tab-btn px-4 py-2.5 rounded-t-xl border-b-2 border-transparent text-emerald-100 hover:bg-emeraldDeep-800 whitespace-nowrap transition">
@@ -245,7 +246,6 @@
       <!-- TAB 1: RINGKASAN & GRAFIK (EXECUTIVE OVERVIEW)                      -->
       <!-- =================================================================== -->
       <section id="view-ringkasan" class="space-y-6">
-        <!-- 4 KPI Cards -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
             <div class="flex items-center justify-between">
@@ -284,7 +284,6 @@
           </div>
         </div>
 
-        <!-- Grafik Batang Bertumpuk & Ringkasan Rasio -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div class="lg:col-span-2 bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
             <div class="mb-4">
@@ -334,7 +333,6 @@
           </div>
         </div>
 
-        <!-- Tabel Rekapitulasi Per Kelas -->
         <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
           <div class="px-5 py-4 border-b border-slate-200 bg-slate-50/70 flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -366,10 +364,8 @@
       <!-- TAB 2: DATA SISWA & PENAGIHAN (BILLING & ACTIONS)                   -->
       <!-- =================================================================== -->
       <section id="view-siswa" class="hidden space-y-4">
-        <!-- Toolbar Filter & Aksi Massal -->
         <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs space-y-3">
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-            <!-- Pencarian & Filter Kelas -->
             <div class="flex flex-wrap items-center gap-2.5 flex-1">
               <div class="relative flex-1 min-w-[220px]">
                 <input type="text" id="searchInput" oninput="renderStudentTable()" placeholder="Cari Nama Siswa, NIS, Token, atau No VA..." class="w-full text-xs sm:text-sm pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:border-emeraldDeep-700" />
@@ -392,7 +388,6 @@
               </select>
             </div>
 
-            <!-- Tombol Aksi Admin & Blast Massal -->
             <div class="flex flex-wrap items-center gap-2">
               <button onclick="triggerBulkBlast('H-5')" id="btnBulkH5" class="px-3.5 py-2.5 rounded-xl bg-emeraldDeep-50 hover:bg-emeraldDeep-100 text-emeraldDeep-900 border border-emeraldDeep-200 text-xs font-bold transition">
                 📣 Blast WA H-5
@@ -406,7 +401,6 @@
             </div>
           </div>
 
-          <!-- Filter Pills Status -->
           <div class="flex flex-wrap items-center gap-2 pt-1 border-t border-slate-100">
             <span class="text-[11px] font-bold text-slate-400 uppercase mr-1">Filter Status:</span>
             <button onclick="setQuickFilter('ALL')" id="pill-ALL" class="filter-pill px-3 py-1.5 rounded-full text-xs font-bold bg-emeraldDeep-900 text-white transition">Semua Siswa</button>
@@ -416,13 +410,11 @@
           </div>
         </div>
 
-        <!-- Info Jumlah Baris -->
         <div class="flex flex-wrap items-center justify-between text-xs text-slate-500 px-1 gap-2">
           <span id="tableResultCount">Menampilkan 0 siswa</span>
           <span>Gunakan tombol <strong>WA H-5 / H+7</strong> untuk penagihan santun, atau <strong>Surat PDF</strong> untuk tunggakan ≥ 2 bulan.</span>
         </div>
 
-        <!-- Tabel Utama Siswa -->
         <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
@@ -447,13 +439,18 @@
       </section>
 
       <!-- =================================================================== -->
-      <!-- TAB 3: VERIFIKASI PEMBAYARAN (TRANSAKSI)                            -->
+      <!-- TAB 3: VERIFIKASI PEMBAYARAN & UPLOAD CSV BANK MUAMALAT             -->
       <!-- =================================================================== -->
       <section id="view-transaksi" class="hidden space-y-4">
         <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h3 class="text-base font-bold text-emeraldDeep-900">Verifikasi Pembayaran & Rekonsiliasi Mutasi</h3>
-            <p class="text-xs text-slate-500 mt-0.5">Konfirmasi transfer mandiri dari Kartu Digital Wali Murid masuk otomatis ke tabel ini. Klik <strong>Verifikasi</strong> untuk memotong tagihan siswa di Google Sheets.</p>
+            <h3 class="text-base font-bold text-emeraldDeep-900">Verifikasi Pembayaran & Rekonsiliasi Mutasi VA Bank Muamalat</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Unggah laporan mutasi <strong>CSV Bank Muamalat</strong> untuk mencocokkan pembayaran secara massal atau verifikasi konfirmasi transfer dari Kartu Digital Wali Murid.</p>
+          </div>
+          <div id="adminCsvButtonWrap">
+            <button onclick="openCsvMuamalatModal()" class="px-4 py-2.5 rounded-xl bg-emeraldDeep-900 hover:bg-emeraldDeep-800 text-white text-xs font-bold shadow-sm transition flex items-center gap-2">
+              <span>📂 Upload CSV Bank Muamalat</span>
+            </button>
           </div>
         </div>
 
@@ -466,7 +463,7 @@
                   <th class="py-3 px-4 font-bold">Siswa & NIS</th>
                   <th class="py-3 px-4 font-bold text-right">Nominal</th>
                   <th class="py-3 px-4 font-bold">Metode</th>
-                  <th class="py-3 px-4 font-bold">Bukti / Catatan</th>
+                  <th class="py-3 px-4 font-bold">Bukti / Referensi</th>
                   <th class="py-3 px-4 font-bold text-center">Status</th>
                   <th class="py-3 px-4 font-bold text-center">Tindakan Admin</th>
                 </tr>
@@ -560,29 +557,35 @@
   </div>
 
   <!-- ======================================================================= -->
-  <!-- MODAL 2: GENERATOR SURAT PANGGILAN RESMI PDF (>= 2 BULAN)               -->
+  <!-- MODAL 2: GENERATOR SURAT PANGGILAN RESMI PDF (KOP YPAS & NO SURAT)      -->
   <!-- ======================================================================= -->
   <div id="pdfModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-3xl w-full shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[92vh]">
       <div class="bg-rose-800 text-white px-6 py-4 flex items-center justify-between shrink-0">
         <div>
           <h3 class="font-bold text-base">📄 Surat Panggilan Resmi Orang Tua / Wali Murid</h3>
-          <p class="text-xs text-rose-100">Khusus keterlambatan administrasi ≥ 2 bulan atau tunggakan lintas tahun</p>
+          <p class="text-xs text-rose-100">Kop Surat Resmi YPAS — SMP Al-Irsyad Surabaya (Terakreditasi A)</p>
         </div>
         <button onclick="closeModal('pdfModal')" class="text-rose-200 hover:text-white text-xl font-bold">&times;</button>
       </div>
 
-      <!-- Kontrol Jadwal Pertemuan -->
-      <div class="bg-slate-50 px-6 py-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 shrink-0">
-        <div class="flex-1 min-w-[240px]">
-          <label class="block text-[11px] font-bold text-slate-600 mb-1">Jadwal Undangan Pertemuan di Sekolah:</label>
-          <input type="text" id="pdfScheduleInput" oninput="updatePdfLetterPreview()" value="Senin, 21 Desember 2026 Pukul 09.00 WIB" class="w-full text-xs px-3 py-2 rounded-xl border border-slate-300 bg-white font-semibold" />
+      <!-- Kontrol Nomor Surat & Jadwal Pertemuan -->
+      <div class="bg-slate-50 px-6 py-3.5 border-b border-slate-200 space-y-3 shrink-0">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">Nomor Surat Resmi (Dapat Diedit):</label>
+            <input type="text" id="pdfNoSuratInput" oninput="updatePdfLetterPreview()" placeholder="Contoh: 421.3/015/SMP-AI/XII/2026" class="w-full text-xs px-3 py-2 rounded-xl border border-slate-300 bg-white font-mono font-semibold text-slate-800 focus:outline-none focus:border-rose-700" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">Jadwal Undangan Pertemuan di Sekolah:</label>
+            <input type="text" id="pdfScheduleInput" oninput="updatePdfLetterPreview()" value="Senin, 21 Desember 2026 Pukul 09.00 WIB" class="w-full text-xs px-3 py-2 rounded-xl border border-slate-300 bg-white font-semibold text-slate-800 focus:outline-none focus:border-rose-700" />
+          </div>
         </div>
-        <div class="flex flex-wrap items-center gap-2 pt-4 sm:pt-0">
-          <button onclick="downloadClientPDF()" class="px-4 py-2.5 rounded-xl bg-rose-700 hover:bg-rose-800 text-white text-xs font-bold shadow transition flex items-center gap-1.5">
+        <div class="flex flex-wrap items-center justify-end gap-2">
+          <button onclick="downloadClientPDF()" class="px-4 py-2 rounded-xl bg-rose-700 hover:bg-rose-800 text-white text-xs font-bold shadow transition flex items-center gap-1.5">
             <span>⬇️ Unduh PDF Langsung</span>
           </button>
-          <button onclick="generateServerDrivePDF()" id="btnServerPdf" class="px-4 py-2.5 rounded-xl bg-emeraldDeep-900 hover:bg-emeraldDeep-800 text-white text-xs font-bold shadow transition flex items-center gap-1.5">
+          <button onclick="generateServerDrivePDF()" id="btnServerPdf" class="px-4 py-2 rounded-xl bg-emeraldDeep-900 hover:bg-emeraldDeep-800 text-white text-xs font-bold shadow transition flex items-center gap-1.5">
             <span>☁️ Simpan PDF ke Google Drive</span>
           </button>
         </div>
@@ -590,7 +593,7 @@
 
       <!-- Area Pratinjau Surat Berkops Resmi (A4 Print Style) -->
       <div class="p-6 overflow-y-auto bg-slate-200/70 flex-1">
-        <div id="printableLetterArea" class="bg-white mx-auto shadow-md p-8 sm:p-10 max-w-[210mm] text-black" style="font-family: 'Times New Roman', Times, serif; font-size: 11.5pt; line-height: 1.5;">
+        <div id="printableLetterArea" class="bg-white mx-auto shadow-md p-8 sm:p-10 max-w-[210mm] text-black" style="font-family: 'Times New Roman', Times, serif; font-size: 11.5pt; line-height: 1.45;">
           <!-- Diisi dinamis oleh JS -->
         </div>
       </div>
@@ -598,7 +601,7 @@
   </div>
 
   <!-- ======================================================================= -->
-  <!-- MODAL 3: TAMBAH SISWA MUTASI / EDIT CATATAN WALI KELAS                  -->
+  <!-- MODAL 3: TAMBAH SISWA MUTASI                                            -->
   <!-- ======================================================================= -->
   <div id="siswaModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden">
@@ -607,7 +610,6 @@
         <button onclick="closeModal('siswaModal')" class="text-emerald-200 hover:text-white text-xl font-bold">&times;</button>
       </div>
 
-      <!-- Form Tambah Siswa Baru (Admin) -->
       <form id="addSiswaForm" onsubmit="submitAddSiswa(event)" class="p-6 space-y-4 text-xs max-h-[82vh] overflow-y-auto">
         <div class="grid grid-cols-2 gap-3">
           <div>
@@ -698,7 +700,7 @@
   </div>
 
   <!-- ======================================================================= -->
-  <!-- MODAL 4: EDIT CATATAN WALI KELAS & PREVIEW KARTU WALI                   -->
+  <!-- MODAL 4: EDIT CATATAN WALI KELAS                                        -->
   <!-- ======================================================================= -->
   <div id="catatanModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
@@ -722,15 +724,75 @@
   </div>
 
   <!-- ======================================================================= -->
+  <!-- MODAL 5: UPLOAD CSV MUTASI VA BANK MUAMALAT                           -->
+  <!-- ======================================================================= -->
+  <div id="csvMuamalatModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[90vh]">
+      <div class="bg-emeraldDeep-900 text-white px-6 py-4 flex items-center justify-between shrink-0">
+        <div>
+          <h3 class="font-bold text-base">📂 Upload & Rekonsiliasi CSV Bank Muamalat</h3>
+          <p class="text-xs text-emerald-200">Otomatis mencocokkan Nomor VA Muamalat & memotong tagihan siswa</p>
+        </div>
+        <button onclick="closeModal('csvMuamalatModal')" class="text-emerald-200 hover:text-white text-xl font-bold">&times;</button>
+      </div>
+
+      <div class="p-6 space-y-4 text-xs overflow-y-auto flex-1">
+        <!-- Upload File CSV -->
+        <div class="p-4 rounded-xl bg-emeraldDeep-50 border border-dashed border-emeraldDeep-400 space-y-2">
+          <label class="block font-bold text-emeraldDeep-900">1. Pilih File CSV Laporan Mutasi VA Bank Muamalat (.csv):</label>
+          <input type="file" id="csvFileInput" accept=".csv,.txt" onchange="handleCsvFileUpload(event)" class="block w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-emeraldDeep-900 file:text-white hover:file:bg-emeraldDeep-800 cursor-pointer" />
+          <p class="text-[11px] text-slate-500">Mendukung pemisah koma (<code>,</code>) maupun titik koma (<code>;</code>). Sistem otomatis mendeteksi kolom <strong>Nomor VA</strong> dan <strong>Nominal Pembayaran</strong>.</p>
+        </div>
+
+        <!-- Atau Tempel Teks CSV -->
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="font-bold text-slate-700">2. Isi Data CSV (Dapat diedit atau tempel langsung dari Excel/CSV):</label>
+            <button type="button" onclick="loadSampleCsvMuamalat()" class="text-[11px] font-bold text-emeraldDeep-700 hover:underline">Isi Contoh Format CSV</button>
+          </div>
+          <textarea id="csvRawTextarea" rows="5" oninput="parseCsvMuamalatPreview()" placeholder="Tanggal,No_VA,Nama_Pengirim,Nominal,Referensi&#10;2026-12-14 08:30:00,887100821126001,Abdul Kadir Ba'Agil,1070000,TRF-MUAMALAT-001" class="w-full border border-slate-300 rounded-xl p-3 font-mono text-[11px] bg-slate-50 focus:bg-white focus:outline-none focus:border-emeraldDeep-700"></textarea>
+        </div>
+
+        <!-- Pratinjau Pencocokan Data -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-slate-800">3. Pratinjau Hasil Pencocokan VA Siswa:</span>
+            <span id="csvMatchSummary" class="text-[11px] font-bold text-emeraldDeep-800">0 baris terdeteksi</span>
+          </div>
+          <div class="border border-slate-200 rounded-xl overflow-hidden max-h-48 overflow-y-auto">
+            <table class="w-full text-left border-collapse text-[11px]">
+              <thead class="bg-slate-100 text-slate-700 uppercase">
+                <tr>
+                  <th class="py-2 px-3">No. VA</th>
+                  <th class="py-2 px-3">Siswa Ditemukan</th>
+                  <th class="py-2 px-3 text-right">Nominal</th>
+                  <th class="py-2 px-3 text-center">Status</th>
+                </tr>
+              </thead>
+              <tbody id="csvPreviewTableBody" class="divide-y divide-slate-100 tabular-nums">
+                <tr><td colspan="4" class="py-4 text-center text-slate-400">Belum ada data CSV yang dimuat.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex justify-end gap-2 shrink-0">
+        <button type="button" onclick="closeModal('csvMuamalatModal')" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-semibold">Batal</button>
+        <button type="button" onclick="submitCsvMuamalatBatch()" id="btnSubmitCsv" class="px-5 py-2 rounded-xl bg-emeraldDeep-900 hover:bg-emeraldDeep-800 text-white text-xs font-bold shadow">
+          Proses & Update Pembayaran Siswa
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
   <!-- JAVASCRIPT LOGIC & LIVE GOOGLE APPS SCRIPT INTEGRATION                  -->
   <!-- ======================================================================= -->
   <script>
-    // URL Web App Google Apps Script Anda yang sudah terpasang permanen
     const API_URL = 'https://script.google.com/macros/s/AKfycbzWujVm71CsQYf45v1V0ZArXWNsSsKU80i3eOtVrHbALboODo8lwiLZaJGVz0glNaY0Fw/exec';
-
     const ALL_CLASSES = ['7A', '7B', '7C', '8A', '8B', '8C', '8D', '9A', '9B', '9C', '9D'];
 
-    // Data Cadangan / Offline Fallback (Otomatis diganti data live Google Sheets saat koneksi berhasil)
     const FALLBACK_SISWA = [
       { NIS: '26001', Nama_Siswa: "Abdul Kadir Ba'Agil", Kelas: '7A', Nama_Wali: "Bpk. Salim Ba'agil", No_WA: '6281234567001', No_VA: '887100821126001', Token_Kartu: '7a-abdul-s104', Tarif_SPP: 1070000, Tunggakan_Lalu: 0, Tagihan_Tahunan: 0, SPP_Berjalan: 1070000, Bulan_Menunggak: 1, Catatan_WaliKelas: 'Menunggak SPP 1 bln' },
       { NIS: '26002', Nama_Siswa: 'Abdullah Khalid Alamudi', Kelas: '7A', Nama_Wali: 'Bpk. Khalid Alamudi', No_WA: '6281234567002', No_VA: '887100821126002', Token_Kartu: '7a-abdullah-s218', Tarif_SPP: 1070000, Tunggakan_Lalu: 0, Tagihan_Tahunan: 0, SPP_Berjalan: 2140000, Bulan_Menunggak: 2, Catatan_WaliKelas: 'Menunggak SPP Nov-Des' },
@@ -745,7 +807,7 @@
     ];
 
     let state = {
-      user: null, // { Email, Nama_User, Role, Kelas_Ampuan }
+      user: null,
       activeTab: 'ringkasan',
       quickFilter: 'ALL',
       isLiveConnected: false,
@@ -753,10 +815,22 @@
       transaksi: [],
       logWA: [],
       selectedWaStudent: null,
-      selectedPdfStudent: null
+      selectedPdfStudent: null,
+      parsedCsvRecords: []
     };
 
     let stackedChart = null;
+
+    // Fallback apabila file ./logo-spelsyad.png belum diunggah ke GitHub
+    function handleLogoFallback(imgEl, label) {
+      const parent = imgEl.parentElement;
+      if (!parent) return;
+      imgEl.style.display = 'none';
+      const fallback = document.createElement('div');
+      fallback.className = 'flex flex-col items-center justify-center text-emerald-700 font-serif font-extrabold leading-none select-none';
+      fallback.innerHTML = `<span class="text-sm sm:text-base tracking-tighter">${label}</span><span class="text-[7px] font-sans font-bold text-emerald-800 mt-0.5">AL-IRSYAD</span>`;
+      parent.appendChild(fallback);
+    }
 
     // =========================================================================
     // 1. INISIALISASI & DETEKSI PARAMETER URL (?token=...)
@@ -766,10 +840,8 @@
       const tokenParam = urlParams.get('token');
 
       if (tokenParam) {
-        // Kunci halaman langsung ke Mode Kartu Digital Wali Murid
         initParentCardMode(tokenParam.trim().toLowerCase());
       } else {
-        // Cek apakah staf sudah login pada sesi ini
         const savedUser = sessionStorage.getItem('amanah_staff_session');
         if (savedUser) {
           state.user = JSON.parse(savedUser);
@@ -793,7 +865,6 @@
         if (data.status === 'success' && data.siswa) {
           renderParentCard(data.siswa, data.riwayatTransaksi || []);
         } else {
-          // Fallback ke data lokal jika offline
           const localSiswa = FALLBACK_SISWA.find(s => s.Token_Kartu.toLowerCase() === token);
           if (localSiswa) {
             renderParentCard(localSiswa, []);
@@ -830,7 +901,6 @@
 
       document.getElementById('parentCardContent').innerHTML = `
         <div class="bg-white rounded-3xl shadow-xl overflow-hidden border border-slate-100">
-          <!-- Identitas Siswa -->
           <div class="bg-emeraldDeep-900 text-white p-6 relative">
             <div class="flex items-center justify-between text-[11px] text-emerald-200">
               <span class="font-semibold">Kelas ${s.Kelas}</span>
@@ -841,7 +911,6 @@
           </div>
 
           <div class="p-6 space-y-5">
-            <!-- Box Total Kewajiban -->
             <div class="p-4 rounded-2xl ${total > 0 ? 'bg-amber-50/70 border border-amber-200' : 'bg-emerald-50 border border-emerald-200'}">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-bold text-slate-600">3 Pos Amanah Pendidikan Ananda</span>
@@ -867,10 +936,10 @@
               </div>
             </div>
 
-            <!-- Nomor Virtual Account Bank Muamalat -->
             <div class="p-4 rounded-2xl bg-emeraldDeep-50 border border-emeraldDeep-200">
               <div class="flex items-center justify-between">
                 <span class="text-[11px] font-extrabold text-emeraldDeep-900 uppercase tracking-wider">VA Bank Muamalat</span>
+              </div>
               <div class="flex items-center justify-between gap-2 mt-2">
                 <span class="font-mono font-extrabold text-base sm:text-lg text-emeraldDeep-950 tracking-wide">${s.No_VA}</span>
                 <button type="button" onclick="copyToClipboard('${s.No_VA}', 'Nomor VA Bank Muamalat berhasil disalin!')" class="px-3.5 py-2 rounded-xl bg-emeraldDeep-900 hover:bg-emeraldDeep-800 text-white text-xs font-bold shadow-xs transition shrink-0">
@@ -879,7 +948,6 @@
               </div>
             </div>
 
-            <!-- Form Konfirmasi Transfer Mandiri -->
             <form onsubmit="submitParentPaymentConfirm(event, '${s.NIS}', '${escapeHtml(s.Nama_Siswa)}', '${s.Token_Kartu}')" class="p-4 rounded-2xl border border-slate-200 bg-slate-50/60 space-y-3">
               <h3 class="text-xs font-extrabold text-emeraldDeep-900">📤 Konfirmasi Transfer Mandiri</h3>
               <p class="text-[11px] text-slate-500 leading-relaxed">Sudah transfer via M-Banking/ATM? Kirim konfirmasi agar segera diverifikasi oleh Admin Keuangan sekolah 1 x 24 Jam.</p>
@@ -889,14 +957,13 @@
               </div>
               <div>
                 <label class="block text-[11px] font-bold text-slate-700 mb-1">Keterangan / No. Referensi Struk</label>
-                <input type="text" id="parentPayProof" placeholder="Contoh: Transfer M-Banking Muamalat tgl 13 Des" class="w-full text-xs px-3 py-2.5 rounded-xl border border-slate-300 bg-white" />
+                <input type="text" id="parentPayProof" placeholder="Contoh: Transfer M-Banking Muamalat tgl 14 Des" class="w-full text-xs px-3 py-2.5 rounded-xl border border-slate-300 bg-white" />
               </div>
               <button type="submit" id="btnParentConfirm" class="w-full py-3 rounded-xl bg-warmGold-500 hover:bg-warmGold-600 text-emeraldDeep-950 font-extrabold text-xs shadow-sm transition">
                 Kirim Konfirmasi Pembayaran
               </button>
             </form>
 
-            <!-- Riwayat Pembayaran -->
             <div>
               <h4 class="text-xs font-bold text-slate-700 mb-2">Riwayat Pembayaran Tercatat</h4>
               ${riwayat.length === 0
@@ -1026,11 +1093,11 @@
       };
       document.getElementById('headerUserSubtitle').textContent = `${u.Nama_User} • ${roleLabels[u.Role] || u.Role}`;
 
-      // Sesuaikan hak akses elemen UI berdasarkan Role
       const isAdmin = u.Role === 'ADMIN';
       const isWali = u.Role === 'WALIKELAS';
 
       document.getElementById('btnOpenAddSiswa').classList.toggle('hidden', !isAdmin);
+      document.getElementById('adminCsvButtonWrap').classList.toggle('hidden', !isAdmin);
       document.getElementById('btnBulkH5').classList.toggle('hidden', u.Role === 'KEPSEK');
       document.getElementById('btnBulkH7').classList.toggle('hidden', u.Role === 'KEPSEK');
 
@@ -1043,7 +1110,6 @@
         classSelect.disabled = false;
       }
 
-      // Muat data live dari Google Sheets
       syncLiveFromSheets(false);
     }
 
@@ -1254,7 +1320,7 @@
     }
 
     // =========================================================================
-    // 5. TABEL DATA SISWA & AKSI PENAGIHAN (WA H-5, H+7, SURAT PDF, KARTU)
+    // 5. TABEL DATA SISWA & AKSI PENAGIHAN (DENGAN ESCAPEHTML ANTI-PETIK)
     // =========================================================================
     function setQuickFilter(filterName) {
       state.quickFilter = filterName;
@@ -1429,7 +1495,6 @@
         window.open(waUrl, '_blank');
       }
 
-      // Catat ke Google Sheets Log_WA
       try {
         await fetch(API_URL, {
           method: 'POST',
@@ -1479,12 +1544,13 @@
     }
 
     // =========================================================================
-    // 7. GENERATOR SURAT PANGGILAN RESMI PDF (>= 2 BULAN)
+    // 7. GENERATOR SURAT PANGGILAN RESMI PDF (KOP YPAS & NOMOR SURAT)
     // =========================================================================
     function openPdfModal(nis) {
       const s = state.siswa.find(item => item.NIS === nis);
       if (!s) return;
       state.selectedPdfStudent = s;
+      document.getElementById('pdfNoSuratInput').value = `421.3/${String(s.NIS).slice(-3)}/SMP-AI/XII/2026`;
       updatePdfLetterPreview();
 
       const modal = document.getElementById('pdfModal');
@@ -1496,18 +1562,37 @@
       const s = state.selectedPdfStudent;
       if (!s) return;
       const jadwal = document.getElementById('pdfScheduleInput').value.trim() || 'Senin, 21 Desember 2026 Pukul 09.00 WIB';
+      const noSurat = document.getElementById('pdfNoSuratInput').value.trim() || `421.3/${String(s.NIS).slice(-3)}/SMP-AI/XII/2026`;
       const tLalu = Number(s.Tunggakan_Lalu || 0);
       const tTahunan = Number(s.Tagihan_Tahunan || 0);
       const spp = Number(s.SPP_Berjalan || 0);
       const total = tLalu + tTahunan + spp;
       const tglSurat = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
-      const noSurat = `421.3/${String(s.NIS).slice(-3)}/SMP-AI/XII/2026`;
 
       document.getElementById('printableLetterArea').innerHTML = `
-        <div style="text-align: center; border-bottom: 3px double #000; padding-bottom: 10px; margin-bottom: 18px;">
-          <div style="font-size: 12pt; font-weight: bold; letter-spacing: 0.5px;">YAYASAN PERGURUAN AL-IRSYAD SURABAYA</div>
-          <div style="font-size: 15pt; font-weight: bold; margin: 2px 0;">SMP AL-IRSYAD SURABAYA</div>
-          <div style="font-size: 9.5pt;">Jl. Sultan Iskandar Muda No. 46, Surabaya • Email: keuangan@smpalirsyadsurabaya.sch.id</div>
+        <!-- KOP SURAT RESMI YPAS - SMP AL-IRSYAD SURABAYA -->
+        <div style="border-bottom: 4px double #000; padding-bottom: 6px; margin-bottom: 18px;">
+          <table style="width: 100%; border-collapse: collapse;">
+            <tr>
+              <td style="width: 17%; text-align: center; vertical-align: middle;">
+                <img src="./logo-spelsyad.png" alt="Logo YPAS" onerror="handleLogoFallback(this, 'YPAS')" style="max-height: 76px; max-width: 82px; object-fit: contain; margin: 0 auto; display: block;" />
+              </td>
+              <td style="width: 83%; text-align: center; vertical-align: middle; line-height: 1.25;">
+                <div style="font-size: 12pt; font-weight: bold; color: #000;">YAYASAN PERGURUAN AL-IRSYAD SURABAYA (YPAS)</div>
+                <div style="font-size: 15.5pt; font-weight: bold; color: #000; margin: 2px 0;">SMP AL-IRSYAD (TERAKREDITASI A)</div>
+                <div style="font-size: 9pt; font-weight: bold; color: #000;">Jl. Sultan Iskandar Muda No. 46 Telp. (031) 3293657 Fax. (031) 3287287 Surabaya – 60155</div>
+                <div style="font-size: 9pt; font-weight: bold; color: #000;">
+                  Email : <span style="color: #0000EE; text-decoration: underline;">smpalirsyadsurabaya@gmail.com</span>, Website : <span style="color: #0000EE; text-decoration: underline;">http://ypas.or.id</span>
+                </div>
+              </td>
+            </tr>
+          </table>
+          <table style="width: 100%; font-size: 9.5pt; font-weight: bold; margin-top: 6px; color: #000;">
+            <tr>
+              <td style="text-align: left; padding-left: 12px;">NSS. 204 0560 08 077</td>
+              <td style="text-align: right; padding-right: 12px;">NPSN. 20532640</td>
+            </tr>
+          </table>
         </div>
 
         <table style="width: 100%; margin-bottom: 16px; font-size: 11pt;">
@@ -1615,7 +1700,7 @@
         margin: [10, 12, 10, 12],
         filename: fileName,
         image: { type: 'jpeg', quality: 0.98 },
-        html2canvas: { scale: 2 },
+        html2canvas: { scale: 2, useCORS: true },
         jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
       }).from(element).save();
     }
@@ -1624,12 +1709,13 @@
       const s = state.selectedPdfStudent;
       if (!s) return;
       const jadwal = document.getElementById('pdfScheduleInput').value.trim();
+      const noSurat = document.getElementById('pdfNoSuratInput').value.trim();
       const btn = document.getElementById('btnServerPdf');
       btn.disabled = true;
       btn.textContent = 'Menyimpan ke Drive...';
 
       try {
-        const res = await fetch(`${API_URL}?action=generateSuratPDF&nis=${encodeURIComponent(s.NIS)}&tglUndangan=${encodeURIComponent(jadwal)}`);
+        const res = await fetch(`${API_URL}?action=generateSuratPDF&nis=${encodeURIComponent(s.NIS)}&noSurat=${encodeURIComponent(noSurat)}&tglUndangan=${encodeURIComponent(jadwal)}`);
         const data = await res.json();
         if (data.status === 'success' && data.downloadUrl) {
           showToast('Surat PDF berhasil dibuat di Google Drive!');
@@ -1753,7 +1839,161 @@
     }
 
     // =========================================================================
-    // 9. VERIFIKASI TRANSAKSI & LOG WA TABLES
+    // 9. UPLOAD & PARSER CSV MUTASI VA BANK MUAMALAT
+    // =========================================================================
+    function openCsvMuamalatModal() {
+      document.getElementById('csvFileInput').value = '';
+      document.getElementById('csvRawTextarea').value = '';
+      state.parsedCsvRecords = [];
+      parseCsvMuamalatPreview();
+
+      const modal = document.getElementById('csvMuamalatModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function loadSampleCsvMuamalat() {
+      const sample = [
+        'Tanggal,No_VA,Nama_Siswa,Nominal,Referensi',
+        '2026-12-14 08:15:00,887100821126001,Abdul Kadir BaAgil,1070000,VA-MUAMALAT-8821',
+        '2026-12-14 09:42:00,887100821126002,Abdullah Khalid Alamudi,2140000,VA-MUAMALAT-8822'
+      ].join('\n');
+      document.getElementById('csvRawTextarea').value = sample;
+      parseCsvMuamalatPreview();
+    }
+
+    function handleCsvFileUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        document.getElementById('csvRawTextarea').value = evt.target.result || '';
+        parseCsvMuamalatPreview();
+      };
+      reader.readAsText(file);
+    }
+
+    function parseCsvMuamalatPreview() {
+      const raw = document.getElementById('csvRawTextarea').value.trim();
+      const tbody = document.getElementById('csvPreviewTableBody');
+      const summaryEl = document.getElementById('csvMatchSummary');
+
+      if (!raw) {
+        state.parsedCsvRecords = [];
+        summaryEl.textContent = '0 baris terdeteksi';
+        tbody.innerHTML = `<tr><td colspan="4" class="py-4 text-center text-slate-400">Belum ada data CSV yang dimuat.</td></tr>`;
+        return;
+      }
+
+      const lines = raw.split(/\r?\n/).filter(l => l.trim() !== '');
+      const records = [];
+
+      lines.forEach((line, index) => {
+        const delim = line.includes(';') ? ';' : ',';
+        const cols = line.split(delim).map(c => c.replace(/^["']|["']$/g, '').trim());
+
+        // Cari kolom berisi Nomor VA (10-18 digit angka)
+        let noVA = '';
+        let nominal = 0;
+        let tanggal = '';
+        let referensi = '';
+
+        cols.forEach(cell => {
+          const digitsOnly = cell.replace(/[^0-9]/g, '');
+          if (!noVA && digitsOnly.length >= 10 && digitsOnly.length <= 18) {
+            noVA = digitsOnly;
+          } else if (digitsOnly.length >= 4 && digitsOnly.length <= 9 && !cell.includes('-') && !cell.includes('/')) {
+            const val = Number(digitsOnly);
+            if (val >= 10000) nominal = val;
+          } else if (cell.includes('-') || cell.includes('/')) {
+            if (!tanggal && /\d{2,4}[-/]\d{1,2}[-/]\d{2,4}/.test(cell)) tanggal = cell;
+            else if (!referensi) referensi = cell;
+          }
+        });
+
+        // Lewati baris header
+        if (index === 0 && (!noVA || nominal === 0)) return;
+        if (!noVA || nominal <= 0) return;
+
+        const matchedSiswa = state.siswa.find(s => String(s.No_VA).replace(/[^0-9]/g, '') === noVA);
+        records.push({
+          noVA,
+          nominal,
+          tanggal,
+          referensi: referensi || `CSV Muamalat #${index + 1}`,
+          matchedSiswa
+        });
+      });
+
+      state.parsedCsvRecords = records;
+      const validCount = records.filter(r => r.matchedSiswa).length;
+      summaryEl.textContent = `${validCount} dari ${records.length} VA cocok dengan data siswa`;
+
+      if (records.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" class="py-4 text-center text-amber-700">Format tidak terbaca. Pastikan setiap baris memuat Nomor VA & Nominal pembayaran.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = records.map(r => `
+        <tr class="${r.matchedSiswa ? 'bg-emerald-50/40' : 'bg-rose-50/50'}">
+          <td class="py-2 px-3 font-mono">${r.noVA}</td>
+          <td class="py-2 px-3 font-bold">${r.matchedSiswa ? `${r.matchedSiswa.Nama_Siswa} (${r.matchedSiswa.Kelas})` : '<span class="text-rose-600">VA Tidak Ditemukan</span>'}</td>
+          <td class="py-2 px-3 text-right font-bold">${formatRupiah(r.nominal)}</td>
+          <td class="py-2 px-3 text-center">
+            ${r.matchedSiswa
+              ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">Siap Update</span>'
+              : '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800">Dilewati</span>'}
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    async function submitCsvMuamalatBatch() {
+      const validRecords = state.parsedCsvRecords
+        .filter(r => r.matchedSiswa)
+        .map(r => ({
+          noVA: r.noVA,
+          nominal: r.nominal,
+          tanggal: r.tanggal,
+          referensi: r.referensi
+        }));
+
+      if (validRecords.length === 0) {
+        showToast('Tidak ada data VA yang cocok dengan siswa aktif untuk diproses.', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('btnSubmitCsv');
+      btn.disabled = true;
+      btn.textContent = 'Memproses Rekonsiliasi...';
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'importCsvMuamalat',
+            records: validRecords
+          })
+        });
+        const data = await res.json();
+        if (data.status === 'success') {
+          showToast(data.message || `${validRecords.length} pembayaran VA Muamalat berhasil diperbarui!`);
+          closeModal('csvMuamalatModal');
+          syncLiveFromSheets(false);
+        } else {
+          showToast(data.message || 'Gagal memproses file CSV.', 'error');
+        }
+      } catch (err) {
+        showToast('Gagal menghubungi Google Sheets API saat upload CSV.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Proses & Update Pembayaran Siswa';
+      }
+    }
+
+    // =========================================================================
+    // 10. VERIFIKASI TRANSAKSI & LOG WA TABLES
     // =========================================================================
     function updatePendingTrxBadge() {
       const pending = state.transaksi.filter(t => String(t.Status) === 'Menunggu Verifikasi').length;
@@ -1853,7 +2093,7 @@
     }
 
     // =========================================================================
-    // 10. HELPER UTILITIES
+    // 11. HELPER UTILITIES
     // =========================================================================
     function formatRupiah(val) {
       return 'Rp ' + (Number(val) || 0).toLocaleString('id-ID');
