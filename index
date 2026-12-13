@@ -1,0 +1,1912 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AMANAH — Portal Keuangan SMP Al-Irsyad Surabaya</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <!-- Chart.js & html2pdf.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            emeraldDeep: {
+              950: '#0F291E',
+              900: '#1B4332',
+              800: '#23533E',
+              700: '#2D6A4F',
+              600: '#40916C',
+              100: '#D8F3DC',
+              50: '#F0F9F4',
+            },
+            warmGold: {
+              500: '#D4A373',
+              600: '#BC8A5F',
+              100: '#FAF3EB',
+            },
+            sandBg: '#F8F9FA'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #F8F9FA;
+      color: #1E293B;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #F1F5F9; }
+    ::-webkit-scrollbar-thumb { background: #94A3B8; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #1B4332; }
+    
+    @keyframes pulseSubtle {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+    .animate-pulse-subtle { animation: pulseSubtle 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-emeraldDeep-100 selection:text-emeraldDeep-900">
+
+  <!-- TOAST NOTIFICATION CONTAINER (Pengganti alert()) -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- ======================================================================= -->
+  <!-- VIEW A: KARTU DIGITAL WALI MURID (?token=...)                           -->
+  <!-- ======================================================================= -->
+  <div id="parentCardShell" class="hidden min-h-screen bg-gradient-to-b from-emeraldDeep-950 via-emeraldDeep-900 to-sandBg flex-col items-center py-6 px-4">
+    <div class="w-full max-w-md space-y-4">
+      <!-- Header Sekolah -->
+      <div class="text-center text-white space-y-1 pb-2">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-[11px] font-semibold tracking-wider uppercase text-emerald-200">
+          <span>🕌</span>
+          <span>Kartu Kendali Digital Resmi</span>
+        </div>
+        <h1 class="text-xl font-extrabold tracking-tight pt-1">SMP Al-Irsyad Surabaya</h1>
+        <p class="text-xs text-emerald-200/80">Portal Informasi Administrasi & Pembayaran Pendidikan</p>
+      </div>
+
+      <!-- Kontainer Kartu Siswa -->
+      <div id="parentCardContent">
+        <div class="bg-white rounded-3xl p-8 text-center shadow-xl border border-slate-100 space-y-3">
+          <div class="w-10 h-10 border-4 border-emeraldDeep-900 border-t-transparent rounded-full animate-spin mx-auto"></div>
+          <p class="text-sm font-semibold text-slate-600">Memuat rincian administrasi ananda...</p>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <p class="text-center text-[11px] text-slate-500 pt-2">
+        Layanan Administrasi Keuangan SMP Al-Irsyad Surabaya<br/>
+        Jl. Sultan Iskandar Muda No. 46, Surabaya
+      </p>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- VIEW B: GERBANG LOGIN STAF (ADMIN / KEPALA SEKOLAH / WALI KELAS)        -->
+  <!-- ======================================================================= -->
+  <div id="staffLoginShell" class="hidden min-h-screen bg-gradient-to-br from-emeraldDeep-950 via-emeraldDeep-900 to-emeraldDeep-800 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl overflow-hidden border border-white/10">
+      <div class="bg-emeraldDeep-900 text-white p-7 text-center relative overflow-hidden">
+        <div class="w-14 h-14 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center mx-auto mb-3 shadow-inner text-2xl">
+          🏛️
+        </div>
+        <span class="text-[11px] font-bold uppercase tracking-widest text-warmGold-500">Sistem Informasi Keuangan</span>
+        <h1 class="text-2xl font-extrabold tracking-tight mt-0.5">AMANAH</h1>
+        <p class="text-xs text-emerald-200 mt-1">SMP Al-Irsyad Surabaya • Terintegrasi Google Sheets</p>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-5">
+        <form onsubmit="handleStaffLogin(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">Email Akun Sekolah Terdaftar</label>
+            <input type="email" id="loginEmailInput" required placeholder="nama@smpalirsyadsurabaya.sch.id" class="w-full text-sm px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emeraldDeep-700 transition" />
+          </div>
+          <button type="submit" id="btnLoginSubmit" class="w-full bg-emeraldDeep-900 hover:bg-emeraldDeep-800 text-white font-bold text-sm py-3 rounded-xl shadow-md transition flex items-center justify-center gap-2">
+            <span>Masuk ke Dashboard</span>
+            <span>→</span>
+          </button>
+        </form>
+
+        <!-- Mode Demo Cepat untuk Pengujian Langsung -->
+        <div class="pt-4 border-t border-slate-200 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Akses Cepat (Pengujian Peran)</span>
+            <span id="loginApiStatus" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">API Ready</span>
+          </div>
+          <div class="grid grid-cols-1 gap-2">
+            <button type="button" onclick="quickLogin('ADMIN', 'ALL', 'Admin Keuangan')" class="w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-200 hover:border-emeraldDeep-700 hover:bg-emeraldDeep-50/50 transition flex items-center justify-between group">
+              <div>
+                <div class="text-xs font-bold text-slate-800 group-hover:text-emeraldDeep-900">Admin Keuangan (Akses Penuh)</div>
+                <div class="text-[11px] text-slate-500">Kelola 11 kelas, verifikasi transfer, blast WA & PDF</div>
+              </div>
+              <span class="text-xs font-bold text-emeraldDeep-700">Masuk →</span>
+            </button>
+            <button type="button" onclick="quickLogin('KEPSEK', 'ALL', 'Kepala Sekolah')" class="w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-200 hover:border-emeraldDeep-700 hover:bg-emeraldDeep-50/50 transition flex items-center justify-between group">
+              <div>
+                <div class="text-xs font-bold text-slate-800 group-hover:text-emeraldDeep-900">Kepala Sekolah (Eksekutif)</div>
+                <div class="text-[11px] text-slate-500">Pantauan KPI, grafik piutang & prioritas panggilan</div>
+              </div>
+              <span class="text-xs font-bold text-emeraldDeep-700">Masuk →</span>
+            </button>
+            <div class="flex gap-2">
+              <select id="quickWaliClassSelect" class="text-xs font-bold border border-slate-200 rounded-xl px-3 py-2.5 bg-slate-50 text-slate-800 focus:outline-none">
+                <option value="7A">Kelas 7A</option>
+                <option value="7B">Kelas 7B</option>
+                <option value="7C" selected>Kelas 7C</option>
+                <option value="8A">Kelas 8A</option>
+                <option value="8B">Kelas 8B</option>
+                <option value="8C">Kelas 8C</option>
+                <option value="8D">Kelas 8D</option>
+                <option value="9A">Kelas 9A</option>
+                <option value="9B">Kelas 9B</option>
+                <option value="9C">Kelas 9C</option>
+                <option value="9D">Kelas 9D</option>
+              </select>
+              <button type="button" onclick="quickLoginWali()" class="flex-1 text-left px-3.5 py-2.5 rounded-xl border border-slate-200 hover:border-emeraldDeep-700 hover:bg-emeraldDeep-50/50 transition flex items-center justify-between group">
+                <div>
+                  <div class="text-xs font-bold text-slate-800 group-hover:text-emeraldDeep-900">Wali Kelas</div>
+                  <div class="text-[10px] text-slate-500">Khusus kelas ampuan</div>
+                </div>
+                <span class="text-xs font-bold text-emeraldDeep-700">Masuk →</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- VIEW C: DASHBOARD UTAMA STAF (ADMIN / KEPALA SEKOLAH / WALI KELAS)      -->
+  <!-- ======================================================================= -->
+  <div id="dashboardShell" class="hidden flex-1 flex flex-col">
+    <!-- Top Navbar -->
+    <header class="bg-emeraldDeep-900 text-white shadow-md sticky top-0 z-30 border-b border-emeraldDeep-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-wrap items-center justify-between py-3.5 gap-3">
+          <!-- Brand -->
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-emeraldDeep-800 border border-emeraldDeep-700 flex items-center justify-center text-lg shadow-inner shrink-0">
+              🕌
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-extrabold text-lg tracking-tight">AMANAH</span>
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emeraldDeep-800 text-emerald-100 border border-emeraldDeep-700">SMP Al-Irsyad Surabaya</span>
+              </div>
+              <p id="headerUserSubtitle" class="text-xs text-emerald-200/90">Portal Administrasi & Keuangan Sekolah</p>
+            </div>
+          </div>
+
+          <!-- Status Koneksi Live & Aksi Header -->
+          <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+            <div id="liveStatusPill" class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emeraldDeep-950/70 border border-emeraldDeep-700 text-xs">
+              <span id="liveStatusDot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse-subtle"></span>
+              <span id="liveStatusText" class="font-medium text-emerald-100">Menghubungkan Google Sheets...</span>
+            </div>
+
+            <button onclick="syncLiveFromSheets(true)" title="Sinkronkan ulang dengan Google Sheets" class="px-3 py-2 rounded-xl bg-emeraldDeep-800 hover:bg-emeraldDeep-700 border border-emeraldDeep-700 text-xs font-semibold text-white transition flex items-center gap-1.5">
+              <span>↻</span>
+              <span class="hidden sm:inline">Refresh Data</span>
+            </button>
+
+            <button onclick="logoutStaff()" class="px-3 py-2 rounded-xl bg-rose-900/60 hover:bg-rose-800 border border-rose-700/60 text-xs font-semibold text-rose-100 transition">
+              Keluar
+            </button>
+          </div>
+        </div>
+
+        <!-- Navigasi Tab Utama -->
+        <nav class="flex space-x-1 overflow-x-auto pt-1 text-xs sm:text-sm font-semibold">
+          <button onclick="switchTab('ringkasan')" id="tab-ringkasan" class="tab-btn px-4 py-2.5 rounded-t-xl border-b-2 border-warmGold-500 bg-sandBg text-emeraldDeep-900 whitespace-nowrap transition">
+            📊 Ringkasan & Grafik
+          </button>
+          <button onclick="switchTab('siswa')" id="tab-siswa" class="tab-btn px-4 py-2.5 rounded-t-xl border-b-2 border-transparent text-emerald-100 hover:bg-emeraldDeep-800 whitespace-nowrap transition">
+            👨‍🎓 Data Siswa & Penagihan
+          </button>
+          <button onclick="switchTab('transaksi')" id="tab-transaksi" class="tab-btn px-4 py-2.5 rounded-t-xl border-b-2 border-transparent text-emerald-100 hover:bg-emeraldDeep-800 whitespace-nowrap transition flex items-center gap-1.5">
+            <span>💳 Verifikasi Pembayaran</span>
+            <span id="pendingTrxBadge" class="bg-warmGold-500 text-emeraldDeep-950 text-[10px] font-extrabold px-1.5 py-0.5 rounded-full">0</span>
+          </button>
+          <button onclick="switchTab('logwa')" id="tab-logwa" class="tab-btn px-4 py-2.5 rounded-t-xl border-b-2 border-transparent text-emerald-100 hover:bg-emeraldDeep-800 whitespace-nowrap transition">
+            💬 Log WhatsApp
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+      <!-- =================================================================== -->
+      <!-- TAB 1: RINGKASAN & GRAFIK (EXECUTIVE OVERVIEW)                      -->
+      <!-- =================================================================== -->
+      <section id="view-ringkasan" class="space-y-6">
+        <!-- 4 KPI Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Total Siswa Aktif</span>
+              <span class="p-2 rounded-xl bg-emeraldDeep-50 text-emeraldDeep-800 text-sm">👨‍🎓</span>
+            </div>
+            <p id="kpiTotalSiswa" class="text-2xl font-extrabold text-emeraldDeep-900 mt-2 tabular-nums">0 Siswa</p>
+            <p id="kpiSiswaSub" class="text-xs text-slate-500 mt-1">Tersebar di 11 kelas (7A–9D)</p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Tunggakan Tahun Lalu</span>
+              <span class="p-2 rounded-xl bg-rose-50 text-rose-600 text-sm">⏳</span>
+            </div>
+            <p id="kpiTunggakanLalu" class="text-2xl font-extrabold text-rose-700 mt-2 tabular-nums">Rp 0</p>
+            <p class="text-xs text-slate-500 mt-1">Akumulasi kelas VII / VIII sebelumnya</p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Sisa PMB / Daftar Ulang</span>
+              <span class="p-2 rounded-xl bg-amber-50 text-amber-600 text-sm">🏛️</span>
+            </div>
+            <p id="kpiTagihanTahunan" class="text-2xl font-extrabold text-amber-700 mt-2 tabular-nums">Rp 0</p>
+            <p class="text-xs text-slate-500 mt-1">Kewajiban tahunan belum lunas</p>
+          </div>
+
+          <div class="bg-emeraldDeep-900 text-white rounded-2xl p-5 shadow-md border border-emeraldDeep-800">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-emerald-200 uppercase tracking-wider">Total Piutang Belum Lunas</span>
+              <span class="p-2 rounded-xl bg-emeraldDeep-800 text-emerald-100 text-sm">💰</span>
+            </div>
+            <p id="kpiTotalPiutang" class="text-2xl font-extrabold text-white mt-2 tabular-nums">Rp 0</p>
+            <p id="kpiSppBerjalanSub" class="text-xs text-emerald-200 mt-1">SPP Berjalan: Rp 0</p>
+          </div>
+        </div>
+
+        <!-- Grafik Batang Bertumpuk & Ringkasan Rasio -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
+            <div class="mb-4">
+              <h3 class="text-sm font-bold text-emeraldDeep-900">Komposisi Piutang Administrasi per Kelas (7A–9D)</h3>
+              <p class="text-xs text-slate-500">Pemisahan Tunggakan Tahun Lalu, Sisa PMB/DU Tahunan, dan SPP Berjalan</p>
+            </div>
+            <div class="relative h-72 w-full">
+              <canvas id="stackedBarChart"></canvas>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs flex flex-col justify-between">
+            <div>
+              <h3 class="text-sm font-bold text-emeraldDeep-900">Tindak Lanjut & Prioritas</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Rekap status kelancaran pembayaran siswa</p>
+
+              <div class="mt-5 space-y-3">
+                <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-between">
+                  <div>
+                    <span class="text-xs font-bold text-emerald-900">Lancar / Lunas</span>
+                    <p class="text-[11px] text-emerald-700">Tidak ada tunggakan aktif</p>
+                  </div>
+                  <span id="statLancarCount" class="text-lg font-extrabold text-emerald-900 tabular-nums">0</span>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-between">
+                  <div>
+                    <span class="text-xs font-bold text-amber-900">Menunggak 1 Bulan / Sisa DU</span>
+                    <p class="text-[11px] text-amber-700">Pengingat WA H-5 / H+7</p>
+                  </div>
+                  <span id="statTunggak1Count" class="text-lg font-extrabold text-amber-900 tabular-nums">0</span>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-between">
+                  <div>
+                    <span class="text-xs font-bold text-rose-900">Prioritas Surat Panggilan (≥ 2 Bln)</span>
+                    <p class="text-[11px] text-rose-700">Wajib undangan musyawarah</p>
+                  </div>
+                  <span id="statPrioritasCount" class="text-lg font-extrabold text-rose-900 tabular-nums">0</span>
+                </div>
+              </div>
+            </div>
+
+            <button onclick="jumpToPriorityLetters()" class="mt-4 w-full py-2.5 px-4 rounded-xl bg-rose-700 hover:bg-rose-800 text-white text-xs font-bold shadow-xs transition">
+              Lihat Daftar Surat Panggilan (≥ 2 Bln) →
+            </button>
+          </div>
+        </div>
+
+        <!-- Tabel Rekapitulasi Per Kelas -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+          <div class="px-5 py-4 border-b border-slate-200 bg-slate-50/70 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold text-emeraldDeep-900">Rasio & Rekapitulasi Tagihan per Rombongan Belajar</h3>
+              <p class="text-xs text-slate-500">Klik baris kelas untuk melihat daftar detail siswa dan mengirim pengingat</p>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-emeraldDeep-50 text-emeraldDeep-900 border-b border-emeraldDeep-100 text-xs uppercase">
+                  <th class="py-3 px-4 font-bold">Kelas</th>
+                  <th class="py-3 px-4 font-bold text-center">Jml Siswa</th>
+                  <th class="py-3 px-4 font-bold text-center">Rasio Lancar</th>
+                  <th class="py-3 px-4 font-bold text-right">Tunggakan Lalu</th>
+                  <th class="py-3 px-4 font-bold text-right">Sisa PMB / DU</th>
+                  <th class="py-3 px-4 font-bold text-right">SPP Berjalan</th>
+                  <th class="py-3 px-4 font-bold text-right">Total Piutang</th>
+                  <th class="py-3 px-4 font-bold text-center">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="classSummaryTableBody" class="divide-y divide-slate-100 tabular-nums"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- TAB 2: DATA SISWA & PENAGIHAN (BILLING & ACTIONS)                   -->
+      <!-- =================================================================== -->
+      <section id="view-siswa" class="hidden space-y-4">
+        <!-- Toolbar Filter & Aksi Massal -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs space-y-3">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <!-- Pencarian & Filter Kelas -->
+            <div class="flex flex-wrap items-center gap-2.5 flex-1">
+              <div class="relative flex-1 min-w-[220px]">
+                <input type="text" id="searchInput" oninput="renderStudentTable()" placeholder="Cari Nama Siswa, NIS, Token, atau No VA..." class="w-full text-xs sm:text-sm pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:border-emeraldDeep-700" />
+                <span class="absolute left-3 top-2.5 text-slate-400 text-sm">🔍</span>
+              </div>
+
+              <select id="classFilterSelect" onchange="renderStudentTable()" class="text-xs sm:text-sm border border-slate-300 rounded-xl px-3 py-2.5 bg-slate-50 font-semibold text-slate-700 focus:outline-none focus:border-emeraldDeep-700">
+                <option value="ALL">Semua Kelas (7A–9D)</option>
+                <option value="7A">Kelas 7A</option>
+                <option value="7B">Kelas 7B</option>
+                <option value="7C">Kelas 7C</option>
+                <option value="8A">Kelas 8A</option>
+                <option value="8B">Kelas 8B</option>
+                <option value="8C">Kelas 8C</option>
+                <option value="8D">Kelas 8D</option>
+                <option value="9A">Kelas 9A</option>
+                <option value="9B">Kelas 9B</option>
+                <option value="9C">Kelas 9C</option>
+                <option value="9D">Kelas 9D</option>
+              </select>
+            </div>
+
+            <!-- Tombol Aksi Admin & Blast Massal -->
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="triggerBulkBlast('H-5')" id="btnBulkH5" class="px-3.5 py-2.5 rounded-xl bg-emeraldDeep-50 hover:bg-emeraldDeep-100 text-emeraldDeep-900 border border-emeraldDeep-200 text-xs font-bold transition">
+                📣 Blast WA H-5
+              </button>
+              <button onclick="triggerBulkBlast('H+7')" id="btnBulkH7" class="px-3.5 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold transition">
+                ⏰ Blast WA H+7
+              </button>
+              <button onclick="openAddSiswaModal()" id="btnOpenAddSiswa" class="px-4 py-2.5 rounded-xl bg-emeraldDeep-900 hover:bg-emeraldDeep-800 text-white text-xs font-bold shadow-xs transition">
+                + Tambah Siswa Mutasi
+              </button>
+            </div>
+          </div>
+
+          <!-- Filter Pills Status -->
+          <div class="flex flex-wrap items-center gap-2 pt-1 border-t border-slate-100">
+            <span class="text-[11px] font-bold text-slate-400 uppercase mr-1">Filter Status:</span>
+            <button onclick="setQuickFilter('ALL')" id="pill-ALL" class="filter-pill px-3 py-1.5 rounded-full text-xs font-bold bg-emeraldDeep-900 text-white transition">Semua Siswa</button>
+            <button onclick="setQuickFilter('MENUNGGAK')" id="pill-MENUNGGAK" class="filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Menunggak Aktif</button>
+            <button onclick="setQuickFilter('PRIORITAS_PDF')" id="pill-PRIORITAS_PDF" class="filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">📄 Prioritas Surat Panggilan (≥ 2 Bln)</button>
+            <button onclick="setQuickFilter('LUNAS')" id="pill-LUNAS" class="filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition">✓ Lunas</button>
+          </div>
+        </div>
+
+        <!-- Info Jumlah Baris -->
+        <div class="flex flex-wrap items-center justify-between text-xs text-slate-500 px-1 gap-2">
+          <span id="tableResultCount">Menampilkan 0 siswa</span>
+          <span>Gunakan tombol <strong>WA H-5 / H+7</strong> untuk penagihan santun, atau <strong>Surat PDF</strong> untuk tunggakan ≥ 2 bulan.</span>
+        </div>
+
+        <!-- Tabel Utama Siswa -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-emeraldDeep-900 text-white uppercase text-[11px] tracking-wider">
+                  <th class="py-3.5 px-3 font-semibold">Siswa & NIS</th>
+                  <th class="py-3.5 px-2.5 font-semibold text-center">Kelas</th>
+                  <th class="py-3.5 px-3 font-semibold">VA Muamalat & Kartu</th>
+                  <th class="py-3.5 px-3 font-semibold text-right">Tunggakan Lalu</th>
+                  <th class="py-3.5 px-3 font-semibold text-right">Sisa PMB / DU</th>
+                  <th class="py-3.5 px-3 font-semibold text-right">SPP Berjalan</th>
+                  <th class="py-3.5 px-3 font-semibold text-right">Total Kewajiban</th>
+                  <th class="py-3.5 px-3 font-semibold text-center">Status</th>
+                  <th class="py-3.5 px-3 font-semibold">Catatan Wali</th>
+                  <th class="py-3.5 px-3 font-semibold text-center">Aksi Penagihan & Surat</th>
+                </tr>
+              </thead>
+              <tbody id="studentTableBody" class="divide-y divide-slate-100 tabular-nums"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- TAB 3: VERIFIKASI PEMBAYARAN (TRANSAKSI)                            -->
+      <!-- =================================================================== -->
+      <section id="view-transaksi" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h3 class="text-base font-bold text-emeraldDeep-900">Verifikasi Pembayaran & Rekonsiliasi Mutasi</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Konfirmasi transfer mandiri dari Kartu Digital Wali Murid masuk otomatis ke tabel ini. Klik <strong>Verifikasi</strong> untuk memotong tagihan siswa di Google Sheets.</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-100 text-emeraldDeep-900 border-b border-slate-200 uppercase text-[11px]">
+                  <th class="py-3 px-4 font-bold">ID & Waktu</th>
+                  <th class="py-3 px-4 font-bold">Siswa & NIS</th>
+                  <th class="py-3 px-4 font-bold text-right">Nominal</th>
+                  <th class="py-3 px-4 font-bold">Metode</th>
+                  <th class="py-3 px-4 font-bold">Bukti / Catatan</th>
+                  <th class="py-3 px-4 font-bold text-center">Status</th>
+                  <th class="py-3 px-4 font-bold text-center">Tindakan Admin</th>
+                </tr>
+              </thead>
+              <tbody id="transaksiTableBody" class="divide-y divide-slate-100 tabular-nums"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- TAB 4: LOG WHATSAPP (LOG_WA)                                        -->
+      <!-- =================================================================== -->
+      <section id="view-logwa" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h3 class="text-base font-bold text-emeraldDeep-900">Riwayat Pengiriman Pengingat WhatsApp (H-5 & H+7)</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Jejak audit pengiriman notifikasi tagihan & tautan Kartu Digital kepada wali murid.</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-100 text-emeraldDeep-900 border-b border-slate-200 uppercase text-[11px]">
+                  <th class="py-3 px-4 font-bold">Waktu Kirim</th>
+                  <th class="py-3 px-4 font-bold">NIS</th>
+                  <th class="py-3 px-4 font-bold">Nama Siswa</th>
+                  <th class="py-3 px-4 font-bold">Jenis Pengingat</th>
+                  <th class="py-3 px-4 font-bold">Nomor Tujuan</th>
+                  <th class="py-3 px-4 font-bold text-center">Status</th>
+                </tr>
+              </thead>
+              <tbody id="logWaTableBody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 1: KIRIM PENGINGAT WHATSAPP (H-5 / H+7)                           -->
+  <!-- ======================================================================= -->
+  <div id="waModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-emeraldDeep-900 text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-base">💬 Kirim Pengingat Tagihan WhatsApp</h3>
+          <p id="waModalSubtitle" class="text-xs text-emerald-200">Siswa</p>
+        </div>
+        <button onclick="closeModal('waModal')" class="text-emerald-200 hover:text-white text-xl font-bold">&times;</button>
+      </div>
+      <div class="p-6 space-y-4 text-xs sm:text-sm">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Jenis Pengingat:</label>
+            <select id="waTypeSelect" onchange="refreshWaPreview()" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold bg-slate-50">
+              <option value="H-5">H-5 (Pengingat Sebelum Jatuh Tempo)</option>
+              <option value="H+7">H+7 (Konfirmasi Lewat Jatuh Tempo)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">No. WA Wali (Format 628...):</label>
+            <input type="text" id="waPhoneInput" placeholder="6281234567890" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-mono bg-slate-50" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Pratinjau Pesan (Otomatis menyertakan VA & Link Kartu):</label>
+          <textarea id="waTextPreview" rows="10" class="w-full border border-slate-300 rounded-xl p-3 text-xs leading-relaxed bg-slate-50 focus:bg-white focus:outline-none focus:border-emeraldDeep-700"></textarea>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-200">
+          <button type="button" onclick="copyWaText()" class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+            📋 Salin Pesan
+          </button>
+          <div class="flex gap-2">
+            <button type="button" onclick="dispatchWaAction(false)" class="px-4 py-2 rounded-xl bg-emeraldDeep-100 hover:bg-emeraldDeep-200 text-emeraldDeep-900 text-xs font-bold">
+              Catat Log Saja
+            </button>
+            <button type="button" onclick="dispatchWaAction(true)" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow">
+              Kirim via WhatsApp ↗
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 2: GENERATOR SURAT PANGGILAN RESMI PDF (>= 2 BULAN)               -->
+  <!-- ======================================================================= -->
+  <div id="pdfModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-3xl w-full shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[92vh]">
+      <div class="bg-rose-800 text-white px-6 py-4 flex items-center justify-between shrink-0">
+        <div>
+          <h3 class="font-bold text-base">📄 Surat Panggilan Resmi Orang Tua / Wali Murid</h3>
+          <p class="text-xs text-rose-100">Khusus keterlambatan administrasi ≥ 2 bulan atau tunggakan lintas tahun</p>
+        </div>
+        <button onclick="closeModal('pdfModal')" class="text-rose-200 hover:text-white text-xl font-bold">&times;</button>
+      </div>
+
+      <!-- Kontrol Jadwal Pertemuan -->
+      <div class="bg-slate-50 px-6 py-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <div class="flex-1 min-w-[240px]">
+          <label class="block text-[11px] font-bold text-slate-600 mb-1">Jadwal Undangan Pertemuan di Sekolah:</label>
+          <input type="text" id="pdfScheduleInput" oninput="updatePdfLetterPreview()" value="Senin, 21 Desember 2026 Pukul 09.00 WIB" class="w-full text-xs px-3 py-2 rounded-xl border border-slate-300 bg-white font-semibold" />
+        </div>
+        <div class="flex flex-wrap items-center gap-2 pt-4 sm:pt-0">
+          <button onclick="downloadClientPDF()" class="px-4 py-2.5 rounded-xl bg-rose-700 hover:bg-rose-800 text-white text-xs font-bold shadow transition flex items-center gap-1.5">
+            <span>⬇️ Unduh PDF Langsung</span>
+          </button>
+          <button onclick="generateServerDrivePDF()" id="btnServerPdf" class="px-4 py-2.5 rounded-xl bg-emeraldDeep-900 hover:bg-emeraldDeep-800 text-white text-xs font-bold shadow transition flex items-center gap-1.5">
+            <span>☁️ Simpan PDF ke Google Drive</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Area Pratinjau Surat Berkops Resmi (A4 Print Style) -->
+      <div class="p-6 overflow-y-auto bg-slate-200/70 flex-1">
+        <div id="printableLetterArea" class="bg-white mx-auto shadow-md p-8 sm:p-10 max-w-[210mm] text-black" style="font-family: 'Times New Roman', Times, serif; font-size: 11.5pt; line-height: 1.5;">
+          <!-- Diisi dinamis oleh JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 3: TAMBAH SISWA MUTASI / EDIT CATATAN WALI KELAS                  -->
+  <!-- ======================================================================= -->
+  <div id="siswaModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-emeraldDeep-900 text-white px-6 py-4 flex items-center justify-between">
+        <h3 id="siswaModalTitle" class="font-bold text-base">Tambah Siswa Mutasi Baru</h3>
+        <button onclick="closeModal('siswaModal')" class="text-emerald-200 hover:text-white text-xl font-bold">&times;</button>
+      </div>
+
+      <!-- Form Tambah Siswa Baru (Admin) -->
+      <form id="addSiswaForm" onsubmit="submitAddSiswa(event)" class="p-6 space-y-4 text-xs max-h-[82vh] overflow-y-auto">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">NIS / NISN *</label>
+            <input type="text" id="newNis" oninput="previewAutoToken()" required placeholder="Contoh: 26054" class="w-full border border-slate-300 rounded-xl px-3 py-2 bg-slate-50" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Kelas *</label>
+            <select id="newKelas" onchange="previewAutoToken()" class="w-full border border-slate-300 rounded-xl px-3 py-2 bg-slate-50 font-bold">
+              <option value="7A">7A</option>
+              <option value="7B">7B</option>
+              <option value="7C" selected>7C</option>
+              <option value="8A">8A</option>
+              <option value="8B">8B</option>
+              <option value="8C">8C</option>
+              <option value="8D">8D</option>
+              <option value="9A">9A</option>
+              <option value="9B">9B</option>
+              <option value="9C">9C</option>
+              <option value="9D">9D</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Nama Lengkap Siswa *</label>
+          <input type="text" id="newNama" oninput="previewAutoToken()" required placeholder="Contoh: Hamdania" class="w-full border border-slate-300 rounded-xl px-3 py-2 bg-slate-50" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Nama Wali Murid</label>
+            <input type="text" id="newWali" placeholder="Bpk. Ahmad" class="w-full border border-slate-300 rounded-xl px-3 py-2 bg-slate-50" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Nomor WA (628...)</label>
+            <input type="text" id="newWa" placeholder="6281234567890" class="w-full border border-slate-300 rounded-xl px-3 py-2 bg-slate-50" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 p-3 rounded-xl bg-emeraldDeep-50 border border-emeraldDeep-100">
+          <div>
+            <label class="block text-[11px] font-bold text-emeraldDeep-900 mb-1">No. VA Bank Muamalat</label>
+            <input type="text" id="newVa" required class="w-full border border-emeraldDeep-200 rounded-lg px-2.5 py-1.5 font-mono bg-white" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-emeraldDeep-900 mb-1">Token Kartu HP (Auto)</label>
+            <input type="text" id="newToken" required class="w-full border border-emeraldDeep-200 rounded-lg px-2.5 py-1.5 font-mono font-bold text-emeraldDeep-900 bg-white" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">Tarif SPP</label>
+            <input type="number" id="newTarifSpp" value="1070000" min="0" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 tabular-nums" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">Tunggakan Lalu</label>
+            <input type="number" id="newTunggakanLalu" value="0" min="0" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 tabular-nums" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">Sisa PMB/DU</label>
+            <input type="number" id="newTagihanTahunan" value="0" min="0" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 tabular-nums" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">SPP Berjalan</label>
+            <input type="number" id="newSppBerjalan" value="0" min="0" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 tabular-nums" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Bln Nunggak</label>
+            <input type="number" id="newBulanMenunggak" value="0" min="0" max="12" class="w-full border border-slate-300 rounded-xl px-3 py-2" />
+          </div>
+          <div class="col-span-2">
+            <label class="block font-bold text-slate-700 mb-1">Catatan Wali Kelas</label>
+            <input type="text" id="newCatatan" value="Siswa mutasi masuk" class="w-full border border-slate-300 rounded-xl px-3 py-2" />
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-slate-200 flex justify-end gap-2">
+          <button type="button" onclick="closeModal('siswaModal')" class="px-4 py-2 rounded-xl border border-slate-300 font-semibold">Batal</button>
+          <button type="submit" id="btnSaveNewSiswa" class="px-5 py-2 rounded-xl bg-emeraldDeep-900 hover:bg-emeraldDeep-800 text-white font-bold shadow">Simpan ke Google Sheets</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 4: EDIT CATATAN WALI KELAS & PREVIEW KARTU WALI                   -->
+  <!-- ======================================================================= -->
+  <div id="catatanModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-emeraldDeep-900 text-white px-6 py-4 flex items-center justify-between">
+        <h3 class="font-bold text-base">📝 Catatan Pendampingan Wali Kelas</h3>
+        <button onclick="closeModal('catatanModal')" class="text-emerald-200 hover:text-white text-xl font-bold">&times;</button>
+      </div>
+      <form onsubmit="submitUpdateCatatan(event)" class="p-6 space-y-4 text-xs">
+        <input type="hidden" id="catatanNis" />
+        <div>
+          <p id="catatanStudentName" class="font-bold text-sm text-emeraldDeep-900"></p>
+          <p class="text-slate-500 mt-0.5">Catat hasil komunikasi dengan orang tua / janji tanggal pembayaran:</p>
+        </div>
+        <textarea id="catatanTextInput" rows="4" class="w-full border border-slate-300 rounded-xl p-3 bg-slate-50 focus:bg-white focus:outline-none focus:border-emeraldDeep-700" placeholder="Contoh: Wali murid berjanji melunasi SPP pada tanggal 20 bulan ini."></textarea>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('catatanModal')" class="px-4 py-2 rounded-xl border border-slate-300 font-semibold">Batal</button>
+          <button type="submit" id="btnSaveCatatan" class="px-4 py-2 rounded-xl bg-emeraldDeep-900 text-white font-bold">Simpan Catatan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- JAVASCRIPT LOGIC & LIVE GOOGLE APPS SCRIPT INTEGRATION                  -->
+  <!-- ======================================================================= -->
+  <script>
+    // URL Web App Google Apps Script Anda yang sudah terpasang permanen
+    const API_URL = 'https://script.google.com/macros/s/AKfycbzWujVm71CsQYf45v1V0ZArXWNsSsKU80i3eOtVrHbALboODo8lwiLZaJGVz0glNaY0Fw/exec';
+
+    const ALL_CLASSES = ['7A', '7B', '7C', '8A', '8B', '8C', '8D', '9A', '9B', '9C', '9D'];
+
+    // Data Cadangan / Offline Fallback (Otomatis diganti data live Google Sheets saat koneksi berhasil)
+    const FALLBACK_SISWA = [
+      { NIS: '26001', Nama_Siswa: "Abdul Kadir Ba'Agil", Kelas: '7A', Nama_Wali: "Bpk. Salim Ba'agil", No_WA: '6281234567001', No_VA: '887100821126001', Token_Kartu: '7a-abdul-s104', Tarif_SPP: 1070000, Tunggakan_Lalu: 0, Tagihan_Tahunan: 0, SPP_Berjalan: 1070000, Bulan_Menunggak: 1, Catatan_WaliKelas: 'Menunggak SPP 1 bln' },
+      { NIS: '26002', Nama_Siswa: 'Abdullah Khalid Alamudi', Kelas: '7A', Nama_Wali: 'Bpk. Khalid Alamudi', No_WA: '6281234567002', No_VA: '887100821126002', Token_Kartu: '7a-abdullah-s218', Tarif_SPP: 1070000, Tunggakan_Lalu: 0, Tagihan_Tahunan: 0, SPP_Berjalan: 2140000, Bulan_Menunggak: 2, Catatan_WaliKelas: 'Menunggak SPP Nov-Des' },
+      { NIS: '26013', Nama_Siswa: 'Hamzah Saeed Ali Barahmah', Kelas: '7A', Nama_Wali: 'Bpk. Saeed Ali', No_WA: '6281234567013', No_VA: '887100821126013', Token_Kartu: '7a-hamzah-s519', Tarif_SPP: 1070000, Tunggakan_Lalu: 0, Tagihan_Tahunan: 12430000, SPP_Berjalan: 5350000, Bulan_Menunggak: 5, Catatan_WaliKelas: 'Belum lunas PMB, Menunggak SPP 5 bln' },
+      { NIS: '26026', Nama_Siswa: 'Daniah Helmira', Kelas: '7B', Nama_Wali: 'Ibu Helmira', No_WA: '6281234567026', No_VA: '887100821126026', Token_Kartu: '7b-daniah-s247', Tarif_SPP: 1070000, Tunggakan_Lalu: 0, Tagihan_Tahunan: 13535000, SPP_Berjalan: 5350000, Bulan_Menunggak: 5, Catatan_WaliKelas: 'Belum lunas PMB + SPP 5 bln' },
+      { NIS: '26039', Nama_Siswa: 'Aisyah Mukhoddam', Kelas: '7C', Nama_Wali: 'Bpk. Mukhoddam', No_WA: '6281234567039', No_VA: '887100821126039', Token_Kartu: '7c-aisyah-s328', Tarif_SPP: 749000, Tunggakan_Lalu: 0, Tagihan_Tahunan: 0, SPP_Berjalan: 0, Bulan_Menunggak: 0, Catatan_WaliKelas: 'Lancar s.d. Desember' },
+      { NIS: '26053', Nama_Siswa: 'Hamdania', Kelas: '7C', Nama_Wali: 'Wali Hamdania', No_WA: '6281234567053', No_VA: '887100821126053', Token_Kartu: '7c-hamdania-s903', Tarif_SPP: 1070000, Tunggakan_Lalu: 0, Tagihan_Tahunan: 0, SPP_Berjalan: 1070000, Bulan_Menunggak: 1, Catatan_WaliKelas: 'Siswa mutasi masuk kelas 7C' },
+      { NIS: '25063', Nama_Siswa: 'Nawirah Adawiyah Audah', Kelas: '8D', Nama_Wali: 'Bpk. Audah', No_WA: '6281234568063', No_VA: '887100821125063', Token_Kartu: '8d-nawirah-s611', Tarif_SPP: 1030000, Tunggakan_Lalu: 6015000, Tagihan_Tahunan: 4985000, SPP_Berjalan: 1030000, Bulan_Menunggak: 1, Catatan_WaliKelas: 'PMB kls VII: Rp6.015.000 + DU + SPP Des' },
+      { NIS: '25064', Nama_Siswa: 'Rachel Mariyam Bahanan', Kelas: '8D', Nama_Wali: 'Bpk. Bahanan', No_WA: '6281234568064', No_VA: '887100821125064', Token_Kartu: '8d-rachel-s642', Tarif_SPP: 1030000, Tunggakan_Lalu: 2060000, Tagihan_Tahunan: 4105000, SPP_Berjalan: 5150000, Bulan_Menunggak: 5, Catatan_WaliKelas: '2 bln SPP kls VII + DU + SPP Agt-Des' },
+      { NIS: '24023', Nama_Siswa: 'Samir Helmi Basalamah', Kelas: '9B', Nama_Wali: 'Bpk. Helmi Basalamah', No_WA: '6281234569023', No_VA: '887100821124023', Token_Kartu: '9b-samir-s291', Tarif_SPP: 790000, Tunggakan_Lalu: 9440000, Tagihan_Tahunan: 5660000, SPP_Berjalan: 4950000, Bulan_Menunggak: 5, Catatan_WaliKelas: 'Tunggakan Kls VIII + DU + SPP Agt-Des' },
+      { NIS: '24046', Nama_Siswa: 'Adifa Nayla Ismoyo', Kelas: '9D', Nama_Wali: 'Bpk. Ismoyo', No_WA: '6281234569046', No_VA: '887100821124046', Token_Kartu: '9d-adifa-s461', Tarif_SPP: 990000, Tunggakan_Lalu: 21160000, Tagihan_Tahunan: 6160000, SPP_Berjalan: 4950000, Bulan_Menunggak: 5, Catatan_WaliKelas: 'Tunggakan Kls VII & VIII + DU + SPP Agt-Des' }
+    ];
+
+    let state = {
+      user: null, // { Email, Nama_User, Role, Kelas_Ampuan }
+      activeTab: 'ringkasan',
+      quickFilter: 'ALL',
+      isLiveConnected: false,
+      siswa: [...FALLBACK_SISWA],
+      transaksi: [],
+      logWA: [],
+      selectedWaStudent: null,
+      selectedPdfStudent: null
+    };
+
+    let stackedChart = null;
+
+    // =========================================================================
+    // 1. INISIALISASI & DETEKSI PARAMETER URL (?token=...)
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const tokenParam = urlParams.get('token');
+
+      if (tokenParam) {
+        // Kunci halaman langsung ke Mode Kartu Digital Wali Murid
+        initParentCardMode(tokenParam.trim().toLowerCase());
+      } else {
+        // Cek apakah staf sudah login pada sesi ini
+        const savedUser = sessionStorage.getItem('amanah_staff_session');
+        if (savedUser) {
+          state.user = JSON.parse(savedUser);
+          enterStaffDashboard();
+        } else {
+          document.getElementById('staffLoginShell').classList.remove('hidden');
+        }
+      }
+    });
+
+    // =========================================================================
+    // 2. MODE KARTU DIGITAL WALI MURID (?token=...)
+    // =========================================================================
+    async function initParentCardMode(token) {
+      document.getElementById('parentCardShell').classList.remove('hidden');
+      document.getElementById('parentCardShell').classList.add('flex');
+
+      try {
+        const res = await fetch(`${API_URL}?action=getKartuByToken&token=${encodeURIComponent(token)}`);
+        const data = await res.json();
+        if (data.status === 'success' && data.siswa) {
+          renderParentCard(data.siswa, data.riwayatTransaksi || []);
+        } else {
+          // Fallback ke data lokal jika offline
+          const localSiswa = FALLBACK_SISWA.find(s => s.Token_Kartu.toLowerCase() === token);
+          if (localSiswa) {
+            renderParentCard(localSiswa, []);
+          } else {
+            document.getElementById('parentCardContent').innerHTML = `
+              <div class="bg-white rounded-3xl p-7 text-center shadow-xl border border-rose-100 space-y-3">
+                <div class="text-3xl">⚠️</div>
+                <h2 class="font-bold text-slate-800 text-base">Tautan Kartu Tidak Ditemukan</h2>
+                <p class="text-xs text-slate-500">${data.message || 'Pastikan Anda membuka tautan lengkap yang dikirimkan oleh bagian Keuangan SMP Al-Irsyad Surabaya.'}</p>
+              </div>
+            `;
+          }
+        }
+      } catch (err) {
+        const localSiswa = FALLBACK_SISWA.find(s => s.Token_Kartu.toLowerCase() === token);
+        if (localSiswa) {
+          renderParentCard(localSiswa, []);
+        } else {
+          document.getElementById('parentCardContent').innerHTML = `
+            <div class="bg-white rounded-3xl p-7 text-center shadow-xl space-y-2">
+              <p class="font-bold text-rose-700 text-sm">Gagal terhubung ke server sekolah.</p>
+              <p class="text-xs text-slate-500">Periksa koneksi internet Anda lalu muat ulang halaman ini.</p>
+            </div>
+          `;
+        }
+      }
+    }
+
+    function renderParentCard(s, riwayat) {
+      const tLalu = Number(s.Tunggakan_Lalu || 0);
+      const tTahunan = Number(s.Tagihan_Tahunan || 0);
+      const spp = Number(s.SPP_Berjalan || 0);
+      const total = tLalu + tTahunan + spp;
+
+      document.getElementById('parentCardContent').innerHTML = `
+        <div class="bg-white rounded-3xl shadow-xl overflow-hidden border border-slate-100">
+          <!-- Identitas Siswa -->
+          <div class="bg-emeraldDeep-900 text-white p-6 relative">
+            <div class="flex items-center justify-between text-[11px] text-emerald-200">
+              <span class="font-semibold">Kelas ${s.Kelas}</span>
+              <span class="font-mono bg-emeraldDeep-800 px-2.5 py-0.5 rounded-full border border-emeraldDeep-700">${s.Token_Kartu}</span>
+            </div>
+            <h2 class="text-xl font-extrabold mt-2 tracking-tight">${s.Nama_Siswa}</h2>
+            <p class="text-xs text-emerald-200 mt-0.5">NIS: ${s.NIS} • Wali: ${s.Nama_Wali || '-'}</p>
+          </div>
+
+          <div class="p-6 space-y-5">
+            <!-- Box Total Kewajiban -->
+            <div class="p-4 rounded-2xl ${total > 0 ? 'bg-amber-50/70 border border-amber-200' : 'bg-emerald-50 border border-emerald-200'}">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-600">Total Kewajiban Administrasi</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${total > 0 ? 'bg-amber-200/80 text-amber-950' : 'bg-emerald-200 text-emerald-950'}">
+                  ${total > 0 ? 'Belum Lunas' : 'Alhamdulillah Lunas'}
+                </span>
+              </div>
+              <p class="text-2xl font-extrabold text-emeraldDeep-950 mt-1 tabular-nums">${formatRupiah(total)}</p>
+
+              <div class="mt-3 pt-3 border-t border-slate-200/80 space-y-2 text-xs tabular-nums">
+                <div class="flex justify-between text-slate-600">
+                  <span>1. Tunggakan Tahun Lalu</span>
+                  <span class="font-bold ${tLalu > 0 ? 'text-rose-700' : 'text-slate-800'}">${formatRupiah(tLalu)}</span>
+                </div>
+                <div class="flex justify-between text-slate-600">
+                  <span>2. Sisa PMB / Daftar Ulang</span>
+                  <span class="font-bold text-slate-800">${formatRupiah(tTahunan)}</span>
+                </div>
+                <div class="flex justify-between text-slate-600">
+                  <span>3. SPP Berjalan (${s.Bulan_Menunggak || 0} bln)</span>
+                  <span class="font-bold text-slate-800">${formatRupiah(spp)}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Nomor Virtual Account Bank Muamalat -->
+            <div class="p-4 rounded-2xl bg-emeraldDeep-50 border border-emeraldDeep-200">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-extrabold text-emeraldDeep-900 uppercase tracking-wider">VA Bank Muamalat</span>
+                <span class="text-[10px] font-semibold text-emeraldDeep-700">Dapat dicicil / bebas nominal</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 mt-2">
+                <span class="font-mono font-extrabold text-base sm:text-lg text-emeraldDeep-950 tracking-wide">${s.No_VA}</span>
+                <button type="button" onclick="copyToClipboard('${s.No_VA}', 'Nomor VA Bank Muamalat berhasil disalin!')" class="px-3.5 py-2 rounded-xl bg-emeraldDeep-900 hover:bg-emeraldDeep-800 text-white text-xs font-bold shadow-xs transition shrink-0">
+                  Salin VA
+                </button>
+              </div>
+            </div>
+
+            <!-- Form Konfirmasi Transfer Mandiri -->
+            <form onsubmit="submitParentPaymentConfirm(event, '${s.NIS}', '${escapeHtml(s.Nama_Siswa)}', '${s.Token_Kartu}')" class="p-4 rounded-2xl border border-slate-200 bg-slate-50/60 space-y-3">
+              <h3 class="text-xs font-extrabold text-emeraldDeep-900">📤 Konfirmasi Transfer Mandiri</h3>
+              <p class="text-[11px] text-slate-500 leading-relaxed">Sudah transfer via M-Banking/ATM? Kirim konfirmasi agar segera diverifikasi oleh Admin Keuangan sekolah.</p>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Nominal yang Ditransfer (Rp) *</label>
+                <input type="number" id="parentPayNominal" required min="10000" value="${total > 0 ? total : (s.Tarif_SPP || 1070000)}" class="w-full text-xs px-3 py-2.5 rounded-xl border border-slate-300 bg-white tabular-nums font-bold" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Keterangan / No. Referensi Struk</label>
+                <input type="text" id="parentPayProof" placeholder="Contoh: Transfer M-Banking Muamalat tgl 13 Des" class="w-full text-xs px-3 py-2.5 rounded-xl border border-slate-300 bg-white" />
+              </div>
+              <button type="submit" id="btnParentConfirm" class="w-full py-3 rounded-xl bg-warmGold-500 hover:bg-warmGold-600 text-emeraldDeep-950 font-extrabold text-xs shadow-sm transition">
+                Kirim Konfirmasi Pembayaran
+              </button>
+            </form>
+
+            <!-- Riwayat Pembayaran -->
+            <div>
+              <h4 class="text-xs font-bold text-slate-700 mb-2">Riwayat Pembayaran Tercatat</h4>
+              ${riwayat.length === 0
+                ? `<p class="text-[11px] text-slate-400 italic">Belum ada riwayat transaksi terbaru.</p>`
+                : `<div class="space-y-2">${riwayat.map(r => `
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between text-xs">
+                      <div>
+                        <div class="font-bold text-slate-800 tabular-nums">${formatRupiah(r.Nominal)}</div>
+                        <div class="text-[10px] text-slate-500">${formatDateTime(r.Tanggal)} • ${r.Metode}</div>
+                      </div>
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${r.Status === 'Terverifikasi' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                        ${r.Status}
+                      </span>
+                    </div>
+                  `).join('')}</div>`
+              }
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    async function submitParentPaymentConfirm(e, nis, namaSiswa, token) {
+      e.preventDefault();
+      const btn = document.getElementById('btnParentConfirm');
+      const nominal = Number(document.getElementById('parentPayNominal').value) || 0;
+      const bukti = document.getElementById('parentPayProof').value.trim() || 'Konfirmasi via Kartu Digital HP';
+
+      btn.disabled = true;
+      btn.textContent = 'Mengirim Konfirmasi...';
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'konfirmasiBayarWali',
+            data: {
+              NIS: nis,
+              Nama_Siswa: namaSiswa,
+              Nominal: nominal,
+              Metode: 'Konfirmasi Kartu HP',
+              Bukti_URL: bukti
+            }
+          })
+        });
+        const result = await res.json();
+        if (result.status === 'success') {
+          showToast('Jazakumullahu khairan! Konfirmasi pembayaran berhasil dikirim ke Admin Keuangan.');
+          initParentCardMode(token);
+        } else {
+          showToast(result.message || 'Gagal mengirim konfirmasi.', 'error');
+        }
+      } catch (err) {
+        showToast('Konfirmasi dicatat secara lokal. Pastikan koneksi internet stabil.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Kirim Konfirmasi Pembayaran';
+      }
+    }
+
+    // =========================================================================
+    // 3. GERBANG LOGIN STAF & SINKRONISASI GOOGLE SHEETS LIVE
+    // =========================================================================
+    async function handleStaffLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('loginEmailInput').value.trim().toLowerCase();
+      const btn = document.getElementById('btnLoginSubmit');
+      btn.disabled = true;
+      btn.innerHTML = '<span>Memeriksa Akun...</span>';
+
+      try {
+        const res = await fetch(`${API_URL}?action=loginUser&email=${encodeURIComponent(email)}`);
+        const data = await res.json();
+        if (data.status === 'success' && data.user) {
+          state.user = {
+            Email: data.user.Email,
+            Nama_User: data.user.Nama_User || email,
+            Role: String(data.user.Role || 'ADMIN').toUpperCase(),
+            Kelas_Ampuan: String(data.user.Kelas_Ampuan || 'ALL').toUpperCase()
+          };
+          sessionStorage.setItem('amanah_staff_session', JSON.stringify(state.user));
+          enterStaffDashboard();
+        } else {
+          showToast(data.message || 'Email tidak terdaftar pada sheet Pengguna.', 'error');
+        }
+      } catch (err) {
+        showToast('Gagal menghubungi server Google Apps Script. Gunakan Akses Cepat di bawah jika offline.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<span>Masuk ke Dashboard</span><span>→</span>';
+      }
+    }
+
+    function quickLogin(role, kelas, namaUser) {
+      state.user = {
+        Email: `${role.toLowerCase()}@smpalirsyadsurabaya.sch.id`,
+        Nama_User: namaUser,
+        Role: role,
+        Kelas_Ampuan: kelas
+      };
+      sessionStorage.setItem('amanah_staff_session', JSON.stringify(state.user));
+      enterStaffDashboard();
+    }
+
+    function quickLoginWali() {
+      const cls = document.getElementById('quickWaliClassSelect').value;
+      quickLogin('WALIKELAS', cls, `Wali Kelas ${cls}`);
+    }
+
+    function logoutStaff() {
+      sessionStorage.removeItem('amanah_staff_session');
+      state.user = null;
+      document.getElementById('dashboardShell').classList.add('hidden');
+      document.getElementById('staffLoginShell').classList.remove('hidden');
+    }
+
+    function enterStaffDashboard() {
+      document.getElementById('staffLoginShell').classList.add('hidden');
+      document.getElementById('dashboardShell').classList.remove('hidden');
+
+      const u = state.user;
+      const roleLabels = {
+        ADMIN: 'Admin Keuangan (Akses Penuh 11 Kelas)',
+        KEPSEK: 'Kepala Sekolah (Pantauan Eksekutif)',
+        WALIKELAS: `Wali Kelas ${u.Kelas_Ampuan} (Rekaman Kelas Ampuan)`
+      };
+      document.getElementById('headerUserSubtitle').textContent = `${u.Nama_User} • ${roleLabels[u.Role] || u.Role}`;
+
+      // Sesuaikan hak akses elemen UI berdasarkan Role
+      const isAdmin = u.Role === 'ADMIN';
+      const isWali = u.Role === 'WALIKELAS';
+
+      document.getElementById('btnOpenAddSiswa').classList.toggle('hidden', !isAdmin);
+      document.getElementById('btnBulkH5').classList.toggle('hidden', u.Role === 'KEPSEK');
+      document.getElementById('btnBulkH7').classList.toggle('hidden', u.Role === 'KEPSEK');
+
+      const classSelect = document.getElementById('classFilterSelect');
+      if (isWali) {
+        classSelect.value = u.Kelas_Ampuan;
+        classSelect.disabled = true;
+      } else {
+        classSelect.value = 'ALL';
+        classSelect.disabled = false;
+      }
+
+      // Muat data live dari Google Sheets
+      syncLiveFromSheets(false);
+    }
+
+    async function syncLiveFromSheets(showNotif = true) {
+      const dot = document.getElementById('liveStatusDot');
+      const txt = document.getElementById('liveStatusText');
+      dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-ping';
+      txt.textContent = 'Menyinkronkan Google Sheets...';
+
+      const role = state.user ? state.user.Role : 'ADMIN';
+      const kelas = state.user ? state.user.Kelas_Ampuan : 'ALL';
+
+      try {
+        const res = await fetch(`${API_URL}?action=getDashboardData&role=${encodeURIComponent(role)}&kelas=${encodeURIComponent(kelas)}`);
+        const data = await res.json();
+
+        if (data.status === 'success' && Array.isArray(data.siswa)) {
+          state.isLiveConnected = true;
+          state.siswa = data.siswa.map(normalizeSiswaRow);
+          state.transaksi = Array.isArray(data.transaksi) ? data.transaksi.reverse() : [];
+          state.logWA = Array.isArray(data.logWA) ? data.logWA.reverse() : [];
+
+          dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse-subtle';
+          txt.textContent = `Terhubung Live: Google Sheets (${state.siswa.length} Siswa)`;
+          if (showNotif) showToast(`Data berhasil disinkronkan (${state.siswa.length} siswa dari AMANAH_DASHBOARD).`);
+        } else {
+          throw new Error(data.message || 'Format respons tidak valid');
+        }
+      } catch (err) {
+        state.isLiveConnected = false;
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+        txt.textContent = 'Mode Cadangan Lokal (Cek Koneksi)';
+        if (showNotif) showToast('Menggunakan data cadangan lokal karena gagal menjangkau API.', 'error');
+      }
+
+      updatePendingTrxBadge();
+      renderCurrentTab();
+    }
+
+    function normalizeSiswaRow(r) {
+      return {
+        NIS: String(r.NIS || '').trim(),
+        Nama_Siswa: String(r.Nama_Siswa || '').trim(),
+        Kelas: String(r.Kelas || '').trim().toUpperCase(),
+        Nama_Wali: String(r.Nama_Wali || '').trim(),
+        No_WA: String(r.No_WA || '').trim(),
+        No_VA: String(r.No_VA || '').trim(),
+        Token_Kartu: String(r.Token_Kartu || '').trim().toLowerCase(),
+        Tarif_SPP: Number(r.Tarif_SPP || 0),
+        Tunggakan_Lalu: Number(r.Tunggakan_Lalu || 0),
+        Tagihan_Tahunan: Number(r.Tagihan_Tahunan || 0),
+        SPP_Berjalan: Number(r.SPP_Berjalan || 0),
+        Bulan_Menunggak: Number(r.Bulan_Menunggak || 0),
+        Catatan_WaliKelas: String(r.Catatan_WaliKelas || '').trim()
+      };
+    }
+
+    // =========================================================================
+    // 4. NAVIGASI TAB & RENDERING ANALITIK
+    // =========================================================================
+    function switchTab(tab) {
+      state.activeTab = tab;
+      ['ringkasan', 'siswa', 'transaksi', 'logwa'].forEach(t => {
+        const view = document.getElementById('view-' + t);
+        const btn = document.getElementById('tab-' + t);
+        if (t === tab) {
+          view.classList.remove('hidden');
+          btn.classList.add('border-warmGold-500', 'bg-sandBg', 'text-emeraldDeep-900');
+          btn.classList.remove('border-transparent', 'text-emerald-100', 'hover:bg-emeraldDeep-800');
+        } else {
+          view.classList.add('hidden');
+          btn.classList.remove('border-warmGold-500', 'bg-sandBg', 'text-emeraldDeep-900');
+          btn.classList.add('border-transparent', 'text-emerald-100', 'hover:bg-emeraldDeep-800');
+        }
+      });
+      renderCurrentTab();
+    }
+
+    function renderCurrentTab() {
+      if (state.activeTab === 'ringkasan') renderOverview();
+      if (state.activeTab === 'siswa') renderStudentTable();
+      if (state.activeTab === 'transaksi') renderTransaksiTable();
+      if (state.activeTab === 'logwa') renderLogWaTable();
+    }
+
+    function getTotalTagihan(s) {
+      return (Number(s.Tunggakan_Lalu) || 0) + (Number(s.Tagihan_Tahunan) || 0) + (Number(s.SPP_Berjalan) || 0);
+    }
+
+    function isPriorityForPDF(s) {
+      return (Number(s.Bulan_Menunggak) || 0) >= 2 || (Number(s.Tunggakan_Lalu) || 0) > 0;
+    }
+
+    function renderOverview() {
+      const list = state.siswa;
+      let sumLalu = 0, sumTahunan = 0, sumSpp = 0;
+      let lancar = 0, tunggak1 = 0, prioritas = 0;
+
+      list.forEach(s => {
+        sumLalu += Number(s.Tunggakan_Lalu || 0);
+        sumTahunan += Number(s.Tagihan_Tahunan || 0);
+        sumSpp += Number(s.SPP_Berjalan || 0);
+
+        const tot = getTotalTagihan(s);
+        if (tot === 0) lancar++;
+        else if (isPriorityForPDF(s)) prioritas++;
+        else tunggak1++;
+      });
+
+      const grandTotal = sumLalu + sumTahunan + sumSpp;
+
+      document.getElementById('kpiTotalSiswa').textContent = `${list.length} Siswa`;
+      document.getElementById('kpiSiswaSub').textContent = state.user?.Role === 'WALIKELAS'
+        ? `Rombel Kelas ${state.user.Kelas_Ampuan}`
+        : `Tersebar di 11 rombel (7A–9D)`;
+      document.getElementById('kpiTunggakanLalu').textContent = formatRupiah(sumLalu);
+      document.getElementById('kpiTagihanTahunan').textContent = formatRupiah(sumTahunan);
+      document.getElementById('kpiTotalPiutang').textContent = formatRupiah(grandTotal);
+      document.getElementById('kpiSppBerjalanSub').textContent = `SPP Berjalan: ${formatRupiah(sumSpp)}`;
+
+      document.getElementById('statLancarCount').textContent = `${lancar} Siswa`;
+      document.getElementById('statTunggak1Count').textContent = `${tunggak1} Siswa`;
+      document.getElementById('statPrioritasCount').textContent = `${prioritas} Siswa`;
+
+      const classes = state.user?.Role === 'WALIKELAS' ? [state.user.Kelas_Ampuan] : ALL_CLASSES;
+      const tbody = document.getElementById('classSummaryTableBody');
+
+      tbody.innerHTML = classes.map(cls => {
+        const clsList = list.filter(s => s.Kelas === cls);
+        const clsLancar = clsList.filter(s => getTotalTagihan(s) === 0).length;
+        const rasio = clsList.length > 0 ? Math.round((clsLancar / clsList.length) * 100) : 100;
+        const cLalu = clsList.reduce((a, b) => a + Number(b.Tunggakan_Lalu || 0), 0);
+        const cTahunan = clsList.reduce((a, b) => a + Number(b.Tagihan_Tahunan || 0), 0);
+        const cSpp = clsList.reduce((a, b) => a + Number(b.SPP_Berjalan || 0), 0);
+        const cTot = cLalu + cTahunan + cSpp;
+
+        return `
+          <tr class="hover:bg-slate-50 transition">
+            <td class="py-3 px-4 font-extrabold text-emeraldDeep-900">Kelas ${cls}</td>
+            <td class="py-3 px-4 text-center">${clsList.length}</td>
+            <td class="py-3 px-4 text-center">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${rasio >= 75 ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                ${rasio}% (${clsLancar}/${clsList.length})
+              </span>
+            </td>
+            <td class="py-3 px-4 text-right text-slate-600">${formatRupiah(cLalu)}</td>
+            <td class="py-3 px-4 text-right text-slate-600">${formatRupiah(cTahunan)}</td>
+            <td class="py-3 px-4 text-right text-slate-600">${formatRupiah(cSpp)}</td>
+            <td class="py-3 px-4 text-right font-extrabold text-emeraldDeep-900">${formatRupiah(cTot)}</td>
+            <td class="py-3 px-4 text-center">
+              <button onclick="openClassStudents('${cls}')" class="text-xs font-bold text-emeraldDeep-700 hover:text-emeraldDeep-950 underline">
+                Buka Kelas →
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      renderStackedChart(classes);
+    }
+
+    function openClassStudents(cls) {
+      if (state.user?.Role !== 'WALIKELAS') {
+        document.getElementById('classFilterSelect').value = cls;
+      }
+      setQuickFilter('ALL');
+      switchTab('siswa');
+    }
+
+    function jumpToPriorityLetters() {
+      switchTab('siswa');
+      setQuickFilter('PRIORITAS_PDF');
+    }
+
+    function renderStackedChart(classes) {
+      const ctx = document.getElementById('stackedBarChart').getContext('2d');
+      const dLalu = classes.map(c => state.siswa.filter(s => s.Kelas === c).reduce((a, b) => a + Number(b.Tunggakan_Lalu || 0), 0));
+      const dTahunan = classes.map(c => state.siswa.filter(s => s.Kelas === c).reduce((a, b) => a + Number(b.Tagihan_Tahunan || 0), 0));
+      const dSpp = classes.map(c => state.siswa.filter(s => s.Kelas === c).reduce((a, b) => a + Number(b.SPP_Berjalan || 0), 0));
+
+      if (stackedChart) stackedChart.destroy();
+      stackedChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: classes,
+          datasets: [
+            { label: 'Tunggakan Lalu', data: dLalu, backgroundColor: '#BE123C', borderRadius: 4 },
+            { label: 'Sisa PMB / DU', data: dTahunan, backgroundColor: '#D4A373', borderRadius: 4 },
+            { label: 'SPP Berjalan', data: dSpp, backgroundColor: '#1B4332', borderRadius: 4 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 12, font: { family: 'Plus Jakarta Sans', size: 11 } } },
+            tooltip: { callbacks: { label: c => `${c.dataset.label}: ${formatRupiah(c.raw)}` } }
+          },
+          scales: {
+            x: { stacked: true, grid: { display: false } },
+            y: {
+              stacked: true,
+              ticks: { callback: v => 'Rp ' + (v / 1000000).toFixed(0) + ' jt' }
+            }
+          }
+        }
+      });
+    }
+
+    // =========================================================================
+    // 5. TABEL DATA SISWA & AKSI PENAGIHAN (WA H-5, H+7, SURAT PDF, KARTU)
+    // =========================================================================
+    function setQuickFilter(filterName) {
+      state.quickFilter = filterName;
+      document.querySelectorAll('.filter-pill').forEach(btn => {
+        btn.classList.remove('bg-emeraldDeep-900', 'text-white', 'ring-2', 'ring-offset-1', 'ring-emeraldDeep-700');
+      });
+      const activeBtn = document.getElementById('pill-' + filterName);
+      if (activeBtn) {
+        activeBtn.classList.add('bg-emeraldDeep-900', 'text-white', 'ring-2', 'ring-offset-1', 'ring-emeraldDeep-700');
+      }
+      renderStudentTable();
+    }
+
+    function renderStudentTable() {
+      const q = document.getElementById('searchInput').value.toLowerCase().trim();
+      const clsFilter = state.user?.Role === 'WALIKELAS'
+        ? state.user.Kelas_Ampuan
+        : document.getElementById('classFilterSelect').value;
+
+      const filtered = state.siswa.filter(s => {
+        const matchQ = !q ||
+          s.Nama_Siswa.toLowerCase().includes(q) ||
+          s.NIS.toLowerCase().includes(q) ||
+          s.No_VA.includes(q) ||
+          s.Token_Kartu.toLowerCase().includes(q);
+
+        const matchCls = clsFilter === 'ALL' || s.Kelas === clsFilter;
+        const tot = getTotalTagihan(s);
+        const prio = isPriorityForPDF(s);
+
+        let matchPill = true;
+        if (state.quickFilter === 'MENUNGGAK') matchPill = tot > 0;
+        if (state.quickFilter === 'PRIORITAS_PDF') matchPill = prio;
+        if (state.quickFilter === 'LUNAS') matchPill = tot === 0;
+
+        return matchQ && matchCls && matchPill;
+      });
+
+      document.getElementById('tableResultCount').textContent = `Menampilkan ${filtered.length} dari ${state.siswa.length} siswa`;
+
+      const tbody = document.getElementById('studentTableBody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="10" class="py-10 text-center text-slate-500">Tidak ada data siswa yang sesuai filter.</td></tr>`;
+        return;
+      }
+
+      const isKepsek = state.user?.Role === 'KEPSEK';
+
+      tbody.innerHTML = filtered.map(s => {
+        const tot = getTotalTagihan(s);
+        const prio = isPriorityForPDF(s);
+        const cardUrl = getParentCardUrl(s.Token_Kartu);
+
+        let statusBadge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">Lunas</span>`;
+        if (prio) {
+          statusBadge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-100 text-rose-800">${s.Bulan_Menunggak >= 2 ? `Nunggak ${s.Bulan_Menunggak} Bln` : 'Tunggakan Lalu'}</span>`;
+        } else if (tot > 0) {
+          statusBadge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">${s.Bulan_Menunggak > 0 ? `Nunggak ${s.Bulan_Menunggak} Bln` : 'Sisa PMB/DU'}</span>`;
+        }
+
+        return `
+          <tr class="hover:bg-slate-50/90 transition ${prio ? 'bg-rose-50/25' : ''}">
+            <td class="py-3 px-3">
+              <div class="font-bold text-slate-900">${s.Nama_Siswa}</div>
+              <div class="text-[11px] text-slate-500 font-mono">NIS: ${s.NIS}</div>
+            </td>
+            <td class="py-3 px-2.5 text-center">
+              <span class="px-2 py-0.5 rounded-md bg-emeraldDeep-50 text-emeraldDeep-900 font-bold border border-emeraldDeep-100">${s.Kelas}</span>
+            </td>
+            <td class="py-3 px-3">
+              <div class="font-mono text-[11px] text-slate-700">${s.No_VA}</div>
+              <div class="flex items-center gap-1.5 mt-1">
+                <a href="${cardUrl}" target="_blank" class="text-[10px] font-mono font-bold text-emeraldDeep-700 hover:underline bg-emeraldDeep-50 px-1.5 py-0.5 rounded border border-emeraldDeep-200">
+                  📱 ${s.Token_Kartu}
+                </a>
+                <button onclick="copyToClipboard('${cardUrl}', 'Link Kartu Digital ${s.Nama_Siswa} disalin!')" title="Salin Link Kartu Wali Murid" class="text-[10px] text-slate-500 hover:text-emeraldDeep-900 font-semibold">
+                  Salin Link
+                </button>
+              </div>
+            </td>
+            <td class="py-3 px-3 text-right ${s.Tunggakan_Lalu > 0 ? 'text-rose-700 font-bold' : 'text-slate-400'}">${formatRupiah(s.Tunggakan_Lalu)}</td>
+            <td class="py-3 px-3 text-right ${s.Tagihan_Tahunan > 0 ? 'text-amber-700 font-semibold' : 'text-slate-400'}">${formatRupiah(s.Tagihan_Tahunan)}</td>
+            <td class="py-3 px-3 text-right ${s.SPP_Berjalan > 0 ? 'text-slate-800 font-semibold' : 'text-slate-400'}">${formatRupiah(s.SPP_Berjalan)}</td>
+            <td class="py-3 px-3 text-right font-extrabold text-emeraldDeep-950">${formatRupiah(tot)}</td>
+            <td class="py-3 px-3 text-center">${statusBadge}</td>
+            <td class="py-3 px-3 max-w-[170px]">
+              <div class="flex items-start justify-between gap-1">
+                <p class="text-[11px] text-slate-600 line-clamp-2">${s.Catatan_WaliKelas || '-'}</p>
+                ${!isKepsek ? `<button onclick="openCatatanModal('${s.NIS}')" title="Edit Catatan Wali Kelas" class="text-slate-400 hover:text-emeraldDeep-900 shrink-0">✏️</button>` : ''}
+              </div>
+            </td>
+            <td class="py-3 px-3 text-center whitespace-nowrap">
+              <div class="inline-flex items-center gap-1">
+                ${!isKepsek ? `
+                  <button onclick="openWaModal('${s.NIS}', 'H-5')" title="Kirim Pengingat WA H-5" class="px-2 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-[10px] font-bold transition">
+                    WA H-5
+                  </button>
+                  <button onclick="openWaModal('${s.NIS}', 'H+7')" title="Kirim Pengingat WA H+7" class="px-2 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-[10px] font-bold transition">
+                    WA H+7
+                  </button>
+                ` : ''}
+                ${prio ? `
+                  <button onclick="openPdfModal('${s.NIS}')" title="Cetak Surat Panggilan Resmi PDF" class="px-2 py-1 rounded-lg bg-rose-700 hover:bg-rose-800 text-white text-[10px] font-bold shadow-xs transition">
+                    📄 Surat PDF
+                  </button>
+                ` : ''}
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 6. AKSI WHATSAPP (H-5 & H+7) + LOGGING KE GOOGLE SHEETS
+    // =========================================================================
+    function getParentCardUrl(token) {
+      const baseUrl = window.location.origin + window.location.pathname;
+      return `${baseUrl}?token=${encodeURIComponent(token)}`;
+    }
+
+    function buildWaMessage(s, type) {
+      const tot = getTotalTagihan(s);
+      const linkKartu = getParentCardUrl(s.Token_Kartu);
+      const wali = s.Nama_Wali || `Wali Murid dari ${s.Nama_Siswa}`;
+
+      if (type === 'H-5') {
+        return `Assalamu'alaikum Wr. Wb.\nYth. Bapak/Ibu ${wali} (Ananda *${s.Nama_Siswa}* - Kelas ${s.Kelas}),\n\nMengingatkan dengan hormat kewajiban administrasi sekolah menjelang jatuh tempo tanggal 10 dengan rincian:\n• Tunggakan Tahun Lalu: ${formatRupiah(s.Tunggakan_Lalu)}\n• Sisa PMB / Daftar Ulang: ${formatRupiah(s.Tagihan_Tahunan)}\n• SPP Berjalan (${s.Bulan_Menunggak} bln): ${formatRupiah(s.SPP_Berjalan)}\n*Total Kewajiban: ${formatRupiah(tot)}*\n\nPembayaran dapat ditransfer melalui Virtual Account Bank Muamalat:\n*No. VA: ${s.No_VA}*\n\nCek rincian & konfirmasi bukti transfer via Kartu Digital:\n${linkKartu}\n\nJazakumullahu khairan katsiran.\n_Bagian Keuangan SMP Al-Irsyad Surabaya_`;
+      } else {
+        return `Assalamu'alaikum Wr. Wb.\nYth. Bapak/Ibu ${wali} (Ananda *${s.Nama_Siswa}* - Kelas ${s.Kelas}),\n\nMenginformasikan bahwa tagihan administrasi pendidikan telah melewati jadwal jatuh tempo dengan total sebesar *${formatRupiah(tot)}*.\nMohon segera menyelesaikan pembayaran melalui:\n*VA Bank Muamalat: ${s.No_VA}*\n\nCek rincian & konfirmasi pembayaran via Kartu Digital:\n${linkKartu}\n\nApabila Bapak/Ibu sudah melakukan pembayaran, mohon abaikan pesan ini atau konfirmasikan melalui tautan di atas.\n_Bagian Keuangan SMP Al-Irsyad Surabaya_`;
+      }
+    }
+
+    function openWaModal(nis, defaultType = 'H-5') {
+      const s = state.siswa.find(item => item.NIS === nis);
+      if (!s) return;
+      state.selectedWaStudent = s;
+      document.getElementById('waModalSubtitle').textContent = `${s.Nama_Siswa} (Kelas ${s.Kelas}) • Total: ${formatRupiah(getTotalTagihan(s))}`;
+      document.getElementById('waTypeSelect').value = defaultType;
+      document.getElementById('waPhoneInput').value = s.No_WA || '';
+      refreshWaPreview();
+
+      const modal = document.getElementById('waModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function refreshWaPreview() {
+      if (!state.selectedWaStudent) return;
+      const type = document.getElementById('waTypeSelect').value;
+      document.getElementById('waTextPreview').value = buildWaMessage(state.selectedWaStudent, type);
+    }
+
+    function copyWaText() {
+      copyToClipboard(document.getElementById('waTextPreview').value, 'Pesan WhatsApp berhasil disalin!');
+    }
+
+    async function dispatchWaAction(openWaWeb) {
+      const s = state.selectedWaStudent;
+      if (!s) return;
+      const type = document.getElementById('waTypeSelect').value;
+      const phone = document.getElementById('waPhoneInput').value.trim();
+      const text = document.getElementById('waTextPreview').value;
+
+      closeModal('waModal');
+
+      if (openWaWeb) {
+        const cleanPhone = phone.replace(/[^0-9]/g, '');
+        const waUrl = cleanPhone
+          ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(text)}`
+          : `https://wa.me/?text=${encodeURIComponent(text)}`;
+        window.open(waUrl, '_blank');
+      }
+
+      // Catat ke Google Sheets Log_WA
+      try {
+        await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'catatLogWA',
+            nis: s.NIS,
+            jenisPesan: type,
+            noWA: phone || '-',
+            statusKirim: openWaWeb ? 'Terkirim via WA' : 'Dicatat Manual'
+          })
+        });
+        showToast(`Log pengiriman WA (${type}) untuk ${s.Nama_Siswa} tersimpan.`);
+        syncLiveFromSheets(false);
+      } catch (err) {
+        showToast('Log WA dicatat sementara.', 'error');
+      }
+    }
+
+    async function triggerBulkBlast(jenisPesan) {
+      const clsFilter = state.user?.Role === 'WALIKELAS'
+        ? state.user.Kelas_Ampuan
+        : document.getElementById('classFilterSelect').value;
+
+      showToast(`Memproses antrean Blast WA ${jenisPesan} (${clsFilter === 'ALL' ? 'Semua Kelas' : 'Kelas ' + clsFilter})...`);
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'kirimWAMassal',
+            jenisPesan: jenisPesan,
+            kelasFilter: clsFilter
+          })
+        });
+        const data = await res.json();
+        if (data.status === 'success') {
+          showToast(data.message || `Blast WA ${jenisPesan} selesai diproses.`);
+          syncLiveFromSheets(false);
+        } else {
+          showToast(data.message || 'Gagal memproses blast WA.', 'error');
+        }
+      } catch (err) {
+        showToast('Gagal menghubungi server untuk Blast WA massal.', 'error');
+      }
+    }
+
+    // =========================================================================
+    // 7. GENERATOR SURAT PANGGILAN RESMI PDF (>= 2 BULAN)
+    // =========================================================================
+    function openPdfModal(nis) {
+      const s = state.siswa.find(item => item.NIS === nis);
+      if (!s) return;
+      state.selectedPdfStudent = s;
+      updatePdfLetterPreview();
+
+      const modal = document.getElementById('pdfModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function updatePdfLetterPreview() {
+      const s = state.selectedPdfStudent;
+      if (!s) return;
+      const jadwal = document.getElementById('pdfScheduleInput').value.trim() || 'Senin, 21 Desember 2026 Pukul 09.00 WIB';
+      const tLalu = Number(s.Tunggakan_Lalu || 0);
+      const tTahunan = Number(s.Tagihan_Tahunan || 0);
+      const spp = Number(s.SPP_Berjalan || 0);
+      const total = tLalu + tTahunan + spp;
+      const tglSurat = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+      const noSurat = `421.3/${String(s.NIS).slice(-3)}/SMP-AI/XII/2026`;
+
+      document.getElementById('printableLetterArea').innerHTML = `
+        <div style="text-align: center; border-bottom: 3px double #000; padding-bottom: 10px; margin-bottom: 18px;">
+          <div style="font-size: 12pt; font-weight: bold; letter-spacing: 0.5px;">YAYASAN PERGURUAN AL-IRSYAD SURABAYA</div>
+          <div style="font-size: 15pt; font-weight: bold; margin: 2px 0;">SMP AL-IRSYAD SURABAYA</div>
+          <div style="font-size: 9.5pt;">Jl. Sultan Iskandar Muda No. 46, Surabaya • Email: keuangan@smpalirsyadsurabaya.sch.id</div>
+        </div>
+
+        <table style="width: 100%; margin-bottom: 16px; font-size: 11pt;">
+          <tr>
+            <td style="width: 14%;">Nomor</td>
+            <td style="width: 2%;">:</td>
+            <td style="width: 50%;">${noSurat}</td>
+            <td style="text-align: right;">Surabaya, ${tglSurat}</td>
+          </tr>
+          <tr>
+            <td>Lampiran</td>
+            <td>:</td>
+            <td colspan="2">-</td>
+          </tr>
+          <tr>
+            <td>Perihal</td>
+            <td>:</td>
+            <td colspan="2"><strong>Undangan Silaturahmi & Penyelesaian Administrasi Pendidikan</strong></td>
+          </tr>
+        </table>
+
+        <p style="margin-bottom: 12px;">
+          Kepada Yth.<br/>
+          <strong>Bapak/Ibu ${s.Nama_Wali || 'Orang Tua / Wali Murid'}</strong><br/>
+          Wali dari Ananda <strong>${s.Nama_Siswa}</strong> (Kelas ${s.Kelas} / NIS ${s.NIS})<br/>
+          Di Tempat
+        </p>
+
+        <p style="margin-bottom: 10px;"><em>Assalamu'alaikum Warahmatullahi Wabarakatuh,</em></p>
+        <p style="margin-bottom: 10px; text-align: justify;">
+          Semoga Allah SWT senantiasa melimpahkan rahmat, kesehatan, dan kelancaran rezeki dalam setiap aktivitas Bapak/Ibu sekeluarga. Sehubungan dengan catatan administrasi keuangan pendidikan ananda hingga bulan ini yang telah melewati <strong>${s.Bulan_Menunggak} bulan</strong>, bersama ini kami sampaikan rincian kewajiban administrasi sebagai berikut:
+        </p>
+
+        <table style="width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 10.5pt;">
+          <thead>
+            <tr style="background-color: #f3f4f6;">
+              <th style="border: 1px solid #333; padding: 7px 10px; text-align: left;">Pos Kewajiban Administrasi</th>
+              <th style="border: 1px solid #333; padding: 7px 10px; text-align: right;">Nominal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="border: 1px solid #333; padding: 6px 10px;">Tunggakan Tahun Ajaran Sebelumnya</td>
+              <td style="border: 1px solid #333; padding: 6px 10px; text-align: right;">${formatRupiah(tLalu)}</td>
+            </tr>
+            <tr>
+              <td style="border: 1px solid #333; padding: 6px 10px;">Sisa Uang PMB / Daftar Ulang & Kegiatan</td>
+              <td style="border: 1px solid #333; padding: 6px 10px; text-align: right;">${formatRupiah(tTahunan)}</td>
+            </tr>
+            <tr>
+              <td style="border: 1px solid #333; padding: 6px 10px;">SPP Tahun Berjalan (${s.Bulan_Menunggak} Bulan)</td>
+              <td style="border: 1px solid #333; padding: 6px 10px; text-align: right;">${formatRupiah(spp)}</td>
+            </tr>
+            <tr style="background-color: #f9fafb;">
+              <td style="border: 1px solid #333; padding: 7px 10px; font-weight: bold;">TOTAL KEWAJIBAN ADMINISTRASI</td>
+              <td style="border: 1px solid #333; padding: 7px 10px; text-align: right; font-weight: bold;">${formatRupiah(total)}</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p style="margin-bottom: 8px; text-align: justify;">
+          Untuk menjaga kelancaran proses pendidikan ananda serta bermusyawarah mencari solusi terbaik bersama, kami mengharap kehadiran Bapak/Ibu di sekolah pada:
+        </p>
+
+        <table style="width: 100%; margin: 8px 0 12px 18px; font-size: 11pt;">
+          <tr><td style="width: 22%;">Hari / Tanggal</td><td style="width: 2%;">:</td><td><strong>${jadwal}</strong></td></tr>
+          <tr><td>Tempat</td><td>:</td><td>Ruang Kepala Sekolah / Ruang Keuangan SMP Al-Irsyad Surabaya</td></tr>
+          <tr><td>Agenda</td><td>:</td><td>Silaturahmi & Musyawarah Penyelesaian Administrasi</td></tr>
+        </table>
+
+        <p style="margin-bottom: 10px; text-align: justify;">
+          Apabila Bapak/Ibu telah menunaikan kewajiban tersebut melalui <strong>Virtual Account Bank Muamalat (${s.No_VA})</strong> sebelum jadwal pertemuan, mohon dapat mengonfirmasikan bukti transfer kepada bagian Keuangan Sekolah.
+        </p>
+
+        <p style="margin-bottom: 10px;">
+          Demikian surat undangan ini kami sampaikan. Atas perhatian dan kerja sama Bapak/Ibu, kami ucapkan <em>Jazakumullahu khairan katsiran</em>.
+        </p>
+        <p style="margin-bottom: 24px;"><em>Wassalamu'alaikum Warahmatullahi Wabarakatuh.</em></p>
+
+        <table style="width: 100%; margin-top: 20px; font-size: 11pt;">
+          <tr>
+            <td style="width: 50%; text-align: center; vertical-align: top;">
+              Mengetahui,<br/>Kepala SMP Al-Irsyad Surabaya
+              <div style="height: 60px;"></div>
+              <strong>( ___________________________ )</strong>
+            </td>
+            <td style="width: 50%; text-align: center; vertical-align: top;">
+              Hormat kami,<br/>Wali Kelas ${s.Kelas} / Admin Keuangan
+              <div style="height: 60px;"></div>
+              <strong>( ___________________________ )</strong>
+            </td>
+          </tr>
+        </table>
+      `;
+    }
+
+    function downloadClientPDF() {
+      const s = state.selectedPdfStudent;
+      if (!s) return;
+      const element = document.getElementById('printableLetterArea');
+      const fileName = `Surat_Panggilan_${s.Kelas}_${s.Nama_Siswa.replace(/\s+/g, '_')}.pdf`;
+
+      showToast('Menyiapkan unduhan PDF Surat Panggilan...');
+      html2pdf().set({
+        margin: [10, 12, 10, 12],
+        filename: fileName,
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2 },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+      }).from(element).save();
+    }
+
+    async function generateServerDrivePDF() {
+      const s = state.selectedPdfStudent;
+      if (!s) return;
+      const jadwal = document.getElementById('pdfScheduleInput').value.trim();
+      const btn = document.getElementById('btnServerPdf');
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan ke Drive...';
+
+      try {
+        const res = await fetch(`${API_URL}?action=generateSuratPDF&nis=${encodeURIComponent(s.NIS)}&tglUndangan=${encodeURIComponent(jadwal)}`);
+        const data = await res.json();
+        if (data.status === 'success' && data.downloadUrl) {
+          showToast('Surat PDF berhasil dibuat di Google Drive!');
+          window.open(data.downloadUrl, '_blank');
+        } else {
+          showToast(data.message || 'Gagal membuat PDF di server.', 'error');
+        }
+      } catch (err) {
+        showToast('Gagal terhubung ke Google Drive API. Gunakan tombol Unduh PDF Langsung.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<span>☁️ Simpan PDF ke Google Drive</span>';
+      }
+    }
+
+    // =========================================================================
+    // 8. TAMBAH SISWA MUTASI & UPDATE CATATAN WALI KELAS
+    // =========================================================================
+    function openAddSiswaModal() {
+      document.getElementById('addSiswaForm').reset();
+      const nextNum = 26054 + state.siswa.length;
+      document.getElementById('newNis').value = String(nextNum);
+      previewAutoToken();
+
+      const modal = document.getElementById('siswaModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function previewAutoToken() {
+      const nis = document.getElementById('newNis').value.trim();
+      const kelas = document.getElementById('newKelas').value.toLowerCase();
+      const nama = document.getElementById('newNama').value.trim();
+      const firstWord = nama.replace(/[^a-zA-Z\s]/g, '').trim().split(/\s+/)[0].toLowerCase() || 'siswa';
+      const rand = Math.floor(100 + Math.random() * 900);
+
+      document.getElementById('newToken').value = `${kelas}-${firstWord}-s${rand}`;
+      document.getElementById('newVa').value = `8871008211${nis.slice(-5).padStart(5, '0')}`;
+    }
+
+    async function submitAddSiswa(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btnSaveNewSiswa');
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan...';
+
+      const payloadData = {
+        NIS: document.getElementById('newNis').value.trim(),
+        Nama_Siswa: document.getElementById('newNama').value.trim(),
+        Kelas: document.getElementById('newKelas').value,
+        Nama_Wali: document.getElementById('newWali').value.trim(),
+        No_WA: document.getElementById('newWa').value.trim(),
+        No_VA: document.getElementById('newVa').value.trim(),
+        Token_Kartu: document.getElementById('newToken').value.trim(),
+        Tarif_SPP: Number(document.getElementById('newTarifSpp').value) || 0,
+        Tunggakan_Lalu: Number(document.getElementById('newTunggakanLalu').value) || 0,
+        Tagihan_Tahunan: Number(document.getElementById('newTagihanTahunan').value) || 0,
+        SPP_Berjalan: Number(document.getElementById('newSppBerjalan').value) || 0,
+        Bulan_Menunggak: Number(document.getElementById('newBulanMenunggak').value) || 0,
+        Catatan_WaliKelas: document.getElementById('newCatatan').value.trim()
+      };
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'addSiswa', data: payloadData })
+        });
+        const result = await res.json();
+        if (result.status === 'success') {
+          showToast(`Siswa ${payloadData.Nama_Siswa} berhasil ditambahkan dengan token ${result.token || payloadData.Token_Kartu}!`);
+          closeModal('siswaModal');
+          syncLiveFromSheets(false);
+        } else {
+          showToast(result.message || 'Gagal menyimpan data siswa.', 'error');
+        }
+      } catch (err) {
+        showToast('Gagal menyimpan ke Google Sheets.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Simpan ke Google Sheets';
+      }
+    }
+
+    function openCatatanModal(nis) {
+      const s = state.siswa.find(item => item.NIS === nis);
+      if (!s) return;
+      document.getElementById('catatanNis').value = s.NIS;
+      document.getElementById('catatanStudentName').textContent = `${s.Nama_Siswa} (Kelas ${s.Kelas})`;
+      document.getElementById('catatanTextInput').value = s.Catatan_WaliKelas || '';
+
+      const modal = document.getElementById('catatanModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    async function submitUpdateCatatan(e) {
+      e.preventDefault();
+      const nis = document.getElementById('catatanNis').value;
+      const catatan = document.getElementById('catatanTextInput').value.trim();
+      const btn = document.getElementById('btnSaveCatatan');
+      btn.disabled = true;
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'updateCatatan', nis: nis, catatan: catatan })
+        });
+        const data = await res.json();
+        if (data.status === 'success') {
+          showToast('Catatan wali kelas berhasil diperbarui.');
+          closeModal('catatanModal');
+          syncLiveFromSheets(false);
+        }
+      } catch (err) {
+        showToast('Gagal memperbarui catatan.', 'error');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    // =========================================================================
+    // 9. VERIFIKASI TRANSAKSI & LOG WA TABLES
+    // =========================================================================
+    function updatePendingTrxBadge() {
+      const pending = state.transaksi.filter(t => String(t.Status) === 'Menunggu Verifikasi').length;
+      document.getElementById('pendingTrxBadge').textContent = pending;
+    }
+
+    function renderTransaksiTable() {
+      const tbody = document.getElementById('transaksiTableBody');
+      const isAdmin = state.user?.Role === 'ADMIN';
+
+      if (state.transaksi.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-500">Belum ada data transaksi pada sheet Transaksi.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = state.transaksi.map(t => {
+        const isPending = String(t.Status) === 'Menunggu Verifikasi';
+        return `
+          <tr class="hover:bg-slate-50 transition">
+            <td class="py-3 px-4">
+              <div class="font-mono font-bold text-slate-800">${t.ID_Transaksi || '-'}</div>
+              <div class="text-[11px] text-slate-500">${formatDateTime(t.Tanggal)}</div>
+            </td>
+            <td class="py-3 px-4">
+              <div class="font-bold text-slate-900">${t.Nama_Siswa || '-'}</div>
+              <div class="text-[11px] text-slate-500 font-mono">NIS: ${t.NIS}</div>
+            </td>
+            <td class="py-3 px-4 text-right font-extrabold text-emeraldDeep-900">${formatRupiah(t.Nominal)}</td>
+            <td class="py-3 px-4">
+              <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-semibold text-[11px]">${t.Metode || '-'}</span>
+            </td>
+            <td class="py-3 px-4 text-slate-600 max-w-xs">${t.Bukti_URL || '-'}</td>
+            <td class="py-3 px-4 text-center">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${isPending ? 'bg-amber-100 text-amber-800' : (t.Status === 'Terverifikasi' ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800')}">
+                ${t.Status}
+              </span>
+            </td>
+            <td class="py-3 px-4 text-center whitespace-nowrap">
+              ${isPending && isAdmin ? `
+                <div class="inline-flex gap-1">
+                  <button onclick="processVerifyTrx('${t.ID_Transaksi}', 'Terverifikasi')" class="px-2.5 py-1 rounded-lg bg-emeraldDeep-900 hover:bg-emeraldDeep-800 text-white text-[10px] font-bold">✓ Verifikasi</button>
+                  <button onclick="processVerifyTrx('${t.ID_Transaksi}', 'Ditolak')" class="px-2 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 text-[10px] font-bold">Tolak</button>
+                </div>
+              ` : `<span class="text-[11px] text-slate-400">${isPending ? 'Menunggu Admin' : 'Selesai'}</span>`}
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function processVerifyTrx(idTrx, statusBaru) {
+      showToast(`Memproses status transaksi ${idTrx}...`);
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'verifikasiTransaksi',
+            idTransaksi: idTrx,
+            statusBaru: statusBaru
+          })
+        });
+        const data = await res.json();
+        if (data.status === 'success') {
+          showToast(data.message || 'Transaksi berhasil diverifikasi & memotong tagihan siswa.');
+          syncLiveFromSheets(false);
+        }
+      } catch (err) {
+        showToast('Gagal memperbarui status transaksi.', 'error');
+      }
+    }
+
+    function renderLogWaTable() {
+      const tbody = document.getElementById('logWaTableBody');
+      if (state.logWA.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-500">Belum ada riwayat pengiriman WhatsApp pada sheet Log_WA.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = state.logWA.map(l => {
+        const siswaObj = state.siswa.find(s => s.NIS === String(l.NIS));
+        return `
+          <tr class="hover:bg-slate-50 transition">
+            <td class="py-3 px-4 font-mono text-slate-600">${formatDateTime(l.Waktu_Kirim)}</td>
+            <td class="py-3 px-4 font-mono text-slate-700">${l.NIS}</td>
+            <td class="py-3 px-4 font-bold text-slate-900">${siswaObj ? siswaObj.Nama_Siswa : '-'}</td>
+            <td class="py-3 px-4">
+              <span class="px-2 py-0.5 rounded bg-emeraldDeep-50 text-emeraldDeep-900 font-bold text-[11px] border border-emeraldDeep-100">${l.Jenis_Pesan}</span>
+            </td>
+            <td class="py-3 px-4 font-mono text-slate-700">${l.No_WA || '-'}</td>
+            <td class="py-3 px-4 text-center">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">${l.Status_Kirim || 'Terkirim'}</span>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 10. HELPER UTILITIES
+    // =========================================================================
+    function formatRupiah(val) {
+      return 'Rp ' + (Number(val) || 0).toLocaleString('id-ID');
+    }
+
+    function formatDateTime(val) {
+      if (!val) return '-';
+      const str = String(val);
+      if (str.includes('T')) {
+        return str.replace('T', ' ').slice(0, 16);
+      }
+      return str;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    function copyToClipboard(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(msg);
+      } catch (e) {
+        showToast('Gagal menyalin teks.', 'error');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const div = document.createElement('div');
+      const style = type === 'error'
+        ? 'bg-rose-800 text-white border-rose-600'
+        : 'bg-emeraldDeep-900 text-white border-emeraldDeep-700';
+      div.className = `${style} border px-4 py-3 rounded-xl shadow-lg text-xs font-semibold flex items-center justify-between gap-3 pointer-events-auto`;
+      div.innerHTML = `<span>${message}</span><button onclick="this.parentElement.remove()" class="text-white/70 hover:text-white font-bold">&times;</button>`;
+      container.appendChild(div);
+      setTimeout(() => { if (div.parentElement) div.remove(); }, 4500);
+    }
+  </script>
+</body>
+</html>
