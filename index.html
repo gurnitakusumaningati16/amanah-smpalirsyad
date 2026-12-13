@@ -1639,7 +1639,7 @@ _Bagian Keuangan SMP Al-Irsyad Surabaya_`;
       const noSurat = document.getElementById('pdfNoSuratInput').value.trim() || `421.3/${String(s.NIS).slice(-3)}/SMP-AI/XII/2026`;
       const hariTanggal = document.getElementById('pdfHariTanggalInput').value.trim() || 'Rabu, 16 Desember 2026';
       const waktu = document.getElementById('pdfWaktuInput').value.trim() || 'Pukul 09.00 – 11.00 WIB';
-      const kepsekName = document.getElementById('pdfKepsekNameInput').value.trim() || 'Kepala SMP Al-Irsyad Surabaya';
+      const kepsekName = document.getElementById('pdfKepsekNameInput').value.trim() || 'Dody Sukindro, S.Pd.';
       const waliKelasName = document.getElementById('pdfWaliKelasNameInput').value.trim();
 
       const tLalu = Number(s.Tunggakan_Lalu || 0);
@@ -1657,7 +1657,6 @@ _Bagian Keuangan SMP Al-Irsyad Surabaya_`;
         ? `Wali Kelas ${s.Kelas} (${waliKelasName}) & Koordinator Administrasi Keuangan`
         : `Wali Kelas ${s.Kelas} & Koordinator Administrasi Keuangan`;
 
-      // Payload QR Verifikasi Digital khusus Kepala Sekolah
       const qrText = [
         'SAH - DOKUMEN ELEKTRONIK RESMI',
         'SMP AL-IRSYAD SURABAYA (YPAS)',
@@ -1670,32 +1669,32 @@ _Bagian Keuangan SMP Al-Irsyad Surabaya_`;
 
       document.getElementById('printableLetterArea').innerHTML = `
         <!-- KOP SURAT RESMI YPAS - SMP AL-IRSYAD SURABAYA -->
-        <div style="border-bottom: 4px double #000; padding-bottom: 6px; margin-bottom: 14px;">
+        <div style="border-bottom: 4px double #000000; padding-bottom: 5px; margin-bottom: 10px; color: #000000;">
           <table style="width: 100%; border-collapse: collapse;">
             <tr>
-              <td style="width: 17%; text-align: center; vertical-align: middle;">
-                <img src="./logo-spelsyad.png" alt="Logo YPAS" onerror="handleLogoFallback(this, 'YPAS')" style="max-height: 74px; max-width: 80px; object-fit: contain; margin: 0 auto; display: block;" />
+              <td style="width: 16%; text-align: center; vertical-align: middle;">
+                <img src="./logo-spelsyad.png" alt="Logo YPAS" onerror="handleLogoFallback(this, 'YPAS')" style="max-height: 68px; max-width: 75px; object-fit: contain; margin: 0 auto; display: block;" />
               </td>
-              <td style="width: 83%; text-align: center; vertical-align: middle; line-height: 1.25;">
-                <div style="font-size: 12pt; font-weight: bold; color: #000;">YAYASAN PERGURUAN AL-IRSYAD SURABAYA (YPAS)</div>
-                <div style="font-size: 15pt; font-weight: bold; color: #000; margin: 2px 0;">SMP AL-IRSYAD (TERAKREDITASI A)</div>
-                <div style="font-size: 9pt; font-weight: bold; color: #000;">Jl. Sultan Iskandar Muda No. 46 Telp. (031) 3293657 Fax. (031) 3287287 Surabaya – 60155</div>
-                <div style="font-size: 9pt; font-weight: bold; color: #000;">
+              <td style="width: 84%; text-align: center; vertical-align: middle; line-height: 1.22;">
+                <div style="font-size: 11.5pt; font-weight: bold;">YAYASAN PERGURUAN AL-IRSYAD SURABAYA (YPAS)</div>
+                <div style="font-size: 14.5pt; font-weight: bold; margin: 2px 0;">SMP AL-IRSYAD (TERAKREDITASI A)</div>
+                <div style="font-size: 8.5pt; font-weight: bold;">Jl. Sultan Iskandar Muda No. 46 Telp. (031) 3293657 Fax. (031) 3287287 Surabaya – 60155</div>
+                <div style="font-size: 8.5pt; font-weight: bold;">
                   Email : <span style="color: #0000EE; text-decoration: underline;">smpalirsyadsurabaya@gmail.com</span>, Website : <span style="color: #0000EE; text-decoration: underline;">http://ypas.or.id</span>
                 </div>
               </td>
             </tr>
           </table>
-          <table style="width: 100%; font-size: 9.5pt; font-weight: bold; margin-top: 5px; color: #000;">
+          <table style="width: 100%; font-size: 9pt; font-weight: bold; margin-top: 4px;">
             <tr>
-              <td style="text-align: left; padding-left: 12px;">NSS. 204 0560 08 077</td>
-              <td style="text-align: right; padding-right: 12px;">NPSN. 20532640</td>
+              <td style="text-align: left; padding-left: 10px;">NSS. 204 0560 08 077</td>
+              <td style="text-align: right; padding-right: 10px;">NPSN. 20532640</td>
             </tr>
           </table>
         </div>
 
         <!-- HEADER NOMOR SURAT & TANGGAL -->
-        <table style="width: 100%; margin-bottom: 12px; font-size: 10.5pt;">
+        <table style="width: 100%; margin-bottom: 10px; font-size: 10pt; color: #000000;">
           <tr>
             <td style="width: 13%;">Nomor</td>
             <td style="width: 2%;">:</td>
@@ -1715,7 +1714,7 @@ _Bagian Keuangan SMP Al-Irsyad Surabaya_`;
         </table>
 
         <!-- TUJUAN SURAT -->
-        <p style="margin-bottom: 10px; font-size: 10.5pt;">
+        <p style="margin-bottom: 8px; font-size: 10pt; color: #000000;">
           Kepada Yth.<br/>
           <strong>Bapak/Ibu ${s.Nama_Wali || 'Orang Tua / Wali Murid'}</strong><br/>
           Wali dari Ananda <strong>${s.Nama_Siswa}</strong> (Kelas ${s.Kelas} / NIS ${s.NIS})<br/>
@@ -1723,95 +1722,90 @@ _Bagian Keuangan SMP Al-Irsyad Surabaya_`;
         </p>
 
         <!-- REDAKSI PEMBUKA & DOA -->
-        <p style="margin-bottom: 8px;"><em>Assalamu'alaikum Warahmatullahi Wabarakatuh,</em></p>
-        <p style="margin-bottom: 9px; text-align: justify;">
+        <p style="margin-bottom: 6px; font-size: 10pt;"><em>Assalamu'alaikum Warahmatullahi Wabarakatuh,</em></p>
+        <p style="margin-bottom: 8px; text-align: justify; font-size: 10pt;">
           Puji syukur ke hadirat Allah SWT atas segala limpahan rahmat dan karunia-Nya. Shalawat serta salam semoga senantiasa tercurah kepada junjungan kita Nabi Muhammad SAW. Doa terbaik kami panjatkan semoga Bapak/Ibu beserta keluarga senantiasa berada dalam lindungan Allah SWT, diberikan kesehatan wal'afiat, serta dilancarkan segala ikhtiar rezekinya.
         </p>
 
-        <p style="margin-bottom: 10px; text-align: justify;">
+        <p style="margin-bottom: 8px; text-align: justify; font-size: 10pt;">
           Sehubungan dengan kelancaran proses pendidikan dan pemenuhan hak belajar Ananda <strong>${s.Nama_Siswa}</strong> (No. Virtual Account Bank Muamalat: <strong>${s.No_VA}</strong>), bersama surat ini kami bermaksud mengundang Bapak/Ibu untuk hadir bersilaturahmi dan bermusyawarah dengan pihak sekolah. Berdasarkan catatan bagian administrasi keuangan kami per tanggal ${tglSurat}, terdapat amanah biaya pendidikan Ananda yang belum terselesaikan ${keteranganDurasi} dengan rincian sebagai berikut:
         </p>
 
         <!-- TABEL RINCIAN 3 POS -->
-        <table style="width: 100%; border-collapse: collapse; margin: 10px 0 12px 0; font-size: 10pt;">
+        <table style="width: 100%; border-collapse: collapse; margin: 8px 0 10px 0; font-size: 9.5pt;">
           <thead>
             <tr style="background-color: #f0f9f4;">
-              <th style="border: 1px solid #1B4332; padding: 6px 10px; text-align: left; color: #1B4332;">Pos Amanah Biaya Pendidikan</th>
-              <th style="border: 1px solid #1B4332; padding: 6px 10px; text-align: right; color: #1B4332;">Nominal</th>
+              <th style="border: 1px solid #1B4332; padding: 5px 8px; text-align: left; color: #1B4332;">Pos Amanah Biaya Pendidikan</th>
+              <th style="border: 1px solid #1B4332; padding: 5px 8px; text-align: right; color: #1B4332;">Nominal</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td style="border: 1px solid #475569; padding: 5px 10px;">1. Tunggakan Tahun Ajaran Sebelumnya</td>
-              <td style="border: 1px solid #475569; padding: 5px 10px; text-align: right;">${formatRupiah(tLalu)}</td>
+              <td style="border: 1px solid #475569; padding: 4px 8px;">1. Tunggakan Tahun Ajaran Sebelumnya</td>
+              <td style="border: 1px solid #475569; padding: 4px 8px; text-align: right;">${formatRupiah(tLalu)}</td>
             </tr>
             <tr>
-              <td style="border: 1px solid #475569; padding: 5px 10px;">2. Sisa Uang PMB / Daftar Ulang & Kegiatan</td>
-              <td style="border: 1px solid #475569; padding: 5px 10px; text-align: right;">${formatRupiah(tTahunan)}</td>
+              <td style="border: 1px solid #475569; padding: 4px 8px;">2. Sisa Uang PMB / Daftar Ulang & Kegiatan</td>
+              <td style="border: 1px solid #475569; padding: 4px 8px; text-align: right;">${formatRupiah(tTahunan)}</td>
             </tr>
             <tr>
-              <td style="border: 1px solid #475569; padding: 5px 10px;">3. SPP Tahun Berjalan (${blnNunggak} Bulan)</td>
-              <td style="border: 1px solid #475569; padding: 5px 10px; text-align: right;">${formatRupiah(spp)}</td>
+              <td style="border: 1px solid #475569; padding: 4px 8px;">3. SPP Tahun Berjalan (${blnNunggak} Bulan)</td>
+              <td style="border: 1px solid #475569; padding: 4px 8px; text-align: right;">${formatRupiah(spp)}</td>
             </tr>
             <tr style="background-color: #f8fafc;">
-              <td style="border: 1px solid #1B4332; padding: 6px 10px; font-weight: bold;">TOTAL KEWAJIBAN ADMINISTRASI</td>
-              <td style="border: 1px solid #1B4332; padding: 6px 10px; text-align: right; font-weight: bold;">${formatRupiah(total)}</td>
+              <td style="border: 1px solid #1B4332; padding: 5px 8px; font-weight: bold;">TOTAL KEWAJIBAN ADMINISTRASI</td>
+              <td style="border: 1px solid #1B4332; padding: 5px 8px; text-align: right; font-weight: bold;">${formatRupiah(total)}</td>
             </tr>
           </tbody>
         </table>
 
-        <!-- KOTAK UNDANGAN MUSYAWARAH BERBINGKAI HIJAU LEMBUT -->
-        <div style="background-color: #F0F9F4; border: 1.5px solid #86EFAC; border-radius: 8px; padding: 11px 14px; margin: 10px 0 12px 0; font-size: 10.5pt;">
-          <p style="font-weight: bold; margin: 0 0 8px 0; color: #0F291E; text-align: justify;">
+        <!-- KOTAK UNDANGAN MUSYAWARAH -->
+        <div style="background-color: #F0F9F4; border: 1.5px solid #86EFAC; border-radius: 6px; padding: 9px 12px; margin: 8px 0 10px 0; font-size: 10pt;">
+          <p style="font-weight: bold; margin: 0 0 6px 0; color: #0F291E; text-align: justify;">
             Kami sangat memahami bahwa setiap keluarga memiliki dinamika dan ujian rezeki masing-masing. Oleh karena itu, kami mengundang Bapak/Ibu untuk bermusyawarah menyusun rencana penyelesaian yang paling ringan pada:
           </p>
-          <table style="width: 100%; border-collapse: collapse; font-size: 10.5pt; color: #0F291E;">
+          <table style="width: 100%; border-collapse: collapse; font-size: 10pt; color: #0F291E;">
             <tr>
-              <td style="width: 22%; font-weight: bold; padding: 2px 0; vertical-align: top;">Hari / Tanggal</td>
-              <td style="width: 2%; padding: 2px 0; vertical-align: top;">:</td>
-              <td style="padding: 2px 0; vertical-align: top;">${hariTanggal}</td>
+              <td style="width: 22%; font-weight: bold; padding: 1.5px 0; vertical-align: top;">Hari / Tanggal</td>
+              <td style="width: 2%; padding: 1.5px 0; vertical-align: top;">:</td>
+              <td style="padding: 1.5px 0; vertical-align: top;">${hariTanggal}</td>
             </tr>
             <tr>
-              <td style="font-weight: bold; padding: 2px 0; vertical-align: top;">Waktu</td>
-              <td style="padding: 2px 0; vertical-align: top;">:</td>
-              <td style="padding: 2px 0; vertical-align: top;">${waktu}</td>
+              <td style="font-weight: bold; padding: 1.5px 0; vertical-align: top;">Waktu</td>
+              <td style="padding: 1.5px 0; vertical-align: top;">:</td>
+              <td style="padding: 1.5px 0; vertical-align: top;">${waktu}</td>
             </tr>
             <tr>
-              <td style="font-weight: bold; padding: 2px 0; vertical-align: top;">Tempat</td>
-              <td style="padding: 2px 0; vertical-align: top;">:</td>
-              <td style="padding: 2px 0; vertical-align: top;">Ruang Tamu / Kantor Administrasi SMP Al-Irsyad Surabaya</td>
+              <td style="font-weight: bold; padding: 1.5px 0; vertical-align: top;">Tempat</td>
+              <td style="padding: 1.5px 0; vertical-align: top;">:</td>
+              <td style="padding: 1.5px 0; vertical-align: top;">Ruang Tamu / Kantor Administrasi SMP Al-Irsyad Surabaya</td>
             </tr>
             <tr>
-              <td style="font-weight: bold; padding: 2px 0; vertical-align: top;">Menemui</td>
-              <td style="padding: 2px 0; vertical-align: top;">:</td>
-              <td style="padding: 2px 0; vertical-align: top;">${teksMenemuiWali}</td>
+              <td style="font-weight: bold; padding: 1.5px 0; vertical-align: top;">Menemui</td>
+              <td style="padding: 1.5px 0; vertical-align: top;">:</td>
+              <td style="padding: 1.5px 0; vertical-align: top;">${teksMenemuiWali}</td>
             </tr>
           </table>
         </div>
 
         <!-- PENUTUP -->
-        <p style="margin-bottom: 8px; text-align: justify;">
+        <p style="margin-bottom: 6px; text-align: justify; font-size: 10pt;">
           Apabila Bapak/Ibu telah menunaikan pembayaran melalui Nomor Virtual Account Ananda (<strong>${s.No_VA}</strong>) sebelum jadwal silaturahmi tersebut, mohon berkenan mengonfirmasi kepada staf administrasi kami. Atas perhatian, kehadiran, dan kerja sama Bapak/Ibu dalam mendukung masa depan Ananda, kami ucapkan <em>jazakumullahu khairan katsiran</em>.
         </p>
-        <p style="margin-bottom: 14px;"><em>Wassalamu'alaikum Warahmatullahi Wabarakatuh.</em></p>
+        <p style="margin-bottom: 10px; font-size: 10pt;"><em>Wassalamu'alaikum Warahmatullahi Wabarakatuh.</em></p>
 
-        <!-- TANDA TANGAN: KIRI QR KEPALA SEKOLAH, KANAN WALI KELAS -->
-        <table style="width: 100%; margin-top: 8px; font-size: 10.5pt;">
+        <!-- TANDA TANGAN TUNGGAL: KEPALA SEKOLAH (QR CODE ELEKTRONIK) -->
+        <table style="width: 100%; margin-top: 4px; font-size: 10pt;">
           <tr>
-            <td style="width: 52%; text-align: center; vertical-align: top;">
-              Mengetahui,<br/>
+            <td style="width: 55%;"></td>
+            <td style="width: 45%; text-align: center; vertical-align: top;">
+              Hormat kami,<br/>
               Kepala SMP Al-Irsyad Surabaya
-              <div style="margin: 8px auto 4px auto; text-align: center;">
-                <img src="${qrImageSrc}" alt="QR Verifikasi Kepala Sekolah" style="width: 78px; height: 78px; display: inline-block; border: 1px solid #cbd5e1; padding: 2px; background: #fff;" />
+              <div style="margin: 6px auto 4px auto; text-align: center;">
+                <img src="${qrImageSrc}" alt="QR Verifikasi Kepala Sekolah" style="width: 74px; height: 74px; display: inline-block; border: 1px solid #cbd5e1; padding: 2px; background: #ffffff;" />
                 <div style="font-size: 7.5pt; color: #475569; font-style: italic; margin-top: 2px;">Ditandatangani secara elektronik</div>
               </div>
               <strong style="text-decoration: underline;">${kepsekName}</strong>
-            </td>
-            <td style="width: 48%; text-align: center; vertical-align: top;">
-              Hormat kami,<br/>
-              Wali Kelas ${s.Kelas}
-              <div style="height: 92px;"></div>
-              <strong style="text-decoration: underline;">${waliKelasName || `Wali Kelas ${s.Kelas}`}</strong>
             </td>
           </tr>
         </table>
@@ -1821,17 +1815,65 @@ _Bagian Keuangan SMP Al-Irsyad Surabaya_`;
     function downloadClientPDF() {
       const s = state.selectedPdfStudent;
       if (!s) return;
-      const element = document.getElementById('printableLetterArea');
+      const sourceEl = document.getElementById('printableLetterArea');
       const fileName = `Surat_Panggilan_${s.Kelas}_${s.Nama_Siswa.replace(/\s+/g, '_')}.pdf`;
 
-      showToast('Menyiapkan unduhan PDF Surat Panggilan...');
+      // 1. Reset posisi scroll modal agar html2canvas tidak menangkap layar putih kosong
+      if (sourceEl.parentElement) {
+        sourceEl.parentElement.scrollTop = 0;
+      }
+
+      // 2. Buat kloning elemen bersih di luar modal dengan lebar standar Folio (215mm - margin 24mm = 191mm)
+      const wrapper = document.createElement('div');
+      wrapper.style.position = 'fixed';
+      wrapper.style.left = '-9999px';
+      wrapper.style.top = '0';
+      wrapper.style.width = '191mm';
+      wrapper.style.backgroundColor = '#ffffff';
+      wrapper.style.color = '#000000';
+      wrapper.style.fontFamily = "'Times New Roman', Times, serif";
+      wrapper.style.fontSize = '11.5pt';
+      wrapper.style.lineHeight = '1.45';
+      wrapper.innerHTML = sourceEl.innerHTML;
+
+      // 3. Sesuaikan proporsi font & jarak paragraf agar memenuhi 1 halaman Folio secara seimbang
+      wrapper.querySelectorAll('p').forEach(p => {
+        if (p.style.fontSize === '10pt') p.style.fontSize = '11.5pt';
+        p.style.marginBottom = '11px';
+      });
+      const tables = wrapper.querySelectorAll('table');
+      if (tables.length > 0) {
+        // Beri jarak atas pada tabel tanda tangan Kepala Sekolah di bagian bawah Folio
+        tables[tables.length - 1].style.marginTop = '18px';
+      }
+
+      document.body.appendChild(wrapper);
+      showToast('Menyiapkan unduhan PDF Surat Panggilan (Ukuran Folio)...');
+
+      // 4. Render ke PDF ukuran Folio / F4 (215 mm x 330 mm)
       html2pdf().set({
-        margin: [8, 12, 8, 12],
+        margin: [10, 12, 10, 12], // [atas, kanan, bawah, kiri] dalam mm
         filename: fileName,
         image: { type: 'jpeg', quality: 0.98 },
-        html2canvas: { scale: 2, useCORS: true },
-        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-      }).from(element).save();
+        html2canvas: {
+          scale: 2,
+          useCORS: true,
+          scrollX: 0,
+          scrollY: 0,
+          backgroundColor: '#ffffff'
+        },
+        jsPDF: {
+          unit: 'mm',
+          format: [215, 330], // Ukuran kertas Folio / F4 Indonesia (21,5 cm x 33 cm)
+          orientation: 'portrait'
+        }
+      }).from(wrapper).save().then(() => {
+        document.body.removeChild(wrapper);
+        showToast('PDF Surat Panggilan berhasil diunduh (1 halaman Folio).');
+      }).catch(() => {
+        if (wrapper.parentElement) document.body.removeChild(wrapper);
+        showToast('Terjadi kendala saat membuat PDF.', 'error');
+      });
     }
 
     async function generateServerDrivePDF() {
