@@ -2062,22 +2062,30 @@ _Bagian Keuangan SMP Al-Irsyad Surabaya_`;
       y += 5.5;
       doc.text('Kepala SMP Al-Irsyad Surabaya', ttdCenterX, y, { align: 'center' });
 
+      // Buat QR Code resolusi tinggi (400px) & level 'L' agar kotak titik lebih besar dan mudah di-scan
       const qrPayload = [
         'SAH - DOKUMEN ELEKTRONIK RESMI',
         'SMP AL-IRSYAD SURABAYA (YPAS)',
         `No. Surat: ${noSurat}`,
         `Tanggal: ${tglSurat}`,
-        `Ditandatangani oleh: ${kepsekName} (Kepala Sekolah)`,
+        `TTD: ${kepsekName} (Kepala Sekolah)`,
         `Siswa: ${s.Nama_Siswa} (${s.Kelas} / NIS ${s.NIS})`
       ].join('\n');
 
       y += 3;
       if (typeof QRious !== 'undefined') {
-        const qr = new QRious({ value: qrPayload, size: 160, level: 'M' });
-        const qrImg = qr.toDataURL('image/png');
-        doc.setDrawColor(203, 213, 225);
-        doc.rect(ttdCenterX - 11.5, y, 23, 23, 'S');
-        doc.addImage(qrImg, 'PNG', ttdCenterX - 11, y + 0.5, 22, 22);
+        const qrCanvas = document.createElement('canvas');
+        new QRious({
+          element: qrCanvas,
+          value: qrPayload,
+          size: 400,       // Resolusi tinggi agar tidak pecah di PDF
+          level: 'L',      // Kepadatan rendah -> modul QR besar & cepat terbaca kamera HP
+          padding: 16      // Quiet zone (batas putih) wajib agar scanner mengenali sudut QR
+        });
+        const qrImg = qrCanvas.toDataURL('image/png');
+
+        // Gambar QR ukuran 24x24 mm (tanpa garis kotak terlalu mepet yang mengganggu scanner)
+        doc.addImage(qrImg, 'PNG', ttdCenterX - 12, y, 24, 24);
       }
 
       y += 26.5;
