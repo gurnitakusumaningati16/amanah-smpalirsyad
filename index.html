@@ -13,9 +13,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   
-  <!-- Chart.js, html2pdf.js, jsPDF & QRious -->
+  <!-- Chart.js, jsPDF & QRious -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
 
@@ -865,12 +864,17 @@
       shell.classList.remove('hidden');
       shell.classList.add('flex');
 
-      const noSurat = params.get('no') || '-';
-      const nama = params.get('nama') || '-';
-      const kelas = params.get('kelas') || '-';
-      const nis = params.get('nis') || '-';
-      const tgl = params.get('tgl') || '-';
-      const ttd = params.get('ttd') || 'Dody Sukindro, S.Pd.';
+      const clean = (val, fallback = '-') => String(val || fallback)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+
+      const noSurat = clean(params.get('no'));
+      const nama = clean(params.get('nama'));
+      const kelas = clean(params.get('kelas'));
+      const nis = clean(params.get('nis'));
+      const tgl = clean(params.get('tgl'));
+      const ttd = clean(params.get('ttd'), 'Dody Sukindro, S.Pd.');
 
       document.getElementById('parentCardContent').innerHTML = `
         <div class="bg-white rounded-3xl shadow-xl overflow-hidden border border-emerald-200">
@@ -1636,15 +1640,18 @@ _Bagian Keuangan SMP Al-Irsyad Surabaya_`;
     function generateQrDataUrl(textPayload) {
       try {
         if (typeof QRious !== 'undefined') {
-          const qr = new QRious({
+          const qrCanvas = document.createElement('canvas');
+          new QRious({
+            element: qrCanvas,
             value: textPayload,
-            size: 130,
-            level: 'M'
+            size: 400,
+            level: 'L',
+            padding: 16
           });
-          return qr.toDataURL('image/png');
+          return qrCanvas.toDataURL('image/png');
         }
       } catch (e) {}
-      return `https://api.qrserver.com/v1/create-qr-code/?size=130x130&data=${encodeURIComponent(textPayload)}`;
+      return `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(textPayload)}`;
     }
 
     function openPdfModal(nis) {
@@ -1705,7 +1712,9 @@ _Bagian Keuangan SMP Al-Irsyad Surabaya_`;
         `Ditandatangani oleh: ${kepsekName} (Kepala Sekolah)`,
         `Siswa: ${s.Nama_Siswa} (${s.Kelas} / NIS ${s.NIS})`
       ].join('\n');
-      const qrImageSrc = generateQrDataUrl(qrText);
+      const baseVerifyUrl = window.location.origin + window.location.pathname;
+      const qrVerifyUrl = `${baseVerifyUrl}?verify=1&no=${encodeURIComponent(noSurat)}&nis=${encodeURIComponent(s.NIS)}&nama=${encodeURIComponent(s.Nama_Siswa)}&kelas=${encodeURIComponent(s.Kelas)}&tgl=${encodeURIComponent(tglSurat)}&ttd=${encodeURIComponent(kepsekName)}`;
+      const qrImageSrc = generateQrDataUrl(qrVerifyUrl);
 
       document.getElementById('printableLetterArea').innerHTML = `
         <!-- KOP SURAT RESMI YPAS - SMP AL-IRSYAD SURABAYA -->
