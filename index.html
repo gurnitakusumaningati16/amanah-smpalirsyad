@@ -1817,63 +1817,76 @@ _Bagian Keuangan SMP Al-Irsyad Surabaya_`;
       const s = state.selectedPdfStudent;
       if (!s) return;
       const sourceEl = document.getElementById('printableLetterArea');
-      const fileName = `Surat_Panggilan_${s.Kelas}_${s.Nama_Siswa.replace(/\s+/g, '_')}.pdf`;
+      const docTitle = `Surat_Panggilan_${s.Kelas}_${s.Nama_Siswa.replace(/\s+/g, '_')}`;
 
-      // 1. Buat kontainer bersih di posisi (0, 0) tepat di belakang layar (z-index: -1)
-      // JANGAN gunakan left: -9999px karena html2canvas akan memotret area kosong
-      const wrapper = document.createElement('div');
-      wrapper.style.position = 'fixed';
-      wrapper.style.left = '0';
-      wrapper.style.top = '0';
-      wrapper.style.zIndex = '-1';
-      wrapper.style.width = '191mm'; // Lebar Folio (215mm) dikurangi margin kiri-kanan (24mm)
-      wrapper.style.backgroundColor = '#ffffff';
-      wrapper.style.color = '#000000';
-      wrapper.style.fontFamily = "'Times New Roman', Times, serif";
-      wrapper.style.fontSize = '11.5pt';
-      wrapper.style.lineHeight = '1.45';
-      wrapper.innerHTML = sourceEl.innerHTML;
+      // Buat iframe tersembunyi yang bersih dari CSS Tailwind v4 (penyebab blank di html2canvas)
+      const printFrame = document.createElement('iframe');
+      printFrame.style.position = 'fixed';
+      printFrame.style.right = '0';
+      printFrame.style.bottom = '0';
+      printFrame.style.width = '0';
+      printFrame.style.height = '0';
+      printFrame.style.border = '0';
+      document.body.appendChild(printFrame);
 
-      // 2. Sesuaikan proporsi font & jarak paragraf agar pas 1 halaman Folio (F4)
-      wrapper.querySelectorAll('p').forEach(p => {
-        if (p.style.fontSize === '10pt') p.style.fontSize = '11.5pt';
-        p.style.marginBottom = '11px';
-      });
-      const tables = wrapper.querySelectorAll('table');
-      if (tables.length > 0) {
-        tables[tables.length - 1].style.marginTop = '18px';
-      }
+      const frameDoc = printFrame.contentWindow.document;
+      frameDoc.open();
+      frameDoc.write(`
+        <!DOCTYPE html>
+        <html lang="id">
+        <head>
+          <meta charset="UTF-8" />
+          <title>${docTitle}</title>
+          <style>
+            @page {
+              size: 215mm 330mm; /* Ukuran Kertas Folio / F4 Indonesia */
+              margin: 12mm 15mm 12mm 15mm;
+            }
+            * {
+              box-sizing: border-box;
+              -webkit-print-color-adjust: exact !important;
+              print-color-adjust: exact !important;
+            }
+            body {
+              margin: 0;
+              padding: 0;
+              background: #ffffff;
+              color: #000000;
+              font-family: 'Times New Roman', Times, serif;
+              font-size: 11.5pt;
+              line-height: 1.45;
+            }
+            p {
+              margin-top: 0;
+              margin-bottom: 10px;
+            }
+            table {
+              width: 100%;
+              border-collapse: collapse;
+            }
+          </style>
+        </head>
+        <body>
+          ${sourceEl.innerHTML}
+        </body>
+        </html>
+      `);
+      frameDoc.close();
 
-      document.body.appendChild(wrapper);
-      showToast('Menyiapkan unduhan PDF Surat Panggilan (Ukuran Folio)...');
+      showToast('Membuka dialog Simpan PDF / Cetak Folio...');
 
-      // 3. Beri jeda singkat 150ms agar browser selesai merender gambar logo & QR di wrapper
+      // Tunggu sebentar agar gambar logo & QR selesai dimuat di iframe, lalu jalankan print/Save as PDF
       setTimeout(() => {
-        html2pdf().set({
-          margin: [10, 12, 10, 12],
-          filename: fileName,
-          image: { type: 'jpeg', quality: 0.98 },
-          html2canvas: {
-            scale: 2,
-            useCORS: true,
-            scrollX: 0,
-            scrollY: 0,
-            windowWidth: wrapper.scrollWidth,
-            backgroundColor: '#ffffff'
-          },
-          jsPDF: {
-            unit: 'mm',
-            format: [215, 330], // Ukuran kertas Folio / F4 (21,5 cm x 33 cm)
-            orientation: 'portrait'
-          }
-        }).from(wrapper).save().then(() => {
-          if (wrapper.parentElement) document.body.removeChild(wrapper);
-          showToast('PDF Surat Panggilan berhasil diunduh (1 halaman Folio).');
-        }).catch(() => {
-          if (wrapper.parentElement) document.body.removeChild(wrapper);
-          showToast('Terjadi kendala saat membuat PDF.', 'error');
-        });
-      }, 150);
+        const origTitle = document.title;
+        document.title = docTitle; // Mengatur nama file PDF otomatis saat di-Save
+        printFrame.contentWindow.focus();
+        printFrame.contentWindow.print();
+
+        setTimeout(() => {
+          document.title = origTitle;
+          if (printFrame.parentElement) document.body.removeChild(printFrame);
+        }, 1000);
+      }, 300);
     }
     
     async function generateServerDrivePDF() {
