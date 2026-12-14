@@ -3104,7 +3104,7 @@ _Administrasi Keuangan SMP Al-Irsyad Surabaya_`;
       return 'Rp ' + (Number(val) || 0).toLocaleString('id-ID');
     }
 
-    ffunction formatDateTime(val) {
+    function formatDateTime(val) {
       if (!val) return '-';
       const d = new Date(val);
       if (!isNaN(d.getTime())) {
