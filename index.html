@@ -1817,9 +1817,10 @@ _Bagian Keuangan SMP Al-Irsyad Surabaya_`;
       const s = state.selectedPdfStudent;
       if (!s) return;
 
-      const { jsPDF } = window.jspdf;
+      // Aman untuk semua versi bundle html2pdf / jsPDF
+      const jsPDF = (window.jspdf && window.jspdf.jsPDF) || window.jsPDF;
       if (!jsPDF) {
-        showToast('Library PDF belum siap, silakan muat ulang halaman.', 'error');
+        showToast('Library PDF belum siap, silakan muat ulang halaman (Ctrl+Shift+R).', 'error');
         return;
       }
 
@@ -2008,7 +2009,8 @@ _Bagian Keuangan SMP Al-Irsyad Surabaya_`;
 
       const boxIntro = 'Kami sangat memahami bahwa setiap keluarga memiliki dinamika dan ujian rezeki masing-masing. Oleh karena itu, kami mengundang Bapak/Ibu untuk bermusyawarah menyusun rencana penyelesaian yang paling ringan pada:';
       const linesIntro = doc.splitTextToSize(boxIntro, contentW - 8);
-      const boxH = linesIntro.length * 5 + 27;
+      const linesMenemui = doc.splitTextToSize(`:  ${teksMenemui}`, contentW - 38);
+      const boxH = linesIntro.length * 5 + 21 + (linesMenemui.length * 5);
 
       doc.setFillColor(240, 249, 244);
       doc.setDrawColor(134, 239, 172);
@@ -2023,17 +2025,17 @@ _Bagian Keuangan SMP Al-Irsyad Surabaya_`;
       boxY += linesIntro.length * 5 + 2;
 
       const jadwalItems = [
-        ['Hari / Tanggal', hariTanggal],
-        ['Waktu', waktu],
-        ['Tempat', 'Ruang Tamu / Kantor Administrasi SMP Al-Irsyad Surabaya'],
-        ['Menemui', teksMenemui]
+        ['Hari / Tanggal', [`:  ${hariTanggal}`]],
+        ['Waktu', [`:  ${waktu}`]],
+        ['Tempat', [':  Ruang Tamu / Kantor Administrasi SMP Al-Irsyad Surabaya']],
+        ['Menemui', linesMenemui]
       ];
       jadwalItems.forEach(item => {
         doc.setFont('times', 'bold');
         doc.text(item[0], marginL + 4, boxY);
         doc.setFont('times', 'normal');
-        doc.text(`:  ${item[1]}`, marginL + 34, boxY);
-        boxY += 5.2;
+        doc.text(item[1], marginL + 34, boxY);
+        boxY += item[1].length * 5.2;
       });
 
       y += boxH + 6;
@@ -2059,7 +2061,6 @@ _Bagian Keuangan SMP Al-Irsyad Surabaya_`;
       y += 5.5;
       doc.text('Kepala SMP Al-Irsyad Surabaya', ttdCenterX, y, { align: 'center' });
 
-      // Buat QR Code langsung dari QRious
       const qrPayload = [
         'SAH - DOKUMEN ELEKTRONIK RESMI',
         'SMP AL-IRSYAD SURABAYA (YPAS)',
@@ -2090,7 +2091,6 @@ _Bagian Keuangan SMP Al-Irsyad Surabaya_`;
       doc.setTextColor(0, 0, 0);
       doc.text(kepsekName, ttdCenterX, y, { align: 'center' });
 
-      // Garis bawah nama Kepala Sekolah
       const nameW = doc.getTextWidth(kepsekName);
       doc.setLineWidth(0.35);
       doc.line(ttdCenterX - nameW / 2, y + 1, ttdCenterX + nameW / 2, y + 1);
@@ -2099,7 +2099,7 @@ _Bagian Keuangan SMP Al-Irsyad Surabaya_`;
       doc.save(fileName);
       showToast('PDF Surat Panggilan berhasil terunduh otomatis (1 halaman Folio).');
     }
-    
+
     async function generateServerDrivePDF() {
       const s = state.selectedPdfStudent;
       if (!s) return;
