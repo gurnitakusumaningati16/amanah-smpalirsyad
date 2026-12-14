@@ -3075,14 +3075,18 @@ _Administrasi Keuangan SMP Al-Irsyad Surabaya_`;
       }
 
       tbody.innerHTML = state.logWA.map(l => {
-        const siswaObj = state.siswa.find(s => s.NIS === String(l.NIS) || s.NIS_Yayasan === String(l.NIS));
+        const nisLog = String(l.NIS || '').trim();
+        const siswaObj = state.siswa.find(s => s.NIS === nisLog || s.NIS_Yayasan === nisLog);
+        const waktuRaw = l.Waktu_Kirim || l.Timestamp || l.Waktu || l.Tanggal || '';
+        const namaTampil = (siswaObj ? siswaObj.Nama_Siswa : '') || l.Nama_Siswa || '-';
+
         return `
           <tr class="hover:bg-slate-50 transition">
-            <td class="py-3 px-4 font-mono text-slate-600">${formatDateTime(l.Waktu_Kirim)}</td>
-            <td class="py-3 px-4 font-mono text-slate-700">${l.NIS}</td>
-            <td class="py-3 px-4 font-bold text-slate-900">${siswaObj ? siswaObj.Nama_Siswa : '-'}</td>
+            <td class="py-3 px-4 font-mono text-slate-600">${formatDateTime(waktuRaw)}</td>
+            <td class="py-3 px-4 font-mono text-slate-700">${nisLog || '-'}</td>
+            <td class="py-3 px-4 font-bold text-slate-900">${namaTampil}</td>
             <td class="py-3 px-4">
-              <span class="px-2 py-0.5 rounded bg-emeraldDeep-50 text-emeraldDeep-900 font-bold text-[11px] border border-emeraldDeep-100">${l.Jenis_Pesan}</span>
+              <span class="px-2 py-0.5 rounded bg-emeraldDeep-50 text-emeraldDeep-900 font-bold text-[11px] border border-emeraldDeep-100">${l.Jenis_Pesan || '-'}</span>
             </td>
             <td class="py-3 px-4 font-mono text-slate-700">${l.No_WA || '-'}</td>
             <td class="py-3 px-4 text-center">
@@ -3100,13 +3104,15 @@ _Administrasi Keuangan SMP Al-Irsyad Surabaya_`;
       return 'Rp ' + (Number(val) || 0).toLocaleString('id-ID');
     }
 
-    function formatDateTime(val) {
+    ffunction formatDateTime(val) {
       if (!val) return '-';
-      const str = String(val);
-      if (str.includes('T')) {
-        return str.replace('T', ' ').slice(0, 16);
+      const d = new Date(val);
+      if (!isNaN(d.getTime())) {
+        return d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) +
+          ' ' + d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB';
       }
-      return str;
+      const str = String(val);
+      return str.includes('T') ? str.replace('T', ' ').slice(0, 16) : str;
     }
 
     function escapeHtml(str) {
