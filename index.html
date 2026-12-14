@@ -1813,80 +1813,291 @@ _Bagian Keuangan SMP Al-Irsyad Surabaya_`;
       `;
     }
 
-    function downloadClientPDF() {
+    async function downloadClientPDF() {
       const s = state.selectedPdfStudent;
       if (!s) return;
-      const sourceEl = document.getElementById('printableLetterArea');
-      const docTitle = `Surat_Panggilan_${s.Kelas}_${s.Nama_Siswa.replace(/\s+/g, '_')}`;
 
-      // Buat iframe tersembunyi yang bersih dari CSS Tailwind v4 (penyebab blank di html2canvas)
-      const printFrame = document.createElement('iframe');
-      printFrame.style.position = 'fixed';
-      printFrame.style.right = '0';
-      printFrame.style.bottom = '0';
-      printFrame.style.width = '0';
-      printFrame.style.height = '0';
-      printFrame.style.border = '0';
-      document.body.appendChild(printFrame);
+      const { jsPDF } = window.jspdf;
+      if (!jsPDF) {
+        showToast('Library PDF belum siap, silakan muat ulang halaman.', 'error');
+        return;
+      }
 
-      const frameDoc = printFrame.contentWindow.document;
-      frameDoc.open();
-      frameDoc.write(`
-        <!DOCTYPE html>
-        <html lang="id">
-        <head>
-          <meta charset="UTF-8" />
-          <title>${docTitle}</title>
-          <style>
-            @page {
-              size: 215mm 330mm; /* Ukuran Kertas Folio / F4 Indonesia */
-              margin: 12mm 15mm 12mm 15mm;
-            }
-            * {
-              box-sizing: border-box;
-              -webkit-print-color-adjust: exact !important;
-              print-color-adjust: exact !important;
-            }
-            body {
-              margin: 0;
-              padding: 0;
-              background: #ffffff;
-              color: #000000;
-              font-family: 'Times New Roman', Times, serif;
-              font-size: 11.5pt;
-              line-height: 1.45;
-            }
-            p {
-              margin-top: 0;
-              margin-bottom: 10px;
-            }
-            table {
-              width: 100%;
-              border-collapse: collapse;
-            }
-          </style>
-        </head>
-        <body>
-          ${sourceEl.innerHTML}
-        </body>
-        </html>
-      `);
-      frameDoc.close();
+      showToast('Mengunduh PDF Surat Panggilan (Ukuran Folio)...');
 
-      showToast('Membuka dialog Simpan PDF / Cetak Folio...');
+      // Inisialisasi kertas Folio / F4 Indonesia (215 mm x 330 mm)
+      const doc = new jsPDF({
+        unit: 'mm',
+        format: [215, 330],
+        orientation: 'portrait'
+      });
 
-      // Tunggu sebentar agar gambar logo & QR selesai dimuat di iframe, lalu jalankan print/Save as PDF
-      setTimeout(() => {
-        const origTitle = document.title;
-        document.title = docTitle; // Mengatur nama file PDF otomatis saat di-Save
-        printFrame.contentWindow.focus();
-        printFrame.contentWindow.print();
+      const noSurat = document.getElementById('pdfNoSuratInput').value.trim() || `421.3/${String(s.NIS).slice(-3)}/SMP-AI/XII/2026`;
+      const hariTanggal = document.getElementById('pdfHariTanggalInput').value.trim() || 'Rabu, 16 Desember 2026';
+      const waktu = document.getElementById('pdfWaktuInput').value.trim() || 'Pukul 09.00 – 11.00 WIB';
+      const kepsekName = document.getElementById('pdfKepsekNameInput').value.trim() || 'Dody Sukindro, S.Pd.';
+      const waliKelasName = document.getElementById('pdfWaliKelasNameInput').value.trim();
 
-        setTimeout(() => {
-          document.title = origTitle;
-          if (printFrame.parentElement) document.body.removeChild(printFrame);
-        }, 1000);
-      }, 300);
+      const tLalu = Number(s.Tunggakan_Lalu || 0);
+      const tTahunan = Number(s.Tagihan_Tahunan || 0);
+      const spp = Number(s.SPP_Berjalan || 0);
+      const total = tLalu + tTahunan + spp;
+      const blnNunggak = Number(s.Bulan_Menunggak || 0);
+      const tglSurat = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+      const fileName = `Surat_Panggilan_${s.Kelas}_${s.Nama_Siswa.replace(/\s+/g, '_')}.pdf`;
+
+      const marginL = 18;
+      const marginR = 18;
+      const pageW = 215;
+      const contentW = pageW - marginL - marginR; // 179 mm
+      let y = 14;
+
+      // Helper konversi gambar logo ke DataURL agar aman di jsPDF
+      const getLogoDataUrl = () => new Promise((resolve) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => {
+          try {
+            const canvas = document.createElement('canvas');
+            canvas.width = img.naturalWidth || 120;
+            canvas.height = img.naturalHeight || 120;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0);
+            resolve(canvas.toDataURL('image/png'));
+          } catch (e) { resolve(null); }
+        };
+        img.onerror = () => resolve(null);
+        img.src = './logo-spelsyad.png';
+      });
+
+      // 1. KOP SURAT RESMI YPAS
+      const logoData = await getLogoDataUrl();
+      if (logoData) {
+        doc.addImage(logoData, 'PNG', marginL + 2, y, 22, 22);
+      } else {
+        doc.setFont('times', 'bold');
+        doc.setFontSize(14);
+        doc.setTextColor(27, 67, 50);
+        doc.text('YPAS', marginL + 13, y + 13, { align: 'center' });
+      }
+
+      const kopCenterX = marginL + 26 + (contentW - 26) / 2;
+      doc.setTextColor(0, 0, 0);
+      doc.setFont('times', 'bold');
+      doc.setFontSize(11.5);
+      doc.text('YAYASAN PERGURUAN AL-IRSYAD SURABAYA (YPAS)', kopCenterX, y + 5, { align: 'center' });
+
+      doc.setFontSize(14.5);
+      doc.text('SMP AL-IRSYAD (TERAKREDITASI A)', kopCenterX, y + 11, { align: 'center' });
+
+      doc.setFontSize(8.5);
+      doc.text('Jl. Sultan Iskandar Muda No. 46 Telp. (031) 3293657 Fax. (031) 3287287 Surabaya – 60155', kopCenterX, y + 16, { align: 'center' });
+      doc.text('Email : smpalirsyadsurabaya@gmail.com, Website : http://ypas.or.id', kopCenterX, y + 20.5, { align: 'center' });
+
+      y += 26;
+      doc.setFontSize(9.5);
+      doc.text('NSS. 204 0560 08 077', marginL + 3, y);
+      doc.text('NPSN. 20532640', pageW - marginR - 3, y, { align: 'right' });
+
+      // Garis Ganda Kop Surat
+      y += 2.5;
+      doc.setLineWidth(0.8);
+      doc.line(marginL, y, pageW - marginR, y);
+      doc.setLineWidth(0.3);
+      doc.line(marginL, y + 1.2, pageW - marginR, y + 1.2);
+
+      // 2. HEADER NOMOR SURAT & TANGGAL
+      y += 8;
+      doc.setFont('times', 'normal');
+      doc.setFontSize(11);
+      doc.text('Nomor', marginL, y);
+      doc.text(`:  ${noSurat}`, marginL + 22, y);
+      doc.text(`Surabaya, ${tglSurat}`, pageW - marginR, y, { align: 'right' });
+
+      y += 5.5;
+      doc.text('Lampiran', marginL, y);
+      doc.text(':  -', marginL + 22, y);
+
+      y += 5.5;
+      doc.text('Perihal', marginL, y);
+      doc.setFont('times', 'bold');
+      doc.text(':  Undangan Silaturahmi & Musyawarah Administrasi Pendidikan', marginL + 22, y);
+
+      // 3. TUJUAN SURAT
+      y += 10;
+      doc.setFont('times', 'normal');
+      doc.text('Kepada Yth.', marginL, y);
+      y += 5.5;
+      doc.setFont('times', 'bold');
+      doc.text(`Bapak/Ibu ${s.Nama_Wali || 'Orang Tua / Wali Murid'}`, marginL, y);
+      y += 5.5;
+      doc.setFont('times', 'normal');
+      doc.text(`Wali dari Ananda ${s.Nama_Siswa} (Kelas ${s.Kelas} / NIS ${s.NIS})`, marginL, y);
+      y += 5.5;
+      doc.text('Di Tempat', marginL, y);
+
+      // 4. SALAM & PEMBUKA
+      y += 10;
+      doc.setFont('times', 'italic');
+      doc.text("Assalamu'alaikum Warahmatullahi Wabarakatuh,", marginL, y);
+
+      y += 7;
+      doc.setFont('times', 'normal');
+      const p1 = "Puji syukur ke hadirat Allah SWT atas segala limpahan rahmat dan karunia-Nya. Shalawat serta salam semoga senantiasa tercurah kepada junjungan kita Nabi Muhammad SAW. Doa terbaik kami panjatkan semoga Bapak/Ibu beserta keluarga senantiasa berada dalam lindungan Allah SWT, diberikan kesehatan wal'afiat, serta dilancarkan segala ikhtiar rezekinya.";
+      const linesP1 = doc.splitTextToSize(p1, contentW);
+      doc.text(linesP1, marginL, y, { align: 'justify', maxWidth: contentW });
+      y += linesP1.length * 5.2 + 3.5;
+
+      const durasiTxt = blnNunggak >= 2 ? `selama ${terbilangSederhana(blnNunggak)} bulan` : 'dari kewajiban berjalan';
+      const p2 = `Sehubungan dengan kelancaran proses pendidikan dan pemenuhan hak belajar Ananda ${s.Nama_Siswa} (No. Virtual Account Bank Muamalat: ${s.No_VA}), bersama surat ini kami bermaksud mengundang Bapak/Ibu untuk hadir bersilaturahmi dan bermusyawarah dengan pihak sekolah. Berdasarkan catatan bagian administrasi keuangan kami per tanggal ${tglSurat}, terdapat amanah biaya pendidikan Ananda yang belum terselesaikan ${durasiTxt} dengan rincian sebagai berikut:`;
+      const linesP2 = doc.splitTextToSize(p2, contentW);
+      doc.text(linesP2, marginL, y, { align: 'justify', maxWidth: contentW });
+      y += linesP2.length * 5.2 + 4;
+
+      // 5. TABEL RINCIAN 3 POS TAGIHAN
+      const col1W = contentW - 52;
+      const col2W = 52;
+      const rowH = 7.5;
+
+      // Header Tabel
+      doc.setFillColor(240, 249, 244);
+      doc.setDrawColor(27, 67, 50);
+      doc.setLineWidth(0.3);
+      doc.rect(marginL, y, col1W, rowH, 'FD');
+      doc.rect(marginL + col1W, y, col2W, rowH, 'FD');
+
+      doc.setFont('times', 'bold');
+      doc.setFontSize(10.5);
+      doc.setTextColor(27, 67, 50);
+      doc.text('Pos Amanah Biaya Pendidikan', marginL + 3, y + 5.2);
+      doc.text('Nominal', pageW - marginR - 3, y + 5.2, { align: 'right' });
+      y += rowH;
+
+      // Baris Data
+      const rows = [
+        ['1. Tunggakan Tahun Ajaran Sebelumnya', formatRupiah(tLalu)],
+        ['2. Sisa Uang PMB / Daftar Ulang & Kegiatan', formatRupiah(tTahunan)],
+        [`3. SPP Tahun Berjalan (${blnNunggak} Bulan)`, formatRupiah(spp)]
+      ];
+
+      doc.setFont('times', 'normal');
+      doc.setTextColor(0, 0, 0);
+      doc.setDrawColor(100, 116, 139);
+      rows.forEach(r => {
+        doc.rect(marginL, y, col1W, rowH, 'S');
+        doc.rect(marginL + col1W, y, col2W, rowH, 'S');
+        doc.text(r[0], marginL + 3, y + 5.2);
+        doc.text(r[1], pageW - marginR - 3, y + 5.2, { align: 'right' });
+        y += rowH;
+      });
+
+      // Baris Total
+      doc.setFillColor(248, 250, 252);
+      doc.setDrawColor(27, 67, 50);
+      doc.rect(marginL, y, col1W, rowH + 0.5, 'FD');
+      doc.rect(marginL + col1W, y, col2W, rowH + 0.5, 'FD');
+      doc.setFont('times', 'bold');
+      doc.text('TOTAL KEWAJIBAN ADMINISTRASI', marginL + 3, y + 5.5);
+      doc.text(formatRupiah(total), pageW - marginR - 3, y + 5.5, { align: 'right' });
+      y += rowH + 6.5;
+
+      // 6. KOTAK UNDANGAN MUSYAWARAH
+      const teksMenemui = waliKelasName
+        ? `Wali Kelas ${s.Kelas} (${waliKelasName}) & Koordinator Administrasi Keuangan`
+        : `Wali Kelas ${s.Kelas} & Koordinator Administrasi Keuangan`;
+
+      const boxIntro = 'Kami sangat memahami bahwa setiap keluarga memiliki dinamika dan ujian rezeki masing-masing. Oleh karena itu, kami mengundang Bapak/Ibu untuk bermusyawarah menyusun rencana penyelesaian yang paling ringan pada:';
+      const linesIntro = doc.splitTextToSize(boxIntro, contentW - 8);
+      const boxH = linesIntro.length * 5 + 27;
+
+      doc.setFillColor(240, 249, 244);
+      doc.setDrawColor(134, 239, 172);
+      doc.setLineWidth(0.4);
+      doc.roundedRect(marginL, y, contentW, boxH, 2, 2, 'FD');
+
+      let boxY = y + 6;
+      doc.setFont('times', 'bold');
+      doc.setFontSize(10.5);
+      doc.setTextColor(15, 41, 30);
+      doc.text(linesIntro, marginL + 4, boxY, { align: 'justify', maxWidth: contentW - 8 });
+      boxY += linesIntro.length * 5 + 2;
+
+      const jadwalItems = [
+        ['Hari / Tanggal', hariTanggal],
+        ['Waktu', waktu],
+        ['Tempat', 'Ruang Tamu / Kantor Administrasi SMP Al-Irsyad Surabaya'],
+        ['Menemui', teksMenemui]
+      ];
+      jadwalItems.forEach(item => {
+        doc.setFont('times', 'bold');
+        doc.text(item[0], marginL + 4, boxY);
+        doc.setFont('times', 'normal');
+        doc.text(`:  ${item[1]}`, marginL + 34, boxY);
+        boxY += 5.2;
+      });
+
+      y += boxH + 6;
+
+      // 7. PENUTUP
+      doc.setFont('times', 'normal');
+      doc.setFontSize(11);
+      doc.setTextColor(0, 0, 0);
+      const p3 = `Apabila Bapak/Ibu telah menunaikan pembayaran melalui Nomor Virtual Account Ananda (${s.No_VA}) sebelum jadwal silaturahmi tersebut, mohon berkenan mengonfirmasi kepada staf administrasi kami. Atas perhatian, kehadiran, dan kerja sama Bapak/Ibu dalam mendukung masa depan Ananda, kami ucapkan jazakumullahu khairan katsiran.`;
+      const linesP3 = doc.splitTextToSize(p3, contentW);
+      doc.text(linesP3, marginL, y, { align: 'justify', maxWidth: contentW });
+      y += linesP3.length * 5.2 + 4;
+
+      doc.setFont('times', 'italic');
+      doc.text("Wassalamu'alaikum Warahmatullahi Wabarakatuh.", marginL, y);
+
+      // 8. TANDA TANGAN TUNGGAL: KEPALA SEKOLAH (QR CODE ELEKTRONIK)
+      y += 10;
+      const ttdCenterX = pageW - marginR - 38;
+      doc.setFont('times', 'normal');
+      doc.setFontSize(11);
+      doc.text('Hormat kami,', ttdCenterX, y, { align: 'center' });
+      y += 5.5;
+      doc.text('Kepala SMP Al-Irsyad Surabaya', ttdCenterX, y, { align: 'center' });
+
+      // Buat QR Code langsung dari QRious
+      const qrPayload = [
+        'SAH - DOKUMEN ELEKTRONIK RESMI',
+        'SMP AL-IRSYAD SURABAYA (YPAS)',
+        `No. Surat: ${noSurat}`,
+        `Tanggal: ${tglSurat}`,
+        `Ditandatangani oleh: ${kepsekName} (Kepala Sekolah)`,
+        `Siswa: ${s.Nama_Siswa} (${s.Kelas} / NIS ${s.NIS})`
+      ].join('\n');
+
+      y += 3;
+      if (typeof QRious !== 'undefined') {
+        const qr = new QRious({ value: qrPayload, size: 160, level: 'M' });
+        const qrImg = qr.toDataURL('image/png');
+        doc.setDrawColor(203, 213, 225);
+        doc.rect(ttdCenterX - 11.5, y, 23, 23, 'S');
+        doc.addImage(qrImg, 'PNG', ttdCenterX - 11, y + 0.5, 22, 22);
+      }
+
+      y += 26.5;
+      doc.setFont('times', 'italic');
+      doc.setFontSize(8.5);
+      doc.setTextColor(71, 85, 105);
+      doc.text('Ditandatangani secara elektronik', ttdCenterX, y, { align: 'center' });
+
+      y += 5.5;
+      doc.setFont('times', 'bold');
+      doc.setFontSize(11);
+      doc.setTextColor(0, 0, 0);
+      doc.text(kepsekName, ttdCenterX, y, { align: 'center' });
+
+      // Garis bawah nama Kepala Sekolah
+      const nameW = doc.getTextWidth(kepsekName);
+      doc.setLineWidth(0.35);
+      doc.line(ttdCenterX - nameW / 2, y + 1, ttdCenterX + nameW / 2, y + 1);
+
+      // Langsung simpan/download otomatis ke perangkat
+      doc.save(fileName);
+      showToast('PDF Surat Panggilan berhasil terunduh otomatis (1 halaman Folio).');
     }
     
     async function generateServerDrivePDF() {
