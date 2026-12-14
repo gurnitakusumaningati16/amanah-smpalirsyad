@@ -107,7 +107,7 @@
         <div class="w-20 h-20 rounded-2xl bg-white p-2 flex items-center justify-center mx-auto mb-3 shadow-lg overflow-hidden">
           <img src="./logo-spelsyad.png" alt="Logo SMP Al-Irsyad Surabaya" onerror="handleLogoFallback(this, 'YPAS')" class="w-full h-full object-contain" />
         </div>
-        <span class="text-[11px] font-bold uppercase tracking-widest text-warmGold-500 block">Aplikasi Manajemen Administrasi & Keuangan</span>
+        <span class="text-[11px] font-bold uppercase tracking-widest text-warmGold-500 block">Aplikasi Manajemen Administrasi & Keuangan Sekolah</span>
         <h1 class="text-2xl font-extrabold tracking-tight mt-0.5">AMANAH</h1>
         <p class="text-xs text-emerald-200 mt-1">SMP AL-IRSYAD SURABAYA</p>
         <p class="text-xs text-emerald-200 mt-0.5">Sekolah Islam dengan Pendidikan Holistik Qur'ani</p>
@@ -141,7 +141,7 @@
             <button type="button" onclick="quickLogin('KEPSEK', 'ALL', 'Kepala Sekolah')" class="w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-200 hover:border-emeraldDeep-700 hover:bg-emeraldDeep-50/50 transition flex items-center justify-between group">
               <div>
                 <div class="text-xs font-bold text-slate-800 group-hover:text-emeraldDeep-900">Kepala Sekolah (Eksekutif)</div>
-                <div class="text-[11px] text-slate-500">Pantauan KPI, grafik piutang & prioritas panggilan</div>
+                <div class="text-[11px] text-slate-500">Pantauan KPI, grafik amanah & prioritas undangan</div>
               </div>
               <span class="text-xs font-bold text-emeraldDeep-700">Masuk →</span>
             </button>
@@ -215,7 +215,7 @@
             📊 Ringkasan & Grafik
           </button>
           <button onclick="switchTab('siswa')" id="tab-siswa" class="tab-btn px-4 py-2.5 rounded-t-xl border-b-2 border-transparent text-emerald-100 hover:bg-emeraldDeep-800 whitespace-nowrap transition">
-            👨‍🎓 Data Siswa & Penagihan
+            👨‍🎓 Data Siswa & Amanah
           </button>
           <button onclick="switchTab('transaksi')" id="tab-transaksi" class="tab-btn px-4 py-2.5 rounded-t-xl border-b-2 border-transparent text-emerald-100 hover:bg-emeraldDeep-800 whitespace-nowrap transition flex items-center gap-1.5">
             <span>💳 Verifikasi, Excel Yayasan & CSV</span>
@@ -244,16 +244,16 @@
 
           <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Sisa Uang Pangkal (PMB)</span>
+              <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Amanah Uang Pangkal (PMB)</span>
               <span class="p-2 rounded-xl bg-rose-50 text-rose-600 text-sm">🏛️</span>
             </div>
             <p id="kpiSisaPmb" class="text-2xl font-extrabold text-rose-700 mt-2 tabular-nums">Rp 0</p>
-            <p class="text-xs text-slate-500 mt-1">Kewajiban PMB belum lunas</p>
+            <p class="text-xs text-slate-500 mt-1">Amanah PMB belum terpenuhi</p>
           </div>
 
           <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Sisa Daftar Ulang (DU)</span>
+              <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Amanah Daftar Ulang (DU)</span>
               <span class="p-2 rounded-xl bg-amber-50 text-amber-600 text-sm">📋</span>
             </div>
             <p id="kpiSisaDu" class="text-2xl font-extrabold text-amber-700 mt-2 tabular-nums">Rp 0</p>
@@ -262,19 +262,19 @@
 
           <div class="bg-emeraldDeep-900 text-white rounded-2xl p-5 shadow-md border border-emeraldDeep-800">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-emerald-200 uppercase tracking-wider">Total Piutang Belum Lunas</span>
+              <span class="text-xs font-bold text-emerald-200 uppercase tracking-wider">Total Amanah Belum Terpenuhi</span>
               <span class="p-2 rounded-xl bg-emeraldDeep-800 text-emerald-100 text-sm">💰</span>
             </div>
             <p id="kpiTotalPiutang" class="text-2xl font-extrabold text-white mt-2 tabular-nums">Rp 0</p>
-            <p id="kpiSppBerjalanSub" class="text-xs text-emerald-200 mt-1">SPP Tertunggak: Rp 0</p>
+            <p id="kpiSppBerjalanSub" class="text-xs text-emerald-200 mt-1">Amanah SPP: Rp 0</p>
           </div>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div class="lg:col-span-2 bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
             <div class="mb-4">
-              <h3 class="text-sm font-bold text-emeraldDeep-900">Komposisi Piutang Administrasi per Kelas (7A–9D)</h3>
-              <p class="text-xs text-slate-500">Pemisahan Sisa PMB, Sisa Daftar Ulang (DU), dan SPP Tertunggak</p>
+              <h3 class="text-sm font-bold text-emeraldDeep-900">Komposisi Amanah Administrasi per Kelas (7A–9D)</h3>
+              <p class="text-xs text-slate-500">Pemisahan Amanah PMB, Daftar Ulang (DU), dan SPP Berjalan</p>
             </div>
             <div class="relative h-72 w-full">
               <canvas id="stackedBarChart"></canvas>
@@ -283,30 +283,30 @@
 
           <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs flex flex-col justify-between">
             <div>
-              <h3 class="text-sm font-bold text-emeraldDeep-900">Tindak Lanjut & Prioritas</h3>
-              <p class="text-xs text-slate-500 mt-0.5">Rekap status kelancaran pembayaran siswa</p>
+              <h3 class="text-sm font-bold text-emeraldDeep-900">Tindak Lanjut & Komunikasi</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Rekap status kelancaran amanah siswa</p>
 
               <div class="mt-5 space-y-3">
                 <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-between">
                   <div>
-                    <span class="text-xs font-bold text-emerald-900">Lancar / Lunas / Beasiswa</span>
-                    <p class="text-[11px] text-emerald-700">Tidak ada tunggakan aktif</p>
+                    <span class="text-xs font-bold text-emerald-900">Terpenuhi / Lunas / Beasiswa</span>
+                    <p class="text-[11px] text-emerald-700">Seluruh amanah sudah selesai</p>
                   </div>
                   <span id="statLancarCount" class="text-lg font-extrabold text-emerald-900 tabular-nums">0</span>
                 </div>
 
                 <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-between">
                   <div>
-                    <span class="text-xs font-bold text-amber-900">Menunggak 1 Bulan / Sisa PMB-DU</span>
-                    <p class="text-[11px] text-amber-700">Pengingat WA H-5 / H+7</p>
+                    <span class="text-xs font-bold text-amber-900">1 Bulan SPP / Sisa PMB-DU</span>
+                    <p class="text-[11px] text-amber-700">Pengingat santun WA H-5 / H+7</p>
                   </div>
                   <span id="statTunggak1Count" class="text-lg font-extrabold text-amber-900 tabular-nums">0</span>
                 </div>
 
                 <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-between">
                   <div>
-                    <span class="text-xs font-bold text-rose-900">Prioritas Surat Panggilan (≥ 2 Bln SPP)</span>
-                    <p class="text-[11px] text-rose-700">Wajib undangan musyawarah</p>
+                    <span class="text-xs font-bold text-rose-900">Undangan Silaturahmi (≥ 2 Bln SPP)</span>
+                    <p class="text-[11px] text-rose-700">Musyawarah administrasi bersama wali</p>
                   </div>
                   <span id="statPrioritasCount" class="text-lg font-extrabold text-rose-900 tabular-nums">0</span>
                 </div>
@@ -314,7 +314,7 @@
             </div>
 
             <button onclick="jumpToPriorityLetters()" class="mt-4 w-full py-2.5 px-4 rounded-xl bg-rose-700 hover:bg-rose-800 text-white text-xs font-bold shadow-xs transition">
-              Lihat Daftar Surat Panggilan (≥ 2 Bln) →
+              Lihat Daftar Undangan Silaturahmi (≥ 2 Bln) →
             </button>
           </div>
         </div>
@@ -322,8 +322,8 @@
         <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
           <div class="px-5 py-4 border-b border-slate-200 bg-slate-50/70 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 class="text-sm font-bold text-emeraldDeep-900">Rasio & Rekapitulasi Tagihan per Rombongan Belajar</h3>
-              <p class="text-xs text-slate-500">Klik baris kelas untuk melihat rincian PMB, DU per jenjang, dan bulan SPP siswa</p>
+              <h3 class="text-sm font-bold text-emeraldDeep-900">Rasio & Rekapitulasi Amanah per Rombongan Belajar</h3>
+              <p class="text-xs text-slate-500">Klik baris kelas untuk melihat rincian PMB, DU per jenjang, dan periode SPP siswa</p>
             </div>
           </div>
           <div class="overflow-x-auto">
@@ -332,11 +332,11 @@
                 <tr class="bg-emeraldDeep-50 text-emeraldDeep-900 border-b border-emeraldDeep-100 text-xs uppercase">
                   <th class="py-3 px-4 font-bold">Kelas</th>
                   <th class="py-3 px-4 font-bold text-center">Jml Siswa</th>
-                  <th class="py-3 px-4 font-bold text-center">Rasio Lancar</th>
-                  <th class="py-3 px-4 font-bold text-right">Sisa PMB</th>
-                  <th class="py-3 px-4 font-bold text-right">Sisa DU (Kls 7–9)</th>
-                  <th class="py-3 px-4 font-bold text-right">SPP Tertunggak</th>
-                  <th class="py-3 px-4 font-bold text-right">Total Piutang</th>
+                  <th class="py-3 px-4 font-bold text-center">Rasio Terpenuhi</th>
+                  <th class="py-3 px-4 font-bold text-right">Amanah PMB</th>
+                  <th class="py-3 px-4 font-bold text-right">Amanah DU (Kls 7–9)</th>
+                  <th class="py-3 px-4 font-bold text-right">Amanah SPP</th>
+                  <th class="py-3 px-4 font-bold text-right">Total Amanah</th>
                   <th class="py-3 px-4 font-bold text-center">Aksi</th>
                 </tr>
               </thead>
@@ -346,7 +346,7 @@
         </div>
       </section>
 
-      <!-- TAB 2: DATA SISWA & PENAGIHAN -->
+      <!-- TAB 2: DATA SISWA & KOMUNIKASI AMANAH -->
       <section id="view-siswa" class="hidden space-y-4">
         <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs space-y-3">
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
@@ -391,16 +391,16 @@
           <div class="flex flex-wrap items-center gap-2 pt-1 border-t border-slate-100">
             <span class="text-[11px] font-bold text-slate-400 uppercase mr-1">Filter Status:</span>
             <button onclick="setQuickFilter('ALL')" id="pill-ALL" class="filter-pill px-3 py-1.5 rounded-full text-xs font-bold bg-emeraldDeep-900 text-white transition">Semua Siswa</button>
-            <button onclick="setQuickFilter('MENUNGGAK')" id="pill-MENUNGGAK" class="filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Menunggak Aktif</button>
-            <button onclick="setQuickFilter('PMB_DU')" id="pill-PMB_DU" class="filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">🏛️ Tunggakan PMB / DU</button>
-            <button onclick="setQuickFilter('PRIORITAS_PDF')" id="pill-PRIORITAS_PDF" class="filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">📄 Prioritas Surat Panggilan (≥ 2 Bln)</button>
-            <button onclick="setQuickFilter('LUNAS')" id="pill-LUNAS" class="filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition">✓ Lunas / Beasiswa</button>
+            <button onclick="setQuickFilter('MENUNGGAK')" id="pill-MENUNGGAK" class="filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Belum Terpenuhi</button>
+            <button onclick="setQuickFilter('PMB_DU')" id="pill-PMB_DU" class="filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">🏛️ Amanah PMB / DU</button>
+            <button onclick="setQuickFilter('PRIORITAS_PDF')" id="pill-PRIORITAS_PDF" class="filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">📄 Undangan Silaturahmi (≥ 2 Bln)</button>
+            <button onclick="setQuickFilter('LUNAS')" id="pill-LUNAS" class="filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition">✓ Terpenuhi / Beasiswa</button>
           </div>
         </div>
 
         <div class="flex flex-wrap items-center justify-between text-xs text-slate-500 px-1 gap-2">
           <span id="tableResultCount">Menampilkan 0 siswa</span>
-          <span>Rincian <strong>PMB</strong>, <strong>DU per jenjang</strong>, dan <strong>bulan SPP tertunggak</strong> tampil langsung tanpa membuka file Excel mentah.</span>
+          <span>Rincian <strong>PMB</strong>, <strong>DU per jenjang</strong>, dan <strong>periode SPP</strong> tampil langsung tanpa membuka file Excel mentah.</span>
         </div>
 
         <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
@@ -411,13 +411,13 @@
                   <th class="py-3.5 px-3 font-semibold">Siswa, NISN & NIS YPS</th>
                   <th class="py-3.5 px-2 font-semibold text-center">Kelas</th>
                   <th class="py-3.5 px-3 font-semibold">VA Muamalat & Kartu</th>
-                  <th class="py-3.5 px-3 font-semibold text-right">Sisa PMB</th>
-                  <th class="py-3.5 px-3 font-semibold text-right">Sisa DU (Per Jenjang)</th>
-                  <th class="py-3.5 px-3 font-semibold text-right">SPP & Bulan Tertunggak</th>
-                  <th class="py-3.5 px-3 font-semibold text-right">Total Kewajiban</th>
+                  <th class="py-3.5 px-3 font-semibold text-right">Amanah PMB</th>
+                  <th class="py-3.5 px-3 font-semibold text-right">Amanah DU (Per Jenjang)</th>
+                  <th class="py-3.5 px-3 font-semibold text-right">Amanah SPP & Periode</th>
+                  <th class="py-3.5 px-3 font-semibold text-right">Total Amanah</th>
                   <th class="py-3.5 px-3 font-semibold text-center">Status</th>
                   <th class="py-3.5 px-3 font-semibold">Catatan Wali</th>
-                  <th class="py-3.5 px-3 font-semibold text-center">Aksi Penagihan</th>
+                  <th class="py-3.5 px-3 font-semibold text-center">Aksi Komunikasi</th>
                 </tr>
               </thead>
               <tbody id="studentTableBody" class="divide-y divide-slate-100 tabular-nums"></tbody>
@@ -431,9 +431,9 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="bg-white rounded-2xl p-5 border border-amber-200/90 shadow-xs flex flex-col justify-between gap-4">
             <div>
-              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-900 uppercase">Sinkronisasi Tagihan Bulanan</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-900 uppercase">Sinkronisasi Administrasi Bulanan</span>
               <h3 class="text-base font-bold text-emeraldDeep-900 mt-2">📥 Import Laporan Excel Yayasan (.xls / .xlsx)</h3>
-              <p class="text-xs text-slate-600 mt-1 leading-relaxed">Unggah file export tagihan siswa dari website yayasan (Kelas 7, 8, dan 9 sekaligus). Sistem otomatis memisahkan <strong>PMB</strong>, <strong>DU per jenjang</strong>, serta <strong>daftar bulan SPP</strong> hingga bulan batas (cut-off) berjalan.</p>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">Unggah file export administrasi siswa dari website yayasan (Kelas 7, 8, dan 9 sekaligus). Sistem otomatis memisahkan <strong>PMB</strong>, <strong>DU per jenjang</strong>, serta <strong>periode bulan SPP</strong> hingga bulan batas (cut-off) berjalan.</p>
             </div>
             <div id="adminYayasanBtnWrap">
               <button onclick="openExcelYayasanModal()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-sm transition">
@@ -446,7 +446,7 @@
             <div>
               <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-900 uppercase">Rekonsiliasi Pembayaran Masuk</span>
               <h3 class="text-base font-bold text-emeraldDeep-900 mt-2">💳 Upload Mutasi CSV VA Bank Muamalat</h3>
-              <p class="text-xs text-slate-600 mt-1 leading-relaxed">Unggah laporan mutasi <strong>CSV Bank Muamalat</strong> (`750179...`) untuk mencocokkan pembayaran secara otomatis dan memotong sisa tagihan siswa di Google Sheets.</p>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">Unggah laporan mutasi <strong>CSV Bank Muamalat</strong> (`750179...`) untuk mencocokkan pembayaran secara otomatis dan memperbarui catatan amanah siswa di Google Sheets.</p>
             </div>
             <div id="adminCsvButtonWrap">
               <button onclick="openCsvMuamalatModal()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-emeraldDeep-900 hover:bg-emeraldDeep-800 text-white text-xs font-bold shadow-sm transition">
@@ -484,7 +484,7 @@
         <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs flex flex-wrap items-center justify-between gap-4">
           <div>
             <h3 class="text-base font-bold text-emeraldDeep-900">Riwayat Pengiriman Pengingat WhatsApp (H-5 & H+7)</h3>
-            <p class="text-xs text-slate-500 mt-0.5">Jejak audit pengiriman notifikasi tagihan & tautan Kartu Digital kepada wali murid.</p>
+            <p class="text-xs text-slate-500 mt-0.5">Jejak audit pengiriman pengingat amanah administrasi & tautan Kartu Digital kepada wali murid.</p>
           </div>
         </div>
 
@@ -517,7 +517,7 @@
     <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden">
       <div class="bg-emeraldDeep-900 text-white px-6 py-4 flex items-center justify-between">
         <div>
-          <h3 class="font-bold text-base">💬 Kirim Pengingat Tagihan WhatsApp</h3>
+          <h3 class="font-bold text-base">💬 Kirim Pengingat Amanah WhatsApp</h3>
           <p id="waModalSubtitle" class="text-xs text-emerald-200">Siswa</p>
         </div>
         <button onclick="closeModal('waModal')" class="text-emerald-200 hover:text-white text-xl font-bold">&times;</button>
@@ -538,8 +538,8 @@
         </div>
 
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Pratinjau Pesan (Rincian PMB, DU per Jenjang & Bulan SPP):</label>
-          <textarea id="waTextPreview" rows="11" class="w-full border border-slate-300 rounded-xl p-3 text-xs leading-relaxed bg-slate-50 focus:bg-white focus:outline-none focus:border-emeraldDeep-700"></textarea>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Pratinjau Pesan (Rincian PMB, DU per Jenjang & Periode SPP):</label>
+          <textarea id="waTextPreview" rows="12" class="w-full border border-slate-300 rounded-xl p-3 text-xs leading-relaxed bg-slate-50 focus:bg-white focus:outline-none focus:border-emeraldDeep-700"></textarea>
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-200">
@@ -560,14 +560,14 @@
   </div>
 
   <!-- ======================================================================= -->
-  <!-- MODAL 2: GENERATOR SURAT PANGGILAN RESMI PDF (KOP YPAS & QR KEPSEK)     -->
+  <!-- MODAL 2: GENERATOR SURAT SILATURAHMI RESMI PDF (KOP YPAS & QR KEPSEK)   -->
   <!-- ======================================================================= -->
   <div id="pdfModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-4xl w-full shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[94vh]">
       <div class="bg-rose-800 text-white px-6 py-3.5 flex items-center justify-between shrink-0">
         <div>
-          <h3 class="font-bold text-base">📄 Surat Panggilan Resmi Orang Tua / Wali Murid</h3>
-          <p class="text-xs text-rose-100">Kop Surat Resmi YPAS • Rincian PMB, DU per Jenjang & Bulan SPP • QR Kepala Sekolah</p>
+          <h3 class="font-bold text-base">📄 Undangan Silaturahmi & Musyawarah Administrasi (PDF)</h3>
+          <p class="text-xs text-rose-100">Kop Surat Resmi YPAS • Rincian Amanah PMB, DU & Periode SPP • QR Kepala Sekolah</p>
         </div>
         <button onclick="closeModal('pdfModal')" class="text-rose-200 hover:text-white text-xl font-bold">&times;</button>
       </div>
@@ -693,7 +693,7 @@
             <input type="number" id="newTarifPmb" value="14730000" min="0" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 tabular-nums" />
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-slate-700 mb-1">Sisa PMB</label>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">Sisa Amanah PMB</label>
             <input type="number" id="newSisaPmb" value="0" min="0" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 tabular-nums" />
           </div>
         </div>
@@ -704,27 +704,27 @@
             <input type="number" id="newTarifDu" value="0" min="0" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 tabular-nums" />
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-slate-700 mb-1">Sisa DU Kls 7</label>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">Amanah DU Kls 7</label>
             <input type="number" id="newDu7" value="0" min="0" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 tabular-nums" />
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-slate-700 mb-1">Sisa DU Kls 8</label>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">Amanah DU Kls 8</label>
             <input type="number" id="newDu8" value="0" min="0" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 tabular-nums" />
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-slate-700 mb-1">Sisa DU Kls 9</label>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">Amanah DU Kls 9</label>
             <input type="number" id="newDu9" value="0" min="0" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 tabular-nums" />
           </div>
         </div>
 
         <div class="grid grid-cols-3 gap-2.5">
           <div>
-            <label class="block text-[11px] font-bold text-slate-700 mb-1">SPP Tertunggak (Rp)</label>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">Amanah SPP (Rp)</label>
             <input type="number" id="newSppNominal" value="0" min="0" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 tabular-nums" />
           </div>
           <div>
             <label class="block text-[11px] font-bold text-slate-700 mb-1">Jml Bulan SPP</label>
-            <input type="number" id="newBulanMenunggak" value="0" min="0" max="24" class="w-full border border-slate-300 rounded-xl px-2.5 py-2" />
+            <input type="number" id="newBulanMenunggak" value="0" min="0" max="36" class="w-full border border-slate-300 rounded-xl px-2.5 py-2" />
           </div>
           <div>
             <label class="block text-[11px] font-bold text-slate-700 mb-1">Daftar Bulan SPP</label>
@@ -758,9 +758,9 @@
         <input type="hidden" id="catatanNis" />
         <div>
           <p id="catatanStudentName" class="font-bold text-sm text-emeraldDeep-900"></p>
-          <p class="text-slate-500 mt-0.5">Catat hasil komunikasi dengan orang tua / janji tanggal pembayaran:</p>
+          <p class="text-slate-500 mt-0.5">Catat hasil komunikasi dengan orang tua / komitmen waktu penyelesaian:</p>
         </div>
-        <textarea id="catatanTextInput" rows="4" class="w-full border border-slate-300 rounded-xl p-3 bg-slate-50 focus:bg-white focus:outline-none focus:border-emeraldDeep-700" placeholder="Contoh: Wali murid berjanji melunasi SPP pada tanggal 20 bulan ini."></textarea>
+        <textarea id="catatanTextInput" rows="4" class="w-full border border-slate-300 rounded-xl p-3 bg-slate-50 focus:bg-white focus:outline-none focus:border-emeraldDeep-700" placeholder="Contoh: Wali murid berkomitmen menyelesaikan amanah SPP pada tanggal 20 bulan ini."></textarea>
         <div class="flex justify-end gap-2 pt-2">
           <button type="button" onclick="closeModal('catatanModal')" class="px-4 py-2 rounded-xl border border-slate-300 font-semibold">Batal</button>
           <button type="submit" id="btnSaveCatatan" class="px-4 py-2 rounded-xl bg-emeraldDeep-900 text-white font-bold">Simpan Catatan</button>
@@ -777,7 +777,7 @@
       <div class="bg-emeraldDeep-900 text-white px-6 py-4 flex items-center justify-between shrink-0">
         <div>
           <h3 class="font-bold text-base">📂 Upload & Rekonsiliasi CSV Bank Muamalat</h3>
-          <p class="text-xs text-emerald-200">Otomatis mencocokkan Nomor VA Muamalat (750179...) & memotong tagihan siswa</p>
+          <p class="text-xs text-emerald-200">Otomatis mencocokkan Nomor VA Muamalat (750179...) & memperbarui catatan amanah</p>
         </div>
         <button onclick="closeModal('csvMuamalatModal')" class="text-emerald-200 hover:text-white text-xl font-bold">&times;</button>
       </div>
@@ -836,7 +836,7 @@
     <div class="bg-white rounded-2xl max-w-3xl w-full shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[92vh]">
       <div class="bg-amber-700 text-white px-6 py-4 flex items-center justify-between shrink-0">
         <div>
-          <h3 class="font-bold text-base">📥 Import Otomatis Laporan Tagihan Excel Yayasan</h3>
+          <h3 class="font-bold text-base">📥 Import Otomatis Laporan Administrasi Excel Yayasan</h3>
           <p class="text-xs text-amber-100">Mendukung upload 1 file atau sekaligus 3 file (Kelas 7, Kelas 8, Kelas 9)</p>
         </div>
         <button onclick="closeModal('excelYayasanModal')" class="text-amber-200 hover:text-white text-xl font-bold">&times;</button>
@@ -852,13 +852,13 @@
           <div>
             <label class="block font-bold text-amber-950 mb-1">2. Batas Bulan (Cut-Off):</label>
             <input type="month" id="yayasanCutOffMonth" onchange="reparseStoredYayasanFiles()" class="w-full border border-amber-300 rounded-xl px-3 py-2 bg-white font-bold text-slate-800" />
-            <p class="text-[10px] text-slate-500 mt-1">Tagihan bulan setelah cut-off otomatis diabaikan.</p>
+            <p class="text-[10px] text-slate-500 mt-1">Periode bulan setelah cut-off otomatis diabaikan.</p>
           </div>
         </div>
 
         <div class="space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="font-bold text-slate-800">3. Pratinjau Hasil Ekstraksi PMB, DU per Jenjang & Bulan SPP:</span>
+            <span class="font-bold text-slate-800">3. Pratinjau Hasil Ekstraksi PMB, DU per Jenjang & Periode SPP:</span>
             <span id="yayasanParseSummary" class="text-[11px] font-bold text-emeraldDeep-800">Belum ada file dipilih</span>
           </div>
           <div class="border border-slate-200 rounded-xl overflow-hidden max-h-64 overflow-y-auto">
@@ -867,9 +867,9 @@
                 <tr>
                   <th class="py-2 px-3">NIS YPS</th>
                   <th class="py-2 px-3">Siswa & Kelas</th>
-                  <th class="py-2 px-3 text-right">Sisa PMB</th>
-                  <th class="py-2 px-3 text-right">Sisa DU (7/8/9)</th>
-                  <th class="py-2 px-3 text-right">SPP & Bulan</th>
+                  <th class="py-2 px-3 text-right">Amanah PMB</th>
+                  <th class="py-2 px-3 text-right">Amanah DU (7/8/9)</th>
+                  <th class="py-2 px-3 text-right">SPP & Periode</th>
                   <th class="py-2 px-3 text-center">Cocok DB</th>
                 </tr>
               </thead>
@@ -898,8 +898,8 @@
     const ALL_CLASSES = ['7A', '7B', '7C', '8A', '8B', '8C', '8D', '9A', '9B', '9C', '9D'];
 
     const FALLBACK_SISWA = [
-      { NIS: '3139632256', NIS_Yayasan: '2627400019', Nama_Siswa: "Abdul Kadir Ba'Agil", Kelas: '7A', Nama_Wali: 'SALEH', No_WA: '', No_VA: '7501792627400019', Token_Kartu: '7a-abdul-s422', Tarif_SPP: 1070000, Tarif_PMB_Awal: 14730000, Sisa_PMB: 0, Tarif_DU_Awal: 0, Sisa_DU_Kls7: 0, Sisa_DU_Kls8: 0, Sisa_DU_Kls9: 0, SPP_Tunggak_Nominal: 1070000, Jumlah_Bln_SPP: 1, Daftar_Bulan_SPP: "Des '26", Catatan_WaliKelas: "SPP 1 bln (Des '26)" },
-      { NIS: '3136062929', NIS_Yayasan: '2627400048', Nama_Siswa: 'Hamzah Saeed Ali Barahmah', Kelas: '7A', Nama_Wali: 'SAEED ALI', No_WA: '', No_VA: '7501792627400048', Token_Kartu: '7a-hamzah-s519', Tarif_SPP: 1070000, Tarif_PMB_Awal: 14730000, Sisa_PMB: 12430000, Tarif_DU_Awal: 0, Sisa_DU_Kls7: 0, Sisa_DU_Kls8: 0, Sisa_DU_Kls9: 0, SPP_Tunggak_Nominal: 5350000, Jumlah_Bln_SPP: 5, Daftar_Bulan_SPP: "Agt '26, Sep '26, Okt '26, Nov '26, Des '26", Catatan_WaliKelas: 'Sisa PMB Rp12.430.000 + SPP 5 bln' }
+      { NIS: '3139632256', NIS_Yayasan: '2627400019', Nama_Siswa: "Abdul Kadir Ba'Agil", Kelas: '7A', Nama_Wali: 'SALEH', No_WA: '', No_VA: '7501792627400019', Token_Kartu: '7a-abdul-s422', Tarif_SPP: 1070000, Tarif_PMB_Awal: 14730000, Sisa_PMB: 0, Tarif_DU_Awal: 0, Sisa_DU_Kls7: 0, Sisa_DU_Kls8: 0, Sisa_DU_Kls9: 0, SPP_Tunggak_Nominal: 1070000, Jumlah_Bln_SPP: 1, Daftar_Bulan_SPP: "Des '26", Catatan_WaliKelas: "Amanah SPP 1 bln (Des '26)" },
+      { NIS: '3136062929', NIS_Yayasan: '2627400048', Nama_Siswa: 'Hamzah Saeed Ali Barahmah', Kelas: '7A', Nama_Wali: 'SAEED ALI', No_WA: '', No_VA: '7501792627400048', Token_Kartu: '7a-hamzah-s519', Tarif_SPP: 1070000, Tarif_PMB_Awal: 14730000, Sisa_PMB: 12430000, Tarif_DU_Awal: 0, Sisa_DU_Kls7: 0, Sisa_DU_Kls8: 0, Sisa_DU_Kls9: 0, SPP_Tunggak_Nominal: 5350000, Jumlah_Bln_SPP: 5, Daftar_Bulan_SPP: "Agt '26, Sep '26, Okt '26, Nov '26, Des '26", Catatan_WaliKelas: "Amanah PMB Rp12.430.000 + SPP 5 bln (Agt '26 s.d. Des '26)" }
     ];
 
     let state = {
@@ -907,6 +907,7 @@
       activeTab: 'ringkasan',
       quickFilter: 'ALL',
       isLiveConnected: false,
+      lastUpdated: '',
       siswa: [...FALLBACK_SISWA],
       transaksi: [],
       logWA: [],
@@ -927,6 +928,32 @@
       fallback.className = 'flex flex-col items-center justify-center text-emerald-700 font-serif font-extrabold leading-none select-none';
       fallback.innerHTML = `<span class="text-sm sm:text-base tracking-tighter">${label}</span><span class="text-[7px] font-sans font-bold text-emerald-800 mt-0.5">AL-IRSYAD</span>`;
       parent.appendChild(fallback);
+    }
+
+    /**
+     * Format daftar bulan SPP:
+     * Jika > 3 bulan diubah menjadi rentang "Bulan Awal s.d. Bulan Akhir"
+     */
+    function formatPeriodeBulan(daftarBulanStr, jumlahBln) {
+      const raw = String(daftarBulanStr || '').trim();
+      if (!raw) return jumlahBln > 0 ? `${jumlahBln} Bulan` : '-';
+
+      const arr = raw.split(',').map(b => b.trim()).filter(Boolean);
+      const totalBln = Number(jumlahBln) || arr.length;
+
+      if (arr.length > 3 || totalBln > 3) {
+        if (arr.length >= 2) {
+          return `${arr[0]} s.d. ${arr[arr.length - 1]}`;
+        }
+        return raw;
+      }
+      return arr.join(', ');
+    }
+
+    function getFallbackLastUpdated() {
+      const now = new Date();
+      return now.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) +
+        ', ' + now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB';
     }
 
     // =========================================================================
@@ -998,7 +1025,10 @@
     }
 
     // =========================================================================
-    // 2. MODE KARTU DIGITAL WALI MURID (?token=...) DENGAN PROGRESS BAR PMB & DU
+    // 2. MODE KARTU DIGITAL WALI MURID (?token=...)
+    //    - Progress Bar di Posisi Atas
+    //    - Tanggal Pembaruan Data Terakhir
+    //    - Rentang Bulan (> 3 bulan) & Diksi Halus Tanpa Kata "Tunggakan"
     // =========================================================================
     async function initParentCardMode(token) {
       document.getElementById('parentCardShell').classList.remove('hidden');
@@ -1008,17 +1038,18 @@
         const res = await fetch(`${API_URL}?action=getKartuByToken&token=${encodeURIComponent(token)}`);
         const data = await res.json();
         if (data.status === 'success' && data.siswa) {
-          renderParentCard(normalizeSiswaRow(data.siswa), data.riwayatTransaksi || []);
+          const lastUpd = data.lastUpdated || getFallbackLastUpdated();
+          renderParentCard(normalizeSiswaRow(data.siswa), data.riwayatTransaksi || [], lastUpd);
         } else {
           const localSiswa = FALLBACK_SISWA.find(s => s.Token_Kartu.toLowerCase() === token);
           if (localSiswa) {
-            renderParentCard(localSiswa, []);
+            renderParentCard(localSiswa, [], getFallbackLastUpdated());
           } else {
             document.getElementById('parentCardContent').innerHTML = `
               <div class="bg-white rounded-3xl p-7 text-center shadow-xl border border-rose-100 space-y-3">
                 <div class="text-3xl">⚠️</div>
                 <h2 class="font-bold text-slate-800 text-base">Tautan Kartu Tidak Ditemukan</h2>
-                <p class="text-xs text-slate-500">${data.message || 'Pastikan Anda membuka tautan lengkap yang dikirimkan oleh bagian Keuangan SMP Al-Irsyad Surabaya.'}</p>
+                <p class="text-xs text-slate-500">${data.message || 'Pastikan Anda membuka tautan lengkap yang dikirimkan oleh bagian Administrasi Keuangan SMP Al-Irsyad Surabaya.'}</p>
               </div>
             `;
           }
@@ -1026,7 +1057,7 @@
       } catch (err) {
         const localSiswa = FALLBACK_SISWA.find(s => s.Token_Kartu.toLowerCase() === token);
         if (localSiswa) {
-          renderParentCard(localSiswa, []);
+          renderParentCard(localSiswa, [], getFallbackLastUpdated());
         } else {
           document.getElementById('parentCardContent').innerHTML = `
             <div class="bg-white rounded-3xl p-7 text-center shadow-xl space-y-2">
@@ -1038,71 +1069,85 @@
       }
     }
 
-    function renderParentCard(s, riwayat) {
+    function renderParentCard(s, riwayat, lastUpdatedText) {
       const totalDu = getTotalSisaDu(s);
       const total = getTotalTagihan(s);
       const grade = s.Kelas.charAt(0);
 
+      // Kalkulasi Progres Uang Pangkal (PMB)
       const pmbAwal = Math.max(s.Tarif_PMB_Awal, s.Sisa_PMB);
       const pmbTerbayar = Math.max(0, pmbAwal - s.Sisa_PMB);
       const pmbPct = pmbAwal > 0 ? Math.min(100, Math.round((pmbTerbayar / pmbAwal) * 100)) : 100;
 
+      // Kalkulasi Progres Daftar Ulang / Kegiatan (DU)
       const sisaDuBerjalan = grade === '7' ? s.Sisa_DU_Kls7 : (grade === '8' ? s.Sisa_DU_Kls8 : s.Sisa_DU_Kls9);
       const duAwal = Math.max(s.Tarif_DU_Awal, sisaDuBerjalan);
       const duTerbayar = Math.max(0, duAwal - sisaDuBerjalan);
       const duPct = duAwal > 0 ? Math.min(100, Math.round((duTerbayar / duAwal) * 100)) : 100;
 
+      // Rincian Amanah Belum Terpenuhi (Tanpa kata "Tunggakan")
       let unpaidItemsHtml = '';
       if (s.Sisa_PMB > 0) {
         unpaidItemsHtml += `
-          <div class="flex items-start justify-between gap-2 py-2 border-b border-slate-200/70">
+          <div class="flex items-start justify-between gap-2 py-2.5 border-b border-slate-200/70">
             <div>
               <div class="font-bold text-slate-800">Uang Pangkal (PMB)</div>
-              <div class="text-[10px] text-slate-500">Sisa kewajiban pangkal</div>
+              <div class="text-[10px] text-slate-500">Amanah Uang Pangkal belum terpenuhi</div>
             </div>
             <span class="font-extrabold text-rose-700 shrink-0">${formatRupiah(s.Sisa_PMB)}</span>
           </div>`;
       }
       if (s.Sisa_DU_Kls7 > 0) {
         unpaidItemsHtml += `
-          <div class="flex items-start justify-between gap-2 py-2 border-b border-slate-200/70">
+          <div class="flex items-start justify-between gap-2 py-2.5 border-b border-slate-200/70">
             <div>
               <div class="font-bold text-slate-800">Daftar Ulang / Kegiatan Kls 7</div>
-              <div class="text-[10px] text-amber-700 font-semibold">Tunggakan jenjang Kelas 7</div>
+              <div class="text-[10px] text-amber-700 font-semibold">Amanah jenjang Kelas 7 (Tahun lalu)</div>
             </div>
             <span class="font-extrabold text-amber-700 shrink-0">${formatRupiah(s.Sisa_DU_Kls7)}</span>
           </div>`;
       }
       if (s.Sisa_DU_Kls8 > 0) {
         unpaidItemsHtml += `
-          <div class="flex items-start justify-between gap-2 py-2 border-b border-slate-200/70">
+          <div class="flex items-start justify-between gap-2 py-2.5 border-b border-slate-200/70">
             <div>
               <div class="font-bold text-slate-800">Daftar Ulang / Kegiatan Kls 8</div>
-              <div class="text-[10px] text-amber-700 font-semibold">${grade === '9' ? 'Tunggakan jenjang Kelas 8' : 'Kewajiban tahun berjalan'}</div>
+              <div class="text-[10px] text-amber-700 font-semibold">${grade === '9' ? 'Amanah jenjang Kelas 8 (Tahun lalu)' : 'Amanah tahun berjalan'}</div>
             </div>
             <span class="font-extrabold text-amber-700 shrink-0">${formatRupiah(s.Sisa_DU_Kls8)}</span>
           </div>`;
       }
       if (s.Sisa_DU_Kls9 > 0) {
         unpaidItemsHtml += `
-          <div class="flex items-start justify-between gap-2 py-2 border-b border-slate-200/70">
+          <div class="flex items-start justify-between gap-2 py-2.5 border-b border-slate-200/70">
             <div>
               <div class="font-bold text-slate-800">Daftar Ulang / Kegiatan Kls 9</div>
-              <div class="text-[10px] text-slate-500">Kewajiban tahun berjalan</div>
+              <div class="text-[10px] text-slate-500">Amanah tahun berjalan</div>
             </div>
             <span class="font-extrabold text-amber-700 shrink-0">${formatRupiah(s.Sisa_DU_Kls9)}</span>
           </div>`;
       }
       if (s.SPP_Tunggak_Nominal > 0) {
-        const bulanBadges = s.Daftar_Bulan_SPP
-          ? s.Daftar_Bulan_SPP.split(',').map(b => `<span class="inline-block px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 text-[10px] font-bold mr-1 mt-1">${b.trim()}</span>`).join('')
-          : `<span class="text-[10px] text-slate-500">${s.Jumlah_Bln_SPP} bulan</span>`;
+        const arrBulan = s.Daftar_Bulan_SPP
+          ? s.Daftar_Bulan_SPP.split(',').map(b => b.trim()).filter(Boolean)
+          : [];
+        const totalBln = Number(s.Jumlah_Bln_SPP) || arrBulan.length;
+
+        let bulanDisplayHtml = '';
+        if (totalBln > 3 && arrBulan.length >= 2) {
+          const rentang = `${arrBulan[0]} s.d. ${arrBulan[arrBulan.length - 1]}`;
+          bulanDisplayHtml = `<span class="inline-block px-2.5 py-1 rounded-lg bg-amber-100/90 text-amber-900 border border-amber-200 text-[11px] font-bold mt-1">Periode: ${rentang} (${totalBln} Bulan)</span>`;
+        } else if (arrBulan.length > 0) {
+          bulanDisplayHtml = arrBulan.map(b => `<span class="inline-block px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-bold mr-1 mt-1">${b}</span>`).join('');
+        } else {
+          bulanDisplayHtml = `<span class="text-[10px] text-slate-500">${totalBln} bulan</span>`;
+        }
 
         unpaidItemsHtml += `
-          <div class="flex items-start justify-between gap-2 py-2">
+          <div class="flex items-start justify-between gap-2 py-2.5">
             <div>
-              <div class="font-bold text-slate-800">SPP Tertunggak (${s.Jumlah_Bln_SPP} Bulan)</div>
-              <div class="mt-0.5 flex flex-wrap">${bulanBadges}</div>
+              <div class="font-bold text-slate-800">Amanah SPP (${totalBln} Bulan)</div>
+              <div class="mt-0.5 flex flex-wrap">${bulanDisplayHtml}</div>
             </div>
             <span class="font-extrabold text-slate-900 shrink-0">${formatRupiah(s.SPP_Tunggak_Nominal)}</span>
           </div>`;
@@ -1117,6 +1162,7 @@
 
       document.getElementById('parentCardContent').innerHTML = `
         <div class="bg-white rounded-3xl shadow-xl overflow-hidden border border-slate-100">
+          <!-- HEADER IDENTITAS SISWA & TANGGAL UPDATE TERAKHIR -->
           <div class="bg-emeraldDeep-900 text-white p-6 relative">
             <div class="flex items-center justify-between text-[11px] text-emerald-200">
               <span class="font-semibold">Kelas ${s.Kelas}</span>
@@ -1125,14 +1171,57 @@
             <h2 class="text-xl font-extrabold mt-2 tracking-tight">${s.Nama_Siswa}</h2>
             <p class="text-xs text-emerald-200 mt-0.5">NISN: ${s.NIS} ${s.NIS_Yayasan ? `• NIS YPS: ${s.NIS_Yayasan}` : ''}</p>
             <p class="text-[11px] text-emerald-200/80 mt-0.5">Wali: ${s.Nama_Wali || '-'}</p>
+
+            <div class="mt-3.5 pt-2.5 border-t border-emeraldDeep-800 flex items-center gap-1.5 text-[10px] text-emerald-200/90">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>
+              <span>Pembaruan data terakhir: <strong class="text-white font-semibold">${lastUpdatedText || getFallbackLastUpdated()}</strong></span>
+            </div>
           </div>
 
           <div class="p-6 space-y-5">
-            <div class="p-4 rounded-2xl ${total > 0 ? 'bg-amber-50/70 border border-amber-200' : 'bg-emerald-50 border border-emerald-200'}">
+            <!-- 1. PROGRESS BAR DI POSISI PALING ATAS -->
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/90 space-y-4 shadow-2xs">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-slate-600">Total Amanah Belum Terbayar</span>
-                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${total > 0 ? 'bg-amber-200/80 text-amber-950' : 'bg-emerald-200 text-emerald-950'}">
-                  ${total > 0 ? 'Belum Lunas' : 'Lunas / Beasiswa'}
+                <span class="text-xs font-extrabold text-emeraldDeep-900">📊 Progres Pelunasan Amanah Pendidikan</span>
+              </div>
+
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-bold text-slate-700">1. Uang Pangkal (PMB)</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${pmbPct === 100 ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${pmbPct}% Terkumpul</span>
+                </div>
+                <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden p-0.5">
+                  <div class="h-full rounded-full transition-all duration-500 ${pmbPct === 100 ? 'bg-emerald-600' : 'bg-gradient-to-r from-amber-500 to-emerald-600'}" style="width: ${pmbPct}%"></div>
+                </div>
+                <div class="flex justify-between text-[10px] text-slate-500 tabular-nums">
+                  <span>Terbayar: <strong class="text-emerald-700">${formatRupiah(pmbTerbayar)}</strong></span>
+                  <span>Sisa Amanah: <strong class="${s.Sisa_PMB > 0 ? 'text-rose-700' : 'text-emerald-700'}">${formatRupiah(s.Sisa_PMB)}</strong></span>
+                </div>
+              </div>
+
+              ${duAwal > 0 || totalDu > 0 ? `
+              <div class="space-y-1.5 pt-2.5 border-t border-slate-200/70">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-bold text-slate-700">2. Daftar Ulang / Kegiatan (DU Kls ${grade})</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${duPct === 100 ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${duPct}% Terkumpul</span>
+                </div>
+                <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden p-0.5">
+                  <div class="h-full rounded-full transition-all duration-500 ${duPct === 100 ? 'bg-emerald-600' : 'bg-gradient-to-r from-warmGold-500 to-emerald-600'}" style="width: ${duPct}%"></div>
+                </div>
+                <div class="flex justify-between text-[10px] text-slate-500 tabular-nums">
+                  <span>Terbayar: <strong class="text-emerald-700">${formatRupiah(duTerbayar)}</strong></span>
+                  <span>Sisa Amanah DU Kls ${grade}: <strong class="${sisaDuBerjalan > 0 ? 'text-amber-700' : 'text-emerald-700'}">${formatRupiah(sisaDuBerjalan)}</strong></span>
+                </div>
+              </div>
+              ` : ''}
+            </div>
+
+            <!-- 2. RINCIAN TOTAL AMANAH ADMINISTRASI (BAHASA HALUS) -->
+            <div class="p-4 rounded-2xl ${total > 0 ? 'bg-amber-50/70 border border-amber-200' : 'bg-emerald-50 border border-emerald-200'}">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-slate-600">Total Amanah Belum Terpenuhi</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold shrink-0 ${total > 0 ? 'bg-amber-200/80 text-amber-950' : 'bg-emerald-200 text-emerald-950'}">
+                  ${total > 0 ? 'Menunggu Penyelesaian' : 'Terpenuhi / Beasiswa'}
                 </span>
               </div>
               <p class="text-2xl font-extrabold text-emeraldDeep-950 mt-1 tabular-nums">${formatRupiah(total)}</p>
@@ -1142,42 +1231,7 @@
               </div>
             </div>
 
-            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/90 space-y-4">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-extrabold text-emeraldDeep-900">📊 Progress Pelunasan Kewajiban Tahunan</span>
-              </div>
-
-              <div class="space-y-1.5">
-                <div class="flex items-center justify-between text-xs">
-                  <span class="font-bold text-slate-700">1. Uang Pangkal (PMB)</span>
-                  <span class="font-extrabold ${pmbPct === 100 ? 'text-emerald-700' : 'text-amber-700'}">${pmbPct}% Terbayar</span>
-                </div>
-                <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden p-0.5">
-                  <div class="h-full rounded-full transition-all duration-500 ${pmbPct === 100 ? 'bg-emerald-600' : 'bg-gradient-to-r from-amber-500 to-emerald-600'}" style="width: ${pmbPct}%"></div>
-                </div>
-                <div class="flex justify-between text-[10px] text-slate-500 tabular-nums">
-                  <span>Terbayar: <strong class="text-slate-700">${formatRupiah(pmbTerbayar)}</strong></span>
-                  <span>Sisa: <strong class="${s.Sisa_PMB > 0 ? 'text-rose-700' : 'text-emerald-700'}">${formatRupiah(s.Sisa_PMB)}</strong></span>
-                </div>
-              </div>
-
-              ${duAwal > 0 || totalDu > 0 ? `
-              <div class="space-y-1.5 pt-2 border-t border-slate-200/70">
-                <div class="flex items-center justify-between text-xs">
-                  <span class="font-bold text-slate-700">2. Daftar Ulang / Kegiatan (DU Kls ${grade})</span>
-                  <span class="font-extrabold ${duPct === 100 ? 'text-emerald-700' : 'text-amber-700'}">${duPct}% Terbayar</span>
-                </div>
-                <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden p-0.5">
-                  <div class="h-full rounded-full transition-all duration-500 ${duPct === 100 ? 'bg-emerald-600' : 'bg-gradient-to-r from-warmGold-500 to-emerald-600'}" style="width: ${duPct}%"></div>
-                </div>
-                <div class="flex justify-between text-[10px] text-slate-500 tabular-nums">
-                  <span>Terbayar: <strong class="text-slate-700">${formatRupiah(duTerbayar)}</strong></span>
-                  <span>Sisa DU Kls ${grade}: <strong class="${sisaDuBerjalan > 0 ? 'text-amber-700' : 'text-emerald-700'}">${formatRupiah(sisaDuBerjalan)}</strong></span>
-                </div>
-              </div>
-              ` : ''}
-            </div>
-
+            <!-- 3. NOMOR VIRTUAL ACCOUNT BANK MUAMALAT -->
             <div class="p-4 rounded-2xl bg-emeraldDeep-50 border border-emeraldDeep-200">
               <div class="flex items-center justify-between">
                 <span class="text-[11px] font-extrabold text-emeraldDeep-900 uppercase tracking-wider">VA Bank Muamalat (750179 + NIS YPS)</span>
@@ -1190,13 +1244,14 @@
                   </button>
                 </div>
               ` : `
-                <p class="text-xs text-emerald-800 font-semibold mt-1.5">Nomor VA belum diterbitkan (Status Lunas / Penerima Beasiswa).</p>
+                <p class="text-xs text-emerald-800 font-semibold mt-1.5">Nomor VA belum diterbitkan (Status Amanah Terpenuhi / Penerima Beasiswa).</p>
               `}
             </div>
 
+            <!-- 4. FORM KONFIRMASI PEMBAYARAN -->
             <form onsubmit="submitParentPaymentConfirm(event, '${s.NIS}', '${escapeHtml(s.Nama_Siswa)}', '${s.Token_Kartu}')" class="p-4 rounded-2xl border border-slate-200 bg-slate-50/60 space-y-3">
               <h3 class="text-xs font-extrabold text-emeraldDeep-900">📤 Konfirmasi Transfer Mandiri</h3>
-              <p class="text-[11px] text-slate-500 leading-relaxed">Sudah transfer via M-Banking/ATM? Kirim konfirmasi agar segera diverifikasi oleh Admin Keuangan sekolah 1 x 24 Jam.</p>
+              <p class="text-[11px] text-slate-500 leading-relaxed">Sudah menunaikan amanah via M-Banking/ATM? Kirim konfirmasi agar segera diverifikasi oleh Administrasi Keuangan sekolah 1 x 24 Jam.</p>
               <div>
                 <label class="block text-[11px] font-bold text-slate-700 mb-1">Nominal yang Ditransfer (Rp) *</label>
                 <input type="number" id="parentPayNominal" required min="10000" value="${total > 0 ? total : (s.Tarif_SPP || 1070000)}" class="w-full text-xs px-3 py-2.5 rounded-xl border border-slate-300 bg-white tabular-nums font-bold" />
@@ -1210,6 +1265,7 @@
               </button>
             </form>
 
+            <!-- 5. RIWAYAT PEMBAYARAN -->
             <div>
               <h4 class="text-xs font-bold text-slate-700 mb-2">Riwayat Pembayaran Tercatat</h4>
               ${riwayat.length === 0
@@ -1258,7 +1314,7 @@
         });
         const result = await res.json();
         if (result.status === 'success') {
-          showToast('Jazakumullahu khairan! Konfirmasi pembayaran berhasil dikirim ke Admin Keuangan.');
+          showToast('Jazakumullahu khairan! Konfirmasi pembayaran berhasil dikirim ke Administrasi Sekolah.');
           initParentCardMode(token);
         } else {
           showToast(result.message || 'Gagal mengirim konfirmasi.', 'error');
@@ -1376,6 +1432,7 @@
 
         if (data.status === 'success' && Array.isArray(data.siswa)) {
           state.isLiveConnected = true;
+          state.lastUpdated = data.lastUpdated || getFallbackLastUpdated();
           state.siswa = data.siswa.map(normalizeSiswaRow);
           state.transaksi = Array.isArray(data.transaksi) ? data.transaksi.reverse() : [];
           state.logWA = Array.isArray(data.logWA) ? data.logWA.reverse() : [];
@@ -1388,6 +1445,7 @@
         }
       } catch (err) {
         state.isLiveConnected = false;
+        state.lastUpdated = getFallbackLastUpdated();
         dot.className = 'w-2 h-2 rounded-full bg-amber-400';
         txt.textContent = 'Mode Cadangan Lokal (Cek Koneksi)';
         if (showNotif) showToast('Menggunakan data cadangan lokal karena gagal menjangkau API.', 'error');
@@ -1490,7 +1548,7 @@
       document.getElementById('kpiSisaPmb').textContent = formatRupiah(sumPmb);
       document.getElementById('kpiSisaDu').textContent = formatRupiah(sumDu);
       document.getElementById('kpiTotalPiutang').textContent = formatRupiah(grandTotal);
-      document.getElementById('kpiSppBerjalanSub').textContent = `SPP Tertunggak: ${formatRupiah(sumSpp)}`;
+      document.getElementById('kpiSppBerjalanSub').textContent = `Amanah SPP: ${formatRupiah(sumSpp)}`;
 
       document.getElementById('statLancarCount').textContent = `${lancar} Siswa`;
       document.getElementById('statTunggak1Count').textContent = `${tunggak1} Siswa`;
@@ -1558,9 +1616,9 @@
         data: {
           labels: classes,
           datasets: [
-            { label: 'Sisa PMB', data: dPmb, backgroundColor: '#BE123C', borderRadius: 4 },
-            { label: 'Sisa Daftar Ulang (DU)', data: dDu, backgroundColor: '#D4A373', borderRadius: 4 },
-            { label: 'SPP Tertunggak', data: dSpp, backgroundColor: '#1B4332', borderRadius: 4 }
+            { label: 'Amanah PMB', data: dPmb, backgroundColor: '#BE123C', borderRadius: 4 },
+            { label: 'Amanah Daftar Ulang (DU)', data: dDu, backgroundColor: '#D4A373', borderRadius: 4 },
+            { label: 'Amanah SPP', data: dSpp, backgroundColor: '#1B4332', borderRadius: 4 }
           ]
         },
         options: {
@@ -1582,7 +1640,7 @@
     }
 
     // =========================================================================
-    // 5. TABEL DATA SISWA & PENAGIHAN (RINCIAN PMB, DU PER JENJANG, BULAN SPP)
+    // 5. TABEL DATA SISWA & KOMUNIKASI AMANAH
     // =========================================================================
     function setQuickFilter(filterName) {
       state.quickFilter = filterName;
@@ -1648,16 +1706,20 @@
         let bulanHtml = '';
         if (s.Daftar_Bulan_SPP) {
           const arrBln = s.Daftar_Bulan_SPP.split(',').map(b => b.trim()).filter(Boolean);
-          const shown = arrBln.slice(0, 4).map(b => `<span class="inline-block px-1.5 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200 text-[9px] font-bold">${b}</span>`).join(' ');
-          const extra = arrBln.length > 4 ? `<span title="${s.Daftar_Bulan_SPP}" class="inline-block px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 text-[9px] font-bold cursor-help">+${arrBln.length - 4} bln</span>` : '';
-          bulanHtml = `<div class="mt-1 flex flex-wrap justify-end gap-1">${shown}${extra}</div>`;
+          if (arrBln.length > 3) {
+            const rentang = `${arrBln[0]} s.d. ${arrBln[arrBln.length - 1]}`;
+            bulanHtml = `<div class="mt-1 flex justify-end"><span title="${s.Daftar_Bulan_SPP}" class="inline-block px-2 py-0.5 rounded bg-amber-50 text-amber-900 border border-amber-200 text-[9px] font-bold cursor-help">${rentang} (${arrBln.length} bln)</span></div>`;
+          } else {
+            const shown = arrBln.map(b => `<span class="inline-block px-1.5 py-0.5 rounded bg-amber-50 text-amber-900 border border-amber-200 text-[9px] font-bold">${b}</span>`).join(' ');
+            bulanHtml = `<div class="mt-1 flex flex-wrap justify-end gap-1">${shown}</div>`;
+          }
         }
 
-        let statusBadge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">${s.No_VA ? 'Lunas' : 'Lunas / Beasiswa'}</span>`;
+        let statusBadge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">${s.No_VA ? 'Terpenuhi' : 'Terpenuhi / Beasiswa'}</span>`;
         if (prio) {
-          statusBadge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-100 text-rose-800">${s.Jumlah_Bln_SPP >= 2 ? `SPP ${s.Jumlah_Bln_SPP} Bln` : 'Tunggakan Jenjang'}</span>`;
+          statusBadge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-100 text-rose-800">${s.Jumlah_Bln_SPP >= 2 ? `SPP ${s.Jumlah_Bln_SPP} Bln` : 'Amanah Jenjang'}</span>`;
         } else if (tot > 0) {
-          statusBadge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">${s.Jumlah_Bln_SPP > 0 ? `SPP ${s.Jumlah_Bln_SPP} Bln` : 'Sisa PMB/DU'}</span>`;
+          statusBadge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">${s.Jumlah_Bln_SPP > 0 ? `SPP ${s.Jumlah_Bln_SPP} Bln` : 'Amanah PMB/DU'}</span>`;
         }
 
         return `
@@ -1673,7 +1735,7 @@
             <td class="py-3 px-3">
               ${s.No_VA
                 ? `<div class="font-mono text-[11px] font-semibold text-slate-700">${s.No_VA}</div>`
-                : `<div class="text-[10px] italic text-slate-400">Tanpa VA (Lunas/Beasiswa)</div>`}
+                : `<div class="text-[10px] italic text-slate-400">Tanpa VA (Terpenuhi/Beasiswa)</div>`}
               <div class="flex items-center gap-1.5 mt-1">
                 <a href="${cardUrl}" target="_blank" class="text-[10px] font-mono font-bold text-emeraldDeep-700 hover:underline bg-emeraldDeep-50 px-1.5 py-0.5 rounded border border-emeraldDeep-200">
                   📱 ${s.Token_Kartu}
@@ -1705,15 +1767,15 @@
             <td class="py-3 px-3 text-center whitespace-nowrap">
               <div class="inline-flex items-center gap-1">
                 ${!isKepsek ? `
-                  <button onclick="openWaModal('${s.NIS}', 'H-5')" title="Kirim Pengingat WA H-5" class="px-2 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-[10px] font-bold transition">
+                  <button onclick="openWaModal('${s.NIS}', 'H-5')" title="Kirim Pengingat Amanah WA H-5" class="px-2 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-[10px] font-bold transition">
                     WA H-5
                   </button>
-                  <button onclick="openWaModal('${s.NIS}', 'H+7')" title="Kirim Pengingat WA H+7" class="px-2 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-[10px] font-bold transition">
+                  <button onclick="openWaModal('${s.NIS}', 'H+7')" title="Kirim Sapaan Amanah WA H+7" class="px-2 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-[10px] font-bold transition">
                     WA H+7
                   </button>
                 ` : ''}
                 ${prio ? `
-                  <button onclick="openPdfModal('${s.NIS}')" title="Cetak Surat Panggilan Resmi PDF" class="px-2 py-1 rounded-lg bg-rose-700 hover:bg-rose-800 text-white text-[10px] font-bold shadow-xs transition">
+                  <button onclick="openPdfModal('${s.NIS}')" title="Cetak Undangan Silaturahmi PDF" class="px-2 py-1 rounded-lg bg-rose-700 hover:bg-rose-800 text-white text-[10px] font-bold shadow-xs transition">
                     📄 Surat PDF
                   </button>
                 ` : ''}
@@ -1725,7 +1787,7 @@
     }
 
     // =========================================================================
-    // 6. AKSI WHATSAPP (H-5 & H+7) + LOGGING KE GOOGLE SHEETS
+    // 6. AKSI WHATSAPP (H-5 & H+7 — BAHASA HALUS & SOPAN) + LOGGING
     // =========================================================================
     function getParentCardUrl(token) {
       const baseUrl = window.location.origin + window.location.pathname;
@@ -1735,52 +1797,60 @@
     function buildWaMessage(s, type) {
       const tot = getTotalTagihan(s);
       const linkKartu = getParentCardUrl(s.Token_Kartu);
-      const wali = s.Nama_Wali || `Wali Murid dari ${s.Nama_Siswa}`;
+      const wali = s.Nama_Wali || `Wali Murid`;
+      const tglUpdate = state.lastUpdated || getFallbackLastUpdated();
 
       const barisRincian = [];
-      if (s.Sisa_PMB > 0) barisRincian.push(`• Sisa Uang Pangkal (PMB): ${formatRupiah(s.Sisa_PMB)}`);
-      if (s.Sisa_DU_Kls7 > 0) barisRincian.push(`• Sisa Daftar Ulang / Kegiatan Kls 7: ${formatRupiah(s.Sisa_DU_Kls7)}`);
-      if (s.Sisa_DU_Kls8 > 0) barisRincian.push(`• Sisa Daftar Ulang / Kegiatan Kls 8: ${formatRupiah(s.Sisa_DU_Kls8)}`);
-      if (s.Sisa_DU_Kls9 > 0) barisRincian.push(`• Sisa Daftar Ulang / Kegiatan Kls 9: ${formatRupiah(s.Sisa_DU_Kls9)}`);
+      if (s.Sisa_PMB > 0) barisRincian.push(`• Amanah Uang Pangkal (PMB): ${formatRupiah(s.Sisa_PMB)}`);
+      if (s.Sisa_DU_Kls7 > 0) barisRincian.push(`• Amanah Daftar Ulang / Kegiatan Kls 7: ${formatRupiah(s.Sisa_DU_Kls7)}`);
+      if (s.Sisa_DU_Kls8 > 0) barisRincian.push(`• Amanah Daftar Ulang / Kegiatan Kls 8: ${formatRupiah(s.Sisa_DU_Kls8)}`);
+      if (s.Sisa_DU_Kls9 > 0) barisRincian.push(`• Amanah Daftar Ulang / Kegiatan Kls 9: ${formatRupiah(s.Sisa_DU_Kls9)}`);
       if (s.SPP_Tunggak_Nominal > 0) {
-        const ketBln = s.Daftar_Bulan_SPP ? `${s.Jumlah_Bln_SPP} bln: ${s.Daftar_Bulan_SPP}` : `${s.Jumlah_Bln_SPP} bln`;
-        barisRincian.push(`• SPP Tertunggak (${ketBln}): ${formatRupiah(s.SPP_Tunggak_Nominal)}`);
+        const periodeSpp = formatPeriodeBulan(s.Daftar_Bulan_SPP, s.Jumlah_Bln_SPP);
+        const ketBln = periodeSpp !== '-' ? `${s.Jumlah_Bln_SPP} bln: ${periodeSpp}` : `${s.Jumlah_Bln_SPP} bln`;
+        barisRincian.push(`• Amanah SPP (${ketBln}): ${formatRupiah(s.SPP_Tunggak_Nominal)}`);
       }
-      const teksRincian = barisRincian.length > 0 ? barisRincian.join('\n') : '• Tidak ada tunggakan aktif';
-      const infoVA = s.No_VA ? `*No. VA Bank Muamalat: ${s.No_VA}*` : 'Konfirmasi ke Bagian Keuangan Sekolah';
+      const teksRincian = barisRincian.length > 0 ? barisRincian.join('\n') : '• Alhamdulillah, seluruh amanah administrasi telah terpenuhi';
+      const infoVA = s.No_VA ? `*No. VA Bank Muamalat: ${s.No_VA}*` : 'Konfirmasi ke bagian Administrasi Sekolah';
 
       if (type === 'H-5') {
-        return `Assalamu'alaikum Wr. Wb.
-Yth. Bapak/Ibu ${wali} (Ananda *${s.Nama_Siswa}* - Kelas ${s.Kelas}),
+        return `Assalamu'alaikum Warahmatullahi Wabarakatuh,
 
-Mengingatkan dengan hormat amanah administrasi sekolah menjelang jatuh tempo tanggal 10 dengan rincian:
+Bapak/Ibu *${wali}*, semoga Bapak/Ibu beserta keluarga senantiasa dalam keadaan sehat dan dilancarkan segala aktivitasnya.
+
+Melalui pesan ini, kami bermaksud menyampaikan informasi pengingat terkait *amanah administrasi sekolah* ananda *${s.Nama_Siswa}* (Kelas ${s.Kelas}) menjelang batas waktu penyelesaian tanggal 10 dengan rincian sebagai berikut:
 ${teksRincian}
-*Total Kewajiban: ${formatRupiah(tot)}*
+*Total Amanah Belum Terpenuhi: ${formatRupiah(tot)}*
 
-Pembayaran dapat ditransfer melalui Virtual Account Bank Muamalat:
+Penyelesaian amanah dapat dilakukan melalui transfer Virtual Account Bank Muamalat:
 ${infoVA}
 
-Cek progress pelunasan & konfirmasi bukti transfer via Kartu Digital:
+Rincian dan progres pelunasan dapat Bapak/Ibu pantau secara langsung melalui Kartu Digital Siswa pada tautan berikut:
 ${linkKartu}
+
+Apabila Bapak/Ibu telah melakukan pembayaran sebelum pesan ini diterima, kami ucapkan terima kasih banyak dan mohon berkenan mengabaikan informasi ini. Jika terdapat hal yang perlu didiskusikan terkait administrasi, kami sangat terbuka untuk berkomunikasi dengan Bapak/Ibu.
 
 Jazakumullahu khairan katsiran.
-_Bagian Keuangan SMP Al-Irsyad Surabaya_`;
+_Administrasi Keuangan SMP Al-Irsyad Surabaya_`;
       } else {
-        return `Assalamu'alaikum Wr. Wb.
-Yth. Bapak/Ibu ${wali} (Ananda *${s.Nama_Siswa}* - Kelas ${s.Kelas}),
+        return `Assalamu'alaikum Warahmatullahi Wabarakatuh,
 
-Menginformasikan bahwa amanah administrasi pendidikan telah melewati jadwal jatuh tempo dengan rincian:
+Bapak/Ibu *${wali}*, semoga Bapak/Ibu dan ananda *${s.Nama_Siswa}* (Kelas ${s.Kelas}) selalu dalam lindungan dan keberkahan Allah SWT.
+
+Menyambung informasi administrasi sekolah sebelumnya, melalui catatan kami per tanggal *${tglUpdate}*, masih terdapat *amanah administrasi sekolah* ananda yang belum tercatat penyelesaiannya pada sistem kami dengan rincian:
 ${teksRincian}
-*Total Kewajiban: ${formatRupiah(tot)}*
+*Total Amanah Belum Terpenuhi: ${formatRupiah(tot)}*
 
-Mohon segera menyelesaikan pembayaran melalui:
+Penyelesaian amanah dapat dilakukan melalui:
 ${infoVA}
 
-Cek progress pelunasan & konfirmasi pembayaran via Kartu Digital:
+Bapak/Ibu dapat melihat detail serta mengunggah bukti transaksi melalui Kartu Digital Siswa berikut:
 ${linkKartu}
 
-Apabila Bapak/Ibu sudah melakukan pembayaran, mohon abaikan pesan ini atau konfirmasikan melalui tautan di atas.
-_Bagian Keuangan SMP Al-Irsyad Surabaya_`;
+Kami memahami bahwa setiap keluarga memiliki kondisi dan dinamika masing-masing. Apabila Bapak/Ibu menemui kendala atau membutuhkan penyesuaian waktu penyelesaian amanah tersebut, kami sangat terbuka untuk berkomunikasi dan mencari solusi terbaik bersama pihak sekolah. Namun jika pembayaran sudah dilakukan, mohon berkenan mengonfirmasikan bukti transaksi agar data pada kartu digital dapat segera kami perbarui.
+
+Atas perhatian, kerja sama, dan dukungan Bapak/Ibu dalam membersamai pendidikan ananda, kami haturkan terima kasih.
+_Administrasi Keuangan SMP Al-Irsyad Surabaya_`;
       }
     }
 
@@ -1788,7 +1858,7 @@ _Bagian Keuangan SMP Al-Irsyad Surabaya_`;
       const s = state.siswa.find(item => item.NIS === nis);
       if (!s) return;
       state.selectedWaStudent = s;
-      document.getElementById('waModalSubtitle').textContent = `${s.Nama_Siswa} (Kelas ${s.Kelas}) • Total: ${formatRupiah(getTotalTagihan(s))}`;
+      document.getElementById('waModalSubtitle').textContent = `${s.Nama_Siswa} (Kelas ${s.Kelas}) • Total Amanah: ${formatRupiah(getTotalTagihan(s))}`;
       document.getElementById('waTypeSelect').value = defaultType;
       document.getElementById('waPhoneInput').value = s.No_WA || '';
       refreshWaPreview();
@@ -1874,7 +1944,7 @@ _Bagian Keuangan SMP Al-Irsyad Surabaya_`;
     }
 
     // =========================================================================
-    // 7. GENERATOR SURAT PANGGILAN RESMI PDF (RINCIAN PMB, DU PER JENJANG, SPP)
+    // 7. GENERATOR SURAT SILATURAHMI RESMI PDF (RENTANG BULAN & TANPA KATA TUNGGAKAN)
     // =========================================================================
     function terbilangSederhana(n) {
       const angka = ['', 'satu', 'dua', 'tiga', 'empat', 'lima', 'enam', 'tujuh', 'delapan', 'sembilan', 'sepuluh', 'sebelas', 'dua belas'];
@@ -1936,23 +2006,24 @@ _Bagian Keuangan SMP Al-Irsyad Surabaya_`;
       const items = [];
       let idx = 1;
       if (s.Sisa_PMB > 0) {
-        items.push([`${idx++}. Sisa Uang Pangkal (PMB)`, formatRupiah(s.Sisa_PMB)]);
+        items.push([`${idx++}. Amanah Uang Pangkal (PMB)`, formatRupiah(s.Sisa_PMB)]);
       }
       if (s.Sisa_DU_Kls7 > 0) {
-        items.push([`${idx++}. Sisa Daftar Ulang / Kegiatan Jenjang Kelas 7`, formatRupiah(s.Sisa_DU_Kls7)]);
+        items.push([`${idx++}. Amanah Daftar Ulang / Kegiatan Jenjang Kelas 7`, formatRupiah(s.Sisa_DU_Kls7)]);
       }
       if (s.Sisa_DU_Kls8 > 0) {
-        items.push([`${idx++}. Sisa Daftar Ulang / Kegiatan Jenjang Kelas 8`, formatRupiah(s.Sisa_DU_Kls8)]);
+        items.push([`${idx++}. Amanah Daftar Ulang / Kegiatan Jenjang Kelas 8`, formatRupiah(s.Sisa_DU_Kls8)]);
       }
       if (s.Sisa_DU_Kls9 > 0) {
-        items.push([`${idx++}. Sisa Daftar Ulang / Kegiatan Jenjang Kelas 9`, formatRupiah(s.Sisa_DU_Kls9)]);
+        items.push([`${idx++}. Amanah Daftar Ulang / Kegiatan Jenjang Kelas 9`, formatRupiah(s.Sisa_DU_Kls9)]);
       }
       if (s.SPP_Tunggak_Nominal > 0) {
-        const ketBln = s.Daftar_Bulan_SPP ? ` (${s.Jumlah_Bln_SPP} Bln: ${s.Daftar_Bulan_SPP})` : ` (${s.Jumlah_Bln_SPP} Bulan)`;
-        items.push([`${idx++}. SPP Tertunggak${ketBln}`, formatRupiah(s.SPP_Tunggak_Nominal)]);
+        const periodeRingkas = formatPeriodeBulan(s.Daftar_Bulan_SPP, s.Jumlah_Bln_SPP);
+        const ketBln = periodeRingkas !== '-' ? ` (${s.Jumlah_Bln_SPP} Bln: ${periodeRingkas})` : ` (${s.Jumlah_Bln_SPP} Bulan)`;
+        items.push([`${idx++}. Amanah SPP Belum Terpenuhi${ketBln}`, formatRupiah(s.SPP_Tunggak_Nominal)]);
       }
       if (items.length === 0) {
-        items.push(['Tidak ada tunggakan administrasi aktif', formatRupiah(0)]);
+        items.push(['Alhamdulillah, seluruh amanah administrasi telah terpenuhi', formatRupiah(0)]);
       }
       return items;
     }
@@ -1974,7 +2045,7 @@ _Bagian Keuangan SMP Al-Irsyad Surabaya_`;
 
       const keteranganDurasi = blnNunggak >= 2
         ? `selama <strong>${terbilangSederhana(blnNunggak)} bulan</strong>`
-        : `dari jenjang sebelumnya / kewajiban berjalan`;
+        : `dari jenjang sebelumnya / amanah berjalan`;
 
       const teksMenemuiWali = waliKelasName
         ? `Wali Kelas ${s.Kelas} (${waliKelasName}) & Koordinator Administrasi Keuangan`
@@ -2041,20 +2112,20 @@ _Bagian Keuangan SMP Al-Irsyad Surabaya_`;
         </p>
 
         <p style="margin-bottom: 8px; text-align: justify; font-size: 10pt;">
-          Sehubungan dengan kelancaran proses pendidikan dan pemenuhan hak belajar Ananda <strong>${s.Nama_Siswa}</strong> ${s.No_VA ? `(No. Virtual Account Bank Muamalat: <strong>${s.No_VA}</strong>)` : ''}, bersama surat ini kami bermaksud mengundang Bapak/Ibu untuk hadir bersilaturahmi dan bermusyawarah dengan pihak sekolah. Berdasarkan catatan bagian administrasi keuangan kami per tanggal ${tglSurat}, terdapat amanah biaya pendidikan Ananda yang belum terselesaikan ${keteranganDurasi} dengan rincian sebagai berikut:
+          Sehubungan dengan kelancaran proses pendidikan dan pemenuhan hak belajar Ananda <strong>${s.Nama_Siswa}</strong> ${s.No_VA ? `(No. Virtual Account Bank Muamalat: <strong>${s.No_VA}</strong>)` : ''}, bersama surat ini kami bermaksud mengundang Bapak/Ibu untuk hadir bersilaturahmi dan bermusyawarah dengan pihak sekolah. Berdasarkan catatan bagian administrasi keuangan kami per tanggal ${tglSurat}, terdapat amanah biaya pendidikan Ananda yang belum terpenuhi ${keteranganDurasi} dengan rincian sebagai berikut:
         </p>
 
         <table style="width: 100%; border-collapse: collapse; margin: 8px 0 10px 0; font-size: 9.5pt;">
           <thead>
             <tr style="background-color: #f0f9f4;">
-              <th style="border: 1px solid #1B4332; padding: 5px 8px; text-align: left; color: #1B4332;">Pos Amanah Biaya Pendidikan</th>
+              <th style="border: 1px solid #1B4332; padding: 5px 8px; text-align: left; color: #1B4332;">Pos Amanah Administrasi Pendidikan</th>
               <th style="border: 1px solid #1B4332; padding: 5px 8px; text-align: right; color: #1B4332;">Nominal</th>
             </tr>
           </thead>
           <tbody>
             ${rowsHtml}
             <tr style="background-color: #f8fafc;">
-              <td style="border: 1px solid #1B4332; padding: 5px 8px; font-weight: bold;">TOTAL KEWAJIBAN ADMINISTRASI</td>
+              <td style="border: 1px solid #1B4332; padding: 5px 8px; font-weight: bold;">TOTAL AMANAH BELUM TERPENUHI</td>
               <td style="border: 1px solid #1B4332; padding: 5px 8px; text-align: right; font-weight: bold;">${formatRupiah(total)}</td>
             </tr>
           </tbody>
@@ -2073,7 +2144,7 @@ _Bagian Keuangan SMP Al-Irsyad Surabaya_`;
         </div>
 
         <p style="margin-bottom: 6px; text-align: justify; font-size: 10pt;">
-          Apabila Bapak/Ibu telah menunaikan pembayaran melalui Nomor Virtual Account Ananda (<strong>${s.No_VA || '-'}</strong>) sebelum jadwal silaturahmi tersebut, mohon berkenan mengonfirmasi kepada staf administrasi kami. Atas perhatian, kehadiran, dan kerja sama Bapak/Ibu dalam mendukung masa depan Ananda, kami ucapkan <em>jazakumullahu khairan katsiran</em>.
+          Apabila Bapak/Ibu telah menunaikan amanah tersebut melalui Nomor Virtual Account Ananda (<strong>${s.No_VA || '-'}</strong>) sebelum jadwal silaturahmi tersebut, mohon berkenan mengonfirmasi kepada staf administrasi kami. Atas perhatian, kehadiran, dan kerja sama Bapak/Ibu dalam mendukung masa depan Ananda, kami ucapkan <em>jazakumullahu khairan katsiran</em>.
         </p>
         <p style="margin-bottom: 10px; font-size: 10pt;"><em>Wassalamu'alaikum Warahmatullahi Wabarakatuh.</em></p>
 
@@ -2104,7 +2175,7 @@ _Bagian Keuangan SMP Al-Irsyad Surabaya_`;
         return;
       }
 
-      showToast('Mengunduh PDF Surat Panggilan (Ukuran Folio)...');
+      showToast('Mengunduh PDF Undangan Silaturahmi (Ukuran Folio)...');
 
       const doc = new jsPDF({ unit: 'mm', format: [215, 330], orientation: 'portrait' });
       const nisTampil = s.NIS_Yayasan || s.NIS;
@@ -2117,7 +2188,7 @@ _Bagian Keuangan SMP Al-Irsyad Surabaya_`;
       const total = getTotalTagihan(s);
       const blnNunggak = Number(s.Jumlah_Bln_SPP || 0);
       const tglSurat = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
-      const fileName = `Surat_Panggilan_${s.Kelas}_${s.Nama_Siswa.replace(/\s+/g, '_')}.pdf`;
+      const fileName = `Surat_Silaturahmi_${s.Kelas}_${s.Nama_Siswa.replace(/\s+/g, '_')}.pdf`;
 
       const marginL = 18, marginR = 18, pageW = 215;
       const contentW = pageW - marginL - marginR;
@@ -2210,9 +2281,9 @@ _Bagian Keuangan SMP Al-Irsyad Surabaya_`;
       doc.text(linesP1, marginL, y, { align: 'justify', maxWidth: contentW });
       y += linesP1.length * 5 + 3.5;
 
-      const durasiTxt = blnNunggak >= 2 ? `selama ${terbilangSederhana(blnNunggak)} bulan` : 'dari jenjang sebelumnya / kewajiban berjalan';
+      const durasiTxt = blnNunggak >= 2 ? `selama ${terbilangSederhana(blnNunggak)} bulan` : 'dari jenjang sebelumnya / amanah berjalan';
       const vaTxt = s.No_VA ? ` (No. Virtual Account Bank Muamalat: ${s.No_VA})` : '';
-      const p2 = `Sehubungan dengan kelancaran proses pendidikan dan pemenuhan hak belajar Ananda ${s.Nama_Siswa}${vaTxt}, bersama surat ini kami bermaksud mengundang Bapak/Ibu untuk hadir bersilaturahmi dan bermusyawarah dengan pihak sekolah. Berdasarkan catatan bagian administrasi keuangan kami per tanggal ${tglSurat}, terdapat amanah biaya pendidikan Ananda yang belum terselesaikan ${durasiTxt} dengan rincian sebagai berikut:`;
+      const p2 = `Sehubungan dengan kelancaran proses pendidikan dan pemenuhan hak belajar Ananda ${s.Nama_Siswa}${vaTxt}, bersama surat ini kami bermaksud mengundang Bapak/Ibu untuk hadir bersilaturahmi dan bermusyawarah dengan pihak sekolah. Berdasarkan catatan bagian administrasi keuangan kami per tanggal ${tglSurat}, terdapat amanah biaya pendidikan Ananda yang belum terpenuhi ${durasiTxt} dengan rincian sebagai berikut:`;
       const linesP2 = doc.splitTextToSize(p2, contentW);
       doc.text(linesP2, marginL, y, { align: 'justify', maxWidth: contentW });
       y += linesP2.length * 5 + 4;
@@ -2230,7 +2301,7 @@ _Bagian Keuangan SMP Al-Irsyad Surabaya_`;
       doc.setFont('times', 'bold');
       doc.setFontSize(10.5);
       doc.setTextColor(27, 67, 50);
-      doc.text('Pos Amanah Biaya Pendidikan', marginL + 3, y + 5.2);
+      doc.text('Pos Amanah Administrasi Pendidikan', marginL + 3, y + 5.2);
       doc.text('Nominal', pageW - marginR - 3, y + 5.2, { align: 'right' });
       y += headerH;
 
@@ -2256,7 +2327,7 @@ _Bagian Keuangan SMP Al-Irsyad Surabaya_`;
       doc.rect(marginL + col1W, y, col2W, headerH + 0.5, 'FD');
       doc.setFont('times', 'bold');
       doc.setFontSize(10.5);
-      doc.text('TOTAL KEWAJIBAN ADMINISTRASI', marginL + 3, y + 5.4);
+      doc.text('TOTAL AMANAH BELUM TERPENUHI', marginL + 3, y + 5.4);
       doc.text(formatRupiah(total), pageW - marginR - 3, y + 5.4, { align: 'right' });
       y += headerH + 6;
 
@@ -2300,7 +2371,7 @@ _Bagian Keuangan SMP Al-Irsyad Surabaya_`;
       doc.setFont('times', 'normal');
       doc.setFontSize(10.5);
       doc.setTextColor(0, 0, 0);
-      const p3 = `Apabila Bapak/Ibu telah menunaikan pembayaran melalui Nomor Virtual Account Ananda (${s.No_VA || '-'}) sebelum jadwal silaturahmi tersebut, mohon berkenan mengonfirmasi kepada staf administrasi kami. Atas perhatian, kehadiran, dan kerja sama Bapak/Ibu dalam mendukung masa depan Ananda, kami ucapkan jazakumullahu khairan katsiran.`;
+      const p3 = `Apabila Bapak/Ibu telah menunaikan amanah tersebut melalui Nomor Virtual Account Ananda (${s.No_VA || '-'}) sebelum jadwal silaturahmi tersebut, mohon berkenan mengonfirmasi kepada staf administrasi kami. Atas perhatian, kehadiran, dan kerja sama Bapak/Ibu dalam mendukung masa depan Ananda, kami ucapkan jazakumullahu khairan katsiran.`;
       const linesP3 = doc.splitTextToSize(p3, contentW);
       doc.text(linesP3, marginL, y, { align: 'justify', maxWidth: contentW });
       y += linesP3.length * 5 + 3.5;
@@ -2349,7 +2420,7 @@ _Bagian Keuangan SMP Al-Irsyad Surabaya_`;
       doc.line(ttdCenterX - nameW / 2, y + 1, ttdCenterX + nameW / 2, y + 1);
 
       doc.save(fileName);
-      showToast('PDF Surat Panggilan berhasil terunduh otomatis (1 halaman Folio).');
+      showToast('PDF Undangan Silaturahmi berhasil terunduh otomatis (1 halaman Folio).');
     }
 
     async function generateServerDrivePDF() {
@@ -2844,6 +2915,7 @@ _Bagian Keuangan SMP Al-Irsyad Surabaya_`;
 
       tbody.innerHTML = allRecords.map(r => {
         const totalDu = r.Sisa_DU_Kls7 + r.Sisa_DU_Kls8 + r.Sisa_DU_Kls9;
+        const periodeSpp = formatPeriodeBulan(r.Daftar_Bulan_SPP, r.Jumlah_Bln_SPP);
         return `
           <tr class="${r.matchedSiswa ? 'bg-emerald-50/30' : 'bg-amber-50/40'}">
             <td class="py-2 px-3 font-mono">${r.NIS_Yayasan || '-'}</td>
@@ -2858,12 +2930,12 @@ _Bagian Keuangan SMP Al-Irsyad Surabaya_`;
             </td>
             <td class="py-2 px-3 text-right">
               <div class="font-bold text-slate-800">${formatRupiah(r.SPP_Tunggak_Nominal)}</div>
-              <div class="text-[9px] text-rose-700">${r.Daftar_Bulan_SPP || 'Lancar'}</div>
+              <div class="text-[9px] text-amber-800">${periodeSpp !== '-' ? `${periodeSpp} (${r.Jumlah_Bln_SPP} bln)` : 'Terpenuhi'}</div>
             </td>
             <td class="py-2 px-3 text-center">
               ${r.matchedSiswa
                 ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">Update DB</span>'
-                : '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">Siswa Baru</span>'}
+                : '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">Data Baru</span>'}
             </td>
           </tr>
         `;
@@ -2880,18 +2952,19 @@ _Bagian Keuangan SMP Al-Irsyad Surabaya_`;
       btn.disabled = true;
       btn.textContent = 'Menyinkronkan ke Google Sheets...';
 
+      const cutOffVal = document.getElementById('yayasanCutOffMonth').value || '';
+
       const payloadRecords = state.parsedYayasanRecords.map(r => ({
-        NIS: r.matchedSiswa ? r.matchedSiswa.NIS : '',
-        NIS_Yayasan: r.NIS_Yayasan,
-        Nama_Siswa: r.Nama_Siswa,
-        Kelas: r.Kelas,
-        Sisa_PMB: r.Sisa_PMB,
-        Sisa_DU_Kls7: r.Sisa_DU_Kls7,
-        Sisa_DU_Kls8: r.Sisa_DU_Kls8,
-        Sisa_DU_Kls9: r.Sisa_DU_Kls9,
-        SPP_Tunggak_Nominal: r.SPP_Tunggak_Nominal,
-        Jumlah_Bln_SPP: r.Jumlah_Bln_SPP,
-        Daftar_Bulan_SPP: r.Daftar_Bulan_SPP
+        nisYayasan: r.NIS_Yayasan,
+        namaSiswa: r.Nama_Siswa,
+        kelas: r.Kelas,
+        sisaPmb: r.Sisa_PMB,
+        sisaDuKls7: r.Sisa_DU_Kls7,
+        sisaDuKls8: r.Sisa_DU_Kls8,
+        sisaDuKls9: r.Sisa_DU_Kls9,
+        sppTunggakNominal: r.SPP_Tunggak_Nominal,
+        jumlahBlnSpp: r.Jumlah_Bln_SPP,
+        daftarBulanSpp: r.Daftar_Bulan_SPP
       }));
 
       try {
@@ -2899,13 +2972,14 @@ _Bagian Keuangan SMP Al-Irsyad Surabaya_`;
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
-            action: 'syncExcelYayasan',
+            action: 'importLaporanYayasan',
+            cutOffLabel: cutOffVal,
             records: payloadRecords
           })
         });
         const data = await res.json();
         if (data.status === 'success') {
-          showToast(data.message || `Berhasil menyinkronkan ${payloadRecords.length} data tagihan siswa dari Excel Yayasan!`);
+          showToast(data.message || `Berhasil menyinkronkan ${payloadRecords.length} data administrasi siswa dari Excel Yayasan!`);
           closeModal('excelYayasanModal');
           syncLiveFromSheets(false);
         } else {
@@ -2985,7 +3059,7 @@ _Bagian Keuangan SMP Al-Irsyad Surabaya_`;
         });
         const data = await res.json();
         if (data.status === 'success') {
-          showToast(data.message || 'Transaksi berhasil diverifikasi & memotong tagihan siswa.');
+          showToast(data.message || 'Transaksi berhasil diverifikasi & memperbarui catatan amanah siswa.');
           syncLiveFromSheets(false);
         }
       } catch (err) {
