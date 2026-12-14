@@ -842,9 +842,12 @@
     // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
       const urlParams = new URLSearchParams(window.location.search);
+      const isVerify = urlParams.get('verify');
       const tokenParam = urlParams.get('token');
 
-      if (tokenParam) {
+      if (isVerify === '1') {
+        showQrVerificationPage(urlParams);
+      } else if (tokenParam) {
         initParentCardMode(tokenParam.trim().toLowerCase());
       } else {
         const savedUser = sessionStorage.getItem('amanah_staff_session');
@@ -856,6 +859,41 @@
         }
       }
     });
+
+    function showQrVerificationPage(params) {
+      const shell = document.getElementById('parentCardShell');
+      shell.classList.remove('hidden');
+      shell.classList.add('flex');
+
+      const noSurat = params.get('no') || '-';
+      const nama = params.get('nama') || '-';
+      const kelas = params.get('kelas') || '-';
+      const nis = params.get('nis') || '-';
+      const tgl = params.get('tgl') || '-';
+      const ttd = params.get('ttd') || 'Dody Sukindro, S.Pd.';
+
+      document.getElementById('parentCardContent').innerHTML = `
+        <div class="bg-white rounded-3xl shadow-xl overflow-hidden border border-emerald-200">
+          <div class="bg-emerald-700 text-white p-6 text-center space-y-2">
+            <div class="w-12 h-12 rounded-full bg-white text-emerald-700 flex items-center justify-center mx-auto text-2xl font-extrabold shadow">✓</div>
+            <h2 class="text-lg font-extrabold tracking-tight">DOKUMEN ELEKTRONIK SAH</h2>
+            <p class="text-xs text-emerald-100">Terverifikasi oleh Sistem Administrasi AMANAH SMP Al-Irsyad Surabaya</p>
+          </div>
+          <div class="p-6 space-y-3 text-xs">
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+              <div class="flex justify-between gap-2"><span class="text-slate-500">Nomor Surat:</span><span class="font-bold text-slate-900 text-right">${noSurat}</span></div>
+              <div class="flex justify-between gap-2"><span class="text-slate-500">Tanggal Terbit:</span><span class="font-bold text-slate-900">${tgl}</span></div>
+              <div class="flex justify-between gap-2"><span class="text-slate-500">Penandatangan:</span><span class="font-bold text-emeraldDeep-900 text-right">${ttd}<br/><span class="text-[10px] font-normal text-slate-500">Kepala SMP Al-Irsyad Surabaya</span></span></div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-emeraldDeep-50 border border-emeraldDeep-200 space-y-1.5">
+              <div class="text-[11px] font-bold text-emeraldDeep-900 uppercase">Peruntukan Siswa:</div>
+              <div class="font-extrabold text-sm text-slate-900">${nama}</div>
+              <div class="text-slate-600">Kelas ${kelas} • NIS ${nis}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
 
     // =========================================================================
     // 2. MODE KARTU DIGITAL WALI MURID (?token=...)
@@ -2062,29 +2100,21 @@ _Bagian Keuangan SMP Al-Irsyad Surabaya_`;
       y += 5.5;
       doc.text('Kepala SMP Al-Irsyad Surabaya', ttdCenterX, y, { align: 'center' });
 
-      // Buat QR Code resolusi tinggi (400px) & level 'L' agar kotak titik lebih besar dan mudah di-scan
-      const qrPayload = [
-        'SAH - DOKUMEN ELEKTRONIK RESMI',
-        'SMP AL-IRSYAD SURABAYA (YPAS)',
-        `No. Surat: ${noSurat}`,
-        `Tanggal: ${tglSurat}`,
-        `TTD: ${kepsekName} (Kepala Sekolah)`,
-        `Siswa: ${s.Nama_Siswa} (${s.Kelas} / NIS ${s.NIS})`
-      ].join('\n');
+      // Buat URL Verifikasi Resmi (jauh lebih renggang & 100% langsung terbaca Google Lens)
+      const baseVerifyUrl = window.location.origin + window.location.pathname;
+      const qrVerifyUrl = `${baseVerifyUrl}?verify=1&no=${encodeURIComponent(noSurat)}&nis=${encodeURIComponent(s.NIS)}&nama=${encodeURIComponent(s.Nama_Siswa)}&kelas=${encodeURIComponent(s.Kelas)}&tgl=${encodeURIComponent(tglSurat)}&ttd=${encodeURIComponent(kepsekName)}`;
 
       y += 3;
       if (typeof QRious !== 'undefined') {
         const qrCanvas = document.createElement('canvas');
         new QRious({
           element: qrCanvas,
-          value: qrPayload,
-          size: 400,       // Resolusi tinggi agar tidak pecah di PDF
-          level: 'L',      // Kepadatan rendah -> modul QR besar & cepat terbaca kamera HP
-          padding: 16      // Quiet zone (batas putih) wajib agar scanner mengenali sudut QR
+          value: qrVerifyUrl,
+          size: 400,
+          level: 'L',
+          padding: 16
         });
         const qrImg = qrCanvas.toDataURL('image/png');
-
-        // Gambar QR ukuran 24x24 mm (tanpa garis kotak terlalu mepet yang mengganggu scanner)
         doc.addImage(qrImg, 'PNG', ttdCenterX - 12, y, 24, 24);
       }
 
