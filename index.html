@@ -1819,17 +1819,14 @@ _Bagian Keuangan SMP Al-Irsyad Surabaya_`;
       const sourceEl = document.getElementById('printableLetterArea');
       const fileName = `Surat_Panggilan_${s.Kelas}_${s.Nama_Siswa.replace(/\s+/g, '_')}.pdf`;
 
-      // 1. Reset posisi scroll modal agar html2canvas tidak menangkap layar putih kosong
-      if (sourceEl.parentElement) {
-        sourceEl.parentElement.scrollTop = 0;
-      }
-
-      // 2. Buat kloning elemen bersih di luar modal dengan lebar standar Folio (215mm - margin 24mm = 191mm)
+      // 1. Buat kontainer bersih di posisi (0, 0) tepat di belakang layar (z-index: -1)
+      // JANGAN gunakan left: -9999px karena html2canvas akan memotret area kosong
       const wrapper = document.createElement('div');
       wrapper.style.position = 'fixed';
-      wrapper.style.left = '-9999px';
+      wrapper.style.left = '0';
       wrapper.style.top = '0';
-      wrapper.style.width = '191mm';
+      wrapper.style.zIndex = '-1';
+      wrapper.style.width = '191mm'; // Lebar Folio (215mm) dikurangi margin kiri-kanan (24mm)
       wrapper.style.backgroundColor = '#ffffff';
       wrapper.style.color = '#000000';
       wrapper.style.fontFamily = "'Times New Roman', Times, serif";
@@ -1837,46 +1834,48 @@ _Bagian Keuangan SMP Al-Irsyad Surabaya_`;
       wrapper.style.lineHeight = '1.45';
       wrapper.innerHTML = sourceEl.innerHTML;
 
-      // 3. Sesuaikan proporsi font & jarak paragraf agar memenuhi 1 halaman Folio secara seimbang
+      // 2. Sesuaikan proporsi font & jarak paragraf agar pas 1 halaman Folio (F4)
       wrapper.querySelectorAll('p').forEach(p => {
         if (p.style.fontSize === '10pt') p.style.fontSize = '11.5pt';
         p.style.marginBottom = '11px';
       });
       const tables = wrapper.querySelectorAll('table');
       if (tables.length > 0) {
-        // Beri jarak atas pada tabel tanda tangan Kepala Sekolah di bagian bawah Folio
         tables[tables.length - 1].style.marginTop = '18px';
       }
 
       document.body.appendChild(wrapper);
       showToast('Menyiapkan unduhan PDF Surat Panggilan (Ukuran Folio)...');
 
-      // 4. Render ke PDF ukuran Folio / F4 (215 mm x 330 mm)
-      html2pdf().set({
-        margin: [10, 12, 10, 12], // [atas, kanan, bawah, kiri] dalam mm
-        filename: fileName,
-        image: { type: 'jpeg', quality: 0.98 },
-        html2canvas: {
-          scale: 2,
-          useCORS: true,
-          scrollX: 0,
-          scrollY: 0,
-          backgroundColor: '#ffffff'
-        },
-        jsPDF: {
-          unit: 'mm',
-          format: [215, 330], // Ukuran kertas Folio / F4 Indonesia (21,5 cm x 33 cm)
-          orientation: 'portrait'
-        }
-      }).from(wrapper).save().then(() => {
-        document.body.removeChild(wrapper);
-        showToast('PDF Surat Panggilan berhasil diunduh (1 halaman Folio).');
-      }).catch(() => {
-        if (wrapper.parentElement) document.body.removeChild(wrapper);
-        showToast('Terjadi kendala saat membuat PDF.', 'error');
-      });
+      // 3. Beri jeda singkat 150ms agar browser selesai merender gambar logo & QR di wrapper
+      setTimeout(() => {
+        html2pdf().set({
+          margin: [10, 12, 10, 12],
+          filename: fileName,
+          image: { type: 'jpeg', quality: 0.98 },
+          html2canvas: {
+            scale: 2,
+            useCORS: true,
+            scrollX: 0,
+            scrollY: 0,
+            windowWidth: wrapper.scrollWidth,
+            backgroundColor: '#ffffff'
+          },
+          jsPDF: {
+            unit: 'mm',
+            format: [215, 330], // Ukuran kertas Folio / F4 (21,5 cm x 33 cm)
+            orientation: 'portrait'
+          }
+        }).from(wrapper).save().then(() => {
+          if (wrapper.parentElement) document.body.removeChild(wrapper);
+          showToast('PDF Surat Panggilan berhasil diunduh (1 halaman Folio).');
+        }).catch(() => {
+          if (wrapper.parentElement) document.body.removeChild(wrapper);
+          showToast('Terjadi kendala saat membuat PDF.', 'error');
+        });
+      }, 150);
     }
-
+    
     async function generateServerDrivePDF() {
       const s = state.selectedPdfStudent;
       if (!s) return;
