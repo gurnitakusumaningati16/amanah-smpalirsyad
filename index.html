@@ -232,6 +232,26 @@
 
       <!-- TAB 1: RINGKASAN & GRAFIK -->
       <section id="view-ringkasan" class="space-y-6">
+        <!-- KARTU PEMASUKAN HARIAN & AKUMULASI BULANAN (RESET OTOMATIS AWAL BULAN) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="bg-gradient-to-r from-emerald-50 to-white rounded-2xl p-5 border border-emerald-200 shadow-xs flex items-center justify-between">
+            <div>
+              <span class="text-[11px] font-extrabold text-emerald-800 uppercase tracking-wider">Pemasukan Terverifikasi Hari Ini</span>
+              <p id="kpiMasukHariIni" class="text-2xl font-extrabold text-emerald-950 mt-1 tabular-nums">Rp 0</p>
+              <p id="kpiMasukHariSub" class="text-[11px] text-emerald-700 mt-1">Transaksi terverifikasi tanggal hari ini (WIB)</p>
+            </div>
+            <div class="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center text-xl shadow-xs shrink-0">📥</div>
+          </div>
+
+          <div class="bg-gradient-to-r from-emeraldDeep-900 to-emeraldDeep-800 text-white rounded-2xl p-5 border border-emeraldDeep-700 shadow-sm flex items-center justify-between">
+            <div>
+              <span id="kpiMasukBulanTitle" class="text-[11px] font-extrabold text-warmGold-500 uppercase tracking-wider">Akumulasi Pemasukan Bulan Ini</span>
+              <p id="kpiMasukBulanIni" class="text-2xl font-extrabold text-white mt-1 tabular-nums">Rp 0</p>
+              <p class="text-[11px] text-emerald-200 mt-1">Otomatis direset ke Rp 0 setiap tanggal 1 awal bulan</p>
+            </div>
+            <div class="w-12 h-12 rounded-2xl bg-white/10 text-warmGold-500 flex items-center justify-center text-xl border border-white/15 shrink-0">📊</div>
+          </div>
+        </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
             <div class="flex items-center justify-between">
@@ -696,6 +716,9 @@
             <button onclick="downloadClientPDF()" class="px-4 py-2 rounded-xl bg-rose-700 hover:bg-rose-800 text-white text-xs font-bold shadow transition flex items-center gap-1.5">
               <span>⬇️ Unduh PDF Langsung (Folio)</span>
             </button>
+            <button onclick="sendSuratIntroViaWA()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow transition flex items-center gap-1.5">
+              <span>💬 Kirim Pengantar Surat via WA</span>
+            </button>
             <button onclick="generateServerDrivePDF()" id="btnServerPdf" class="px-4 py-2 rounded-xl bg-emeraldDeep-900 hover:bg-emeraldDeep-800 text-white text-xs font-bold shadow transition flex items-center gap-1.5">
               <span>☁️ Simpan PDF ke Google Drive</span>
             </button>
@@ -998,10 +1021,12 @@
       quickFilter: 'ALL',
       isLiveConnected: false,
       lastUpdated: '',
+      keuanganMasuk: { hariIni: 0, bulanIni: 0, bulanLabel: '' },
       siswa: [],
       transaksi: [],
       logWA: [],
       selectedWaStudent: null,
+      selectedWaOtp: '',
       selectedPdfStudent: null,
       parsedCsvRecords: [],
       uploadedYayasanFiles: [],
@@ -1132,18 +1157,18 @@
       `;
     }
 
+    
     // =========================================================================
-    // 2. MODE KARTU DIGITAL WALI MURID (2-STEP: TOKEN + 4 DIGIT TERAKHIR NISN)
+    // 2. MODE KARTU DIGITAL WALI MURID (2-STEP: TOKEN + KODE AKSES OTP 2x24 JAM)
     // =========================================================================
     async function initParentCardMode(token) {
       state.activeCardToken = token;
       document.getElementById('parentCardShell').classList.remove('hidden');
       document.getElementById('parentCardShell').classList.add('flex');
 
-      // Cek apakah PIN untuk token ini sudah terverifikasi di sesi browser saat ini
-      const cachedPin = sessionStorage.getItem(`amanah_card_pin_${token}`);
-      if (cachedPin) {
-        await verifyAndLoadParentCard(token, cachedPin, true);
+      const cachedOtp = sessionStorage.getItem(`amanah_card_otp_${token}`);
+      if (cachedOtp) {
+        await verifyAndLoadParentCard(token, cachedOtp, true);
         return;
       }
 
@@ -1151,7 +1176,7 @@
         const res = await fetch(`${API_URL}?action=getKartuPreview&token=${encodeURIComponent(token)}`);
         const data = await res.json();
 
-        if (data.status === 'need_pin' && data.preview) {
+        if ((data.status === 'need_otp' || data.status === 'need_pin') && data.preview) {
           renderParentPinGate(data.preview);
         } else {
           document.getElementById('parentCardContent').innerHTML = `
@@ -1183,16 +1208,20 @@
 
           <form onsubmit="submitParentPinUnlock(event)" class="p-6 space-y-4 text-center">
             <p class="text-xs text-slate-600 leading-relaxed">
-              Demi menjaga kerahasiaan data administrasi keluarga, silakan masukkan <strong>4 digit terakhir NISN</strong> (atau 4 digit terakhir NIS Yayasan) ananda untuk membuka rincian Kartu Digital.
+              Demi menjaga kerahasiaan data administrasi keluarga, silakan masukkan <strong>Kode Akses 6 Digit</strong> yang tertera pada pesan WhatsApp pengingat dari sekolah <em>(berlaku 2×24 jam)</em>.
             </p>
 
             <div>
-              <input type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" id="parentPinInput" required placeholder="••••" class="w-44 mx-auto text-center text-2xl font-mono font-extrabold tracking-[0.5em] px-4 py-3 rounded-2xl border-2 border-emeraldDeep-300 bg-slate-50 focus:bg-white focus:outline-none focus:border-emeraldDeep-800" />
+              <input type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" id="parentPinInput" required placeholder="••••••" class="w-48 mx-auto text-center text-2xl font-mono font-extrabold tracking-[0.35em] px-4 py-3 rounded-2xl border-2 border-emeraldDeep-300 bg-slate-50 focus:bg-white focus:outline-none focus:border-emeraldDeep-800" />
             </div>
 
             <button type="submit" id="btnUnlockCard" class="w-full py-3 rounded-xl bg-emeraldDeep-900 hover:bg-emeraldDeep-800 text-white font-extrabold text-xs shadow-md transition">
               🔓 Buka Kartu Digital Ananda
             </button>
+
+            <p class="text-[11px] text-slate-400 leading-relaxed">
+              Kode akses sudah kedaluwarsa atau belum menerima pesan WA? Silakan hubungi <strong>Admin Keuangan / Wali Kelas</strong> untuk meminta kiriman ulang.
+            </p>
           </form>
         </div>
       `;
@@ -1204,36 +1233,36 @@
 
     async function submitParentPinUnlock(e) {
       e.preventDefault();
-      const pinVal = document.getElementById('parentPinInput').value.trim();
-      if (pinVal.length !== 4) {
-        showToast('Masukkan tepat 4 digit angka terakhir NISN / NIS.', 'error');
+      const otpVal = document.getElementById('parentPinInput').value.replace(/[^0-9]/g, '').trim();
+      if (otpVal.length !== 6) {
+        showToast('Masukkan tepat 6 digit angka Kode Akses dari pesan WhatsApp.', 'error');
         return;
       }
-      await verifyAndLoadParentCard(state.activeCardToken, pinVal, false);
+      await verifyAndLoadParentCard(state.activeCardToken, otpVal, false);
     }
 
-    async function verifyAndLoadParentCard(token, pin4, isSilentAuto) {
+    async function verifyAndLoadParentCard(token, otp6, isSilentAuto) {
       const btn = document.getElementById('btnUnlockCard');
       if (btn) {
         btn.disabled = true;
-        btn.textContent = 'Memeriksa Kode Verifikasi...';
+        btn.textContent = 'Memeriksa Kode Akses...';
       }
 
       try {
-        const res = await fetch(`${API_URL}?action=verifyKartuPin&token=${encodeURIComponent(token)}&pin=${encodeURIComponent(pin4)}`);
+        const res = await fetch(`${API_URL}?action=verifyKartuOtp&token=${encodeURIComponent(token)}&otp=${encodeURIComponent(otp6)}`);
         const data = await res.json();
 
         if (data.status === 'success' && data.siswa) {
-          state.activeCardPin = pin4;
-          sessionStorage.setItem(`amanah_card_pin_${token}`, pin4);
+          state.activeCardPin = otp6;
+          sessionStorage.setItem(`amanah_card_otp_${token}`, otp6);
           const lastUpd = data.lastUpdated || getFallbackLastUpdated();
           renderParentCard(normalizeSiswaRow(data.siswa), data.riwayatTransaksi || [], lastUpd);
         } else {
-          sessionStorage.removeItem(`amanah_card_pin_${token}`);
+          sessionStorage.removeItem(`amanah_card_otp_${token}`);
           if (isSilentAuto) {
             initParentCardMode(token);
           } else {
-            showToast(data.message || '4 digit terakhir NISN / NIS tidak sesuai.', 'error');
+            showToast(data.message || 'Kode Akses 6 digit tidak sesuai atau sudah kedaluwarsa.', 'error');
             if (btn) {
               btn.disabled = false;
               btn.textContent = '🔓 Buka Kartu Digital Ananda';
@@ -1685,6 +1714,7 @@
         if (data.status === 'success' && Array.isArray(data.siswa)) {
           state.isLiveConnected = true;
           state.lastUpdated = data.lastUpdated || getFallbackLastUpdated();
+          state.keuanganMasuk = data.keuanganMasuk || { hariIni: 0, bulanIni: 0, bulanLabel: '' };
           state.siswa = data.siswa.map(normalizeSiswaRow);
           state.transaksi = Array.isArray(data.transaksi) ? data.transaksi.reverse() : [];
           state.logWA = Array.isArray(data.logWA) ? data.logWA.reverse() : [];
@@ -1776,6 +1806,16 @@
     }
 
     function renderOverview() {
+      const masuk = state.keuanganMasuk || { hariIni: 0, bulanIni: 0, bulanLabel: '' };
+      const elHari = document.getElementById('kpiMasukHariIni');
+      const elBulan = document.getElementById('kpiMasukBulanIni');
+      const elBulanTitle = document.getElementById('kpiMasukBulanTitle');
+      if (elHari) elHari.textContent = formatRupiah(masuk.hariIni || 0);
+      if (elBulan) elBulan.textContent = formatRupiah(masuk.bulanIni || 0);
+      if (elBulanTitle && masuk.bulanLabel) {
+        elBulanTitle.textContent = `Akumulasi Pemasukan (${masuk.bulanLabel})`;
+      }
+     
       const list = state.siswa;
       let sumPmb = 0, sumDu = 0, sumSpp = 0;
       let lancar = 0, tunggak1 = 0, prioritas = 0;
@@ -2046,72 +2086,62 @@
       return `${baseUrl}?token=${encodeURIComponent(token)}`;
     }
 
-    function buildWaMessage(s, type) {
+    function buildWaMessage(s, type, otpCode = '------') {
       const tot = getTotalTagihan(s);
       const linkKartu = getParentCardUrl(s.Token_Kartu);
-      const wali = s.Nama_Wali || `Wali Murid`;
+      const wali = s.Nama_Wali || 'Wali Murid';
       const tglUpdate = state.lastUpdated || getFallbackLastUpdated();
 
       const barisRincian = [];
-      if (s.Sisa_PMB > 0) barisRincian.push(`• Amanah Uang Pangkal (PMB): ${formatRupiah(s.Sisa_PMB)}`);
-      if (s.Sisa_DU_Kls7 > 0) barisRincian.push(`• Amanah Daftar Ulang / Kegiatan Kls 7: ${formatRupiah(s.Sisa_DU_Kls7)}`);
-      if (s.Sisa_DU_Kls8 > 0) barisRincian.push(`• Amanah Daftar Ulang / Kegiatan Kls 8: ${formatRupiah(s.Sisa_DU_Kls8)}`);
-      if (s.Sisa_DU_Kls9 > 0) barisRincian.push(`• Amanah Daftar Ulang / Kegiatan Kls 9: ${formatRupiah(s.Sisa_DU_Kls9)}`);
+      if (s.Sisa_PMB > 0) barisRincian.push(`• Uang Pangkal (PMB): ${formatRupiah(s.Sisa_PMB)}`);
+      if (s.Sisa_DU_Kls7 > 0) barisRincian.push(`• Daftar Ulang Kls 7: ${formatRupiah(s.Sisa_DU_Kls7)}`);
+      if (s.Sisa_DU_Kls8 > 0) barisRincian.push(`• Daftar Ulang Kls 8: ${formatRupiah(s.Sisa_DU_Kls8)}`);
+      if (s.Sisa_DU_Kls9 > 0) barisRincian.push(`• Daftar Ulang Kls 9: ${formatRupiah(s.Sisa_DU_Kls9)}`);
       if (s.SPP_Tunggak_Nominal > 0) {
         const periodeSpp = formatPeriodeBulan(s.Daftar_Bulan_SPP, s.Jumlah_Bln_SPP);
         const ketBln = periodeSpp !== '-' ? `${s.Jumlah_Bln_SPP} bln: ${periodeSpp}` : `${s.Jumlah_Bln_SPP} bln`;
-        barisRincian.push(`• Amanah SPP (${ketBln}): ${formatRupiah(s.SPP_Tunggak_Nominal)}`);
+        barisRincian.push(`• SPP (${ketBln}): ${formatRupiah(s.SPP_Tunggak_Nominal)}`);
       }
-      const teksRincian = barisRincian.length > 0 ? barisRincian.join('\n') : '• Alhamdulillah, seluruh amanah administrasi telah terpenuhi';
-      const infoVA = s.No_VA ? `*No. VA Bank Muamalat: ${s.No_VA}*` : 'Konfirmasi ke bagian Administrasi Sekolah';
+      const teksRincian = barisRincian.length > 0 ? barisRincian.join('\n') : '• Alhamdulillah, seluruh amanah telah terpenuhi';
+      const infoVA = s.No_VA || 'Konfirmasi ke Admin Keuangan';
 
       if (type === 'H-5') {
-        return `Assalamu'alaikum Warahmatullahi Wabarakatuh,
+        return `Assalamu'alaikum Wr. Wb.
+Bapak/Ibu *${wali}*, semoga keluarga senantiasa sehat dan diberkahi Allah SWT.
 
-Bapak/Ibu *${wali}*, semoga Bapak/Ibu beserta keluarga senantiasa dalam keadaan sehat dan dilancarkan segala aktivitasnya.
-
-Melalui pesan ini, kami bermaksud menyampaikan informasi pengingat terkait *amanah administrasi sekolah* ananda *${s.Nama_Siswa}* (Kelas ${s.Kelas}) menjelang batas waktu penyelesaian tanggal 10 dengan rincian sebagai berikut:
+Mengingatkan amanah administrasi ananda *${s.Nama_Siswa}* (${s.Kelas}) menjelang tgl 10:
 ${teksRincian}
-*Total Amanah Belum Terpenuhi: ${formatRupiah(tot)}*
+*Total: ${formatRupiah(tot)}*
 
-Penyelesaian amanah dapat dilakukan melalui transfer Virtual Account Bank Muamalat:
-${infoVA}
+• *VA Bank Muamalat:* ${infoVA}
+• *Kartu Digital & Upload Bukti:* ${linkKartu}
+• *Kode Akses (berlaku 2x24 jam):* *${otpCode}*
 
-Rincian dan progres pelunasan dapat Bapak/Ibu pantau secara langsung melalui Kartu Digital Siswa pada tautan berikut:
-${linkKartu}
-_(Masukkan 4 digit terakhir NISN ananda untuk membuka kartu)_
-
-Apabila Bapak/Ibu telah melakukan pembayaran sebelum pesan ini diterima, kami ucapkan terima kasih banyak dan mohon berkenan mengabaikan informasi ini. Jika terdapat hal yang perlu didiskusikan terkait administrasi, kami sangat terbuka untuk berkomunikasi dengan Bapak/Ibu.
-
-Jazakumullahu khairan katsiran.
-_Administrasi Keuangan SMP Al-Irsyad Surabaya_`;
+Apabila sudah menunaikan amanah, mohon abaikan pesan ini. Jazakumullahu khairan.
+_Admin Keuangan SMP Al-Irsyad Surabaya_`;
       } else {
-        return `Assalamu'alaikum Warahmatullahi Wabarakatuh,
+        return `Assalamu'alaikum Wr. Wb.
+Bapak/Ibu *${wali}*, semoga ananda *${s.Nama_Siswa}* (${s.Kelas}) dan keluarga dalam lindungan Allah SWT.
 
-Bapak/Ibu *${wali}*, semoga Bapak/Ibu dan ananda *${s.Nama_Siswa}* (Kelas ${s.Kelas}) selalu dalam lindungan dan keberkahan Allah SWT.
-
-Menyambung informasi administrasi sekolah sebelumnya, melalui catatan kami per tanggal *${tglUpdate}*, masih terdapat *amanah administrasi sekolah* ananda yang belum tercatat penyelesaiannya pada sistem kami dengan rincian:
+Menurut catatan kami per *${tglUpdate}*, masih terdapat amanah administrasi ananda yang belum tercatat penyelesaiannya:
 ${teksRincian}
-*Total Amanah Belum Terpenuhi: ${formatRupiah(tot)}*
+*Total: ${formatRupiah(tot)}*
 
-Penyelesaian amanah dapat dilakukan melalui:
-${infoVA}
+• *VA Bank Muamalat:* ${infoVA}
+• *Rincian & Upload Bukti:* ${linkKartu}
+• *Kode Akses (berlaku 2x24 jam):* *${otpCode}*
 
-Bapak/Ibu dapat melihat detail serta mengunggah bukti transaksi melalui Kartu Digital Siswa berikut:
-${linkKartu}
-_(Masukkan 4 digit terakhir NISN ananda untuk membuka kartu)_
-
-Kami memahami bahwa setiap keluarga memiliki kondisi dan dinamika masing-masing. Apabila Bapak/Ibu menemui kendala atau membutuhkan penyesuaian waktu penyelesaian amanah tersebut, kami sangat terbuka untuk berkomunikasi dan mencari solusi terbaik bersama pihak sekolah. Namun jika pembayaran sudah dilakukan, mohon berkenan mengonfirmasikan bukti transaksi agar data pada kartu digital dapat segera kami perbarui.
-
-Atas perhatian, kerja sama, dan dukungan Bapak/Ibu dalam membersamai pendidikan ananda, kami haturkan terima kasih.
-_Administrasi Keuangan SMP Al-Irsyad Surabaya_`;
+Jika ada kendala atau butuh penyesuaian waktu, silakan balas pesan ini untuk berdiskusi bersama sekolah. Terima kasih atas kerja samanya.
+_Admin Keuangan SMP Al-Irsyad Surabaya_`;
       }
     }
 
-    function openWaModal(nis, defaultType = 'H-5') {
+    async function openWaModal(nis, defaultType = 'H-5') {
       const s = state.siswa.find(item => item.NIS === nis);
       if (!s) return;
       state.selectedWaStudent = s;
+      state.selectedWaOtp = 'Membuat kode...';
+
       document.getElementById('waModalSubtitle').textContent = `${s.Nama_Siswa} (Kelas ${s.Kelas}) • Total Amanah: ${formatRupiah(getTotalTagihan(s))}`;
       document.getElementById('waTypeSelect').value = defaultType;
       document.getElementById('waPhoneInput').value = s.No_WA || '';
@@ -2120,12 +2150,41 @@ _Administrasi Keuangan SMP Al-Irsyad Surabaya_`;
       const modal = document.getElementById('waModal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'generateOtpWa',
+            sessionToken: state.sessionToken,
+            nis: s.NIS_Yayasan || s.NIS
+          })
+        });
+        const data = await res.json();
+        if (data.status === 'unauthorized') return handleUnauthorizedSession(data.message);
+        if (data.status === 'success' && data.otp) {
+          state.selectedWaOtp = data.otp;
+          refreshWaPreview();
+          showToast(`Kode akses baru (${data.otp}) aktif hingga ${data.expiryText}.`);
+        } else {
+          state.selectedWaOtp = 'Hubungi Admin';
+          refreshWaPreview();
+        }
+      } catch (err) {
+        state.selectedWaOtp = 'Gagal memuat';
+        refreshWaPreview();
+      }
     }
 
     function refreshWaPreview() {
       if (!state.selectedWaStudent) return;
       const type = document.getElementById('waTypeSelect').value;
-      document.getElementById('waTextPreview').value = buildWaMessage(state.selectedWaStudent, type);
+      document.getElementById('waTextPreview').value = buildWaMessage(
+        state.selectedWaStudent,
+        type,
+        state.selectedWaOtp || '------'
+      );
     }
 
     function copyWaText() {
@@ -2710,6 +2769,43 @@ _Administrasi Keuangan SMP Al-Irsyad Surabaya_`;
         btn.innerHTML = '<span>☁️ Simpan PDF ke Google Drive</span>';
       }
     }
+
+     function sendSuratIntroViaWA() {
+      const s = state.selectedPdfStudent;
+      if (!s) return;
+
+      const nisTampil = s.NIS_Yayasan || s.NIS;
+      const noSurat = document.getElementById('pdfNoSuratInput').value.trim() || `421.3/${String(nisTampil).slice(-3)}/SMP-AI/XII/2026`;
+      const hariTanggal = document.getElementById('pdfHariTanggalInput').value.trim() || 'Rabu, 16 Desember 2026';
+      const waktu = document.getElementById('pdfWaktuInput').value.trim() || 'Pukul 09.00 – 11.00 WIB';
+      const total = getTotalTagihan(s);
+      const wali = s.Nama_Wali || 'Orang Tua / Wali Murid';
+
+      const pesanPengantar = `Assalamu'alaikum Warahmatullahi Wabarakatuh.
+
+Yth. Bapak/Ibu *${wali}*,
+Wali dari ananda *${s.Nama_Siswa}* (Kelas ${s.Kelas}).
+
+Bersama pesan ini kami sampaikan *Surat Undangan Silaturahmi & Musyawarah Administrasi Pendidikan* (No. ${noSurat} — file PDF terlampir) terkait amanah biaya pendidikan ananda sebesar *${formatRupiah(total)}*.
+
+Kami mengundang Bapak/Ibu untuk hadir bersilaturahmi pada:
+• *Hari/Tanggal:* ${hariTanggal}
+• *Waktu:* ${waktu}
+• *Tempat:* Ruang Tamu / Kantor Administrasi SMP Al-Irsyad Surabaya
+
+Kehadiran dan komunikasi Bapak/Ibu sangat kami harapkan demi mencari solusi terbaik bersama. Atas perhatian dan kerja samanya kami haturkan _jazakumullahu khairan katsiran_.
+
+Hormat kami,
+_SMP Al-Irsyad Surabaya_`;
+
+      const cleanPhone = String(s.No_WA || '').replace(/[^0-9]/g, '');
+      const waUrl = cleanPhone
+        ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(pesanPengantar)}`
+        : `https://wa.me/?text=${encodeURIComponent(pesanPengantar)}`;
+
+      copyToClipboard(pesanPengantar, 'Redaksi pengantar surat disalin! Jangan lupa lampirkan file PDF-nya di chat WhatsApp.');
+      window.open(waUrl, '_blank');
+    } 
 
     // =========================================================================
     // 8. TAMBAH SISWA MUTASI & UPDATE CATATAN WALI KELAS
