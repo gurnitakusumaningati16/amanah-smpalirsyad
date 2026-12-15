@@ -69,6 +69,39 @@
   <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
   <!-- ======================================================================= -->
+  <!-- VIEW 0: HALAMAN UTAMA PUBLIK NETRAL (SAAT BUKA ROOT DOMAIN TANPA TOKEN) -->
+  <!-- ======================================================================= -->
+  <div id="publicLandingShell" class="hidden min-h-screen bg-gradient-to-br from-emeraldDeep-950 via-emeraldDeep-900 to-emeraldDeep-800 flex-col items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl overflow-hidden border border-white/10">
+      <div class="bg-emeraldDeep-900 text-white p-7 text-center">
+        <div class="w-20 h-20 rounded-2xl bg-white p-2 flex items-center justify-center mx-auto mb-3 shadow-lg overflow-hidden">
+          <img src="./logo-spelsyad.png" alt="Logo SMP Al-Irsyad Surabaya" onerror="handleLogoFallback(this, 'YPAS')" class="w-full h-full object-contain" />
+        </div>
+        <span class="text-[11px] font-bold uppercase tracking-widest text-warmGold-500 block">Layanan Administrasi & Keuangan</span>
+        <h1 class="text-2xl font-extrabold tracking-tight mt-0.5">AMANAH</h1>
+        <p class="text-xs text-emerald-200 mt-1">SMP AL-IRSYAD SURABAYA</p>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-4 text-xs leading-relaxed text-slate-600">
+        <div class="p-4 rounded-2xl bg-emeraldDeep-50 border border-emeraldDeep-200 space-y-2 text-emeraldDeep-950">
+          <div class="font-extrabold text-sm">📱 Akses Kartu Digital Wali Murid</div>
+          <p>Untuk menjaga kerahasiaan data administrasi pendidikan putra/putri Anda, setiap Kartu Digital Siswa hanya dapat diakses melalui <strong>tautan pribadi resmi</strong> yang dikirimkan melalui WhatsApp Administrasi Keuangan SMP Al-Irsyad Surabaya.</p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+          <div class="font-bold text-slate-800">Butuh Bantuan atau Tautan Baru?</div>
+          <p>Silakan menghubungi bagian Tata Usaha / Administrasi Keuangan SMP Al-Irsyad Surabaya pada jam kerja (Senin–Jumat, 07.30–15.00 WIB) di Jl. Sultan Iskandar Muda No. 46, Surabaya.</p>
+        </div>
+
+        <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
+          <span>© 2026 SMP Al-Irsyad Surabaya</span>
+          <a href="?portal=staf" class="text-slate-400 hover:text-emeraldDeep-800 font-semibold transition">Portal Staf →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
   <!-- VIEW A: KARTU DIGITAL WALI MURID (?token=...) & VERIFIKASI QR           -->
   <!-- ======================================================================= -->
   <div id="parentCardShell" class="hidden min-h-screen bg-gradient-to-b from-emeraldDeep-950 via-emeraldDeep-900 to-sandBg flex-col items-center py-6 px-4">
@@ -87,7 +120,7 @@
       <div id="parentCardContent">
         <div class="bg-white rounded-3xl p-8 text-center shadow-xl border border-slate-100 space-y-3">
           <div class="w-10 h-10 border-4 border-emeraldDeep-900 border-t-transparent rounded-full animate-spin mx-auto"></div>
-          <p class="text-sm font-semibold text-slate-600">Memuat rincian administrasi ananda...</p>
+          <p class="text-sm font-semibold text-slate-600">Memverifikasi tautan kartu ananda...</p>
         </div>
       </div>
 
@@ -99,7 +132,7 @@
   </div>
 
   <!-- ======================================================================= -->
-  <!-- VIEW B: GERBANG LOGIN STAF (ADMIN / KEPALA SEKOLAH / WALI KELAS)        -->
+  <!-- VIEW B: GERBANG LOGIN STAF (?portal=staf — EMAIL + PIN STAF)            -->
   <!-- ======================================================================= -->
   <div id="staffLoginShell" class="hidden min-h-screen bg-gradient-to-br from-emeraldDeep-950 via-emeraldDeep-900 to-emeraldDeep-800 flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl overflow-hidden border border-white/10">
@@ -107,17 +140,20 @@
         <div class="w-20 h-20 rounded-2xl bg-white p-2 flex items-center justify-center mx-auto mb-3 shadow-lg overflow-hidden">
           <img src="./logo-spelsyad.png" alt="Logo SMP Al-Irsyad Surabaya" onerror="handleLogoFallback(this, 'YPAS')" class="w-full h-full object-contain" />
         </div>
-        <span class="text-[11px] font-bold uppercase tracking-widest text-warmGold-500 block">Aplikasi Manajemen Administrasi & Keuangan Sekolah</span>
+        <span class="text-[11px] font-bold uppercase tracking-widest text-warmGold-500 block">Portal Internal Staf & Pimpinan</span>
         <h1 class="text-2xl font-extrabold tracking-tight mt-0.5">AMANAH</h1>
         <p class="text-xs text-emerald-200 mt-1">SMP AL-IRSYAD SURABAYA</p>
-        <p class="text-xs text-emerald-200 mt-0.5">Sekolah Islam dengan Pendidikan Holistik Qur'ani</p>
       </div>
 
       <div class="p-6 sm:p-8 space-y-5">
         <form onsubmit="handleStaffLogin(event)" class="space-y-4">
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1.5">Email Akun Sekolah Terdaftar</label>
-            <input type="email" id="loginEmailInput" required placeholder="nama@smpalirsyadsurabaya.sch.id" class="w-full text-sm px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emeraldDeep-700 transition" />
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">Email Akun Sekolah Terdaftar *</label>
+            <input type="email" id="loginEmailInput" required autocomplete="email" placeholder="nama@smpalirsyadsurabaya.sch.id" class="w-full text-sm px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emeraldDeep-700 transition" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">PIN Keamanan Staf *</label>
+            <input type="password" id="loginPinInput" required autocomplete="current-password" placeholder="Masukkan PIN Staf" class="w-full text-sm px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emeraldDeep-700 font-mono tracking-widest transition" />
           </div>
           <button type="submit" id="btnLoginSubmit" class="w-full bg-emeraldDeep-900 hover:bg-emeraldDeep-800 text-white font-bold text-sm py-3 rounded-xl shadow-md transition flex items-center justify-center gap-2">
             <span>Masuk ke Dashboard</span>
@@ -125,49 +161,9 @@
           </button>
         </form>
 
-        <div class="pt-4 border-t border-slate-200 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Akses Cepat (Pengujian Peran)</span>
-            <span id="loginApiStatus" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">API Ready</span>
-          </div>
-          <div class="grid grid-cols-1 gap-2">
-            <button type="button" onclick="quickLogin('ADMIN', 'ALL', 'Admin Keuangan')" class="w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-200 hover:border-emeraldDeep-700 hover:bg-emeraldDeep-50/50 transition flex items-center justify-between group">
-              <div>
-                <div class="text-xs font-bold text-slate-800 group-hover:text-emeraldDeep-900">Admin Keuangan (Akses Penuh)</div>
-                <div class="text-[11px] text-slate-500">Upload Excel Yayasan, CSV Muamalat, blast WA & PDF</div>
-              </div>
-              <span class="text-xs font-bold text-emeraldDeep-700">Masuk →</span>
-            </button>
-            <button type="button" onclick="quickLogin('KEPSEK', 'ALL', 'Kepala Sekolah')" class="w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-200 hover:border-emeraldDeep-700 hover:bg-emeraldDeep-50/50 transition flex items-center justify-between group">
-              <div>
-                <div class="text-xs font-bold text-slate-800 group-hover:text-emeraldDeep-900">Kepala Sekolah (Eksekutif)</div>
-                <div class="text-[11px] text-slate-500">Pantauan KPI, grafik amanah & prioritas undangan</div>
-              </div>
-              <span class="text-xs font-bold text-emeraldDeep-700">Masuk →</span>
-            </button>
-            <div class="flex gap-2">
-              <select id="quickWaliClassSelect" class="text-xs font-bold border border-slate-200 rounded-xl px-3 py-2.5 bg-slate-50 text-slate-800 focus:outline-none">
-                <option value="7A">Kelas 7A</option>
-                <option value="7B">Kelas 7B</option>
-                <option value="7C" selected>Kelas 7C</option>
-                <option value="8A">Kelas 8A</option>
-                <option value="8B">Kelas 8B</option>
-                <option value="8C">Kelas 8C</option>
-                <option value="8D">Kelas 8D</option>
-                <option value="9A">Kelas 9A</option>
-                <option value="9B">Kelas 9B</option>
-                <option value="9C">Kelas 9C</option>
-                <option value="9D">Kelas 9D</option>
-              </select>
-              <button type="button" onclick="quickLoginWali()" class="flex-1 text-left px-3.5 py-2.5 rounded-xl border border-slate-200 hover:border-emeraldDeep-700 hover:bg-emeraldDeep-50/50 transition flex items-center justify-between group">
-                <div>
-                  <div class="text-xs font-bold text-slate-800 group-hover:text-emeraldDeep-900">Wali Kelas</div>
-                  <div class="text-[10px] text-slate-500">Khusus kelas ampuan</div>
-                </div>
-                <span class="text-xs font-bold text-emeraldDeep-700">Masuk →</span>
-              </button>
-            </div>
-          </div>
+        <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
+          <a href="./" class="hover:text-emeraldDeep-800 font-semibold">← Halaman Utama</a>
+          <span>Terproteksi Sesi Server</span>
         </div>
       </div>
     </div>
@@ -223,6 +219,9 @@
           </button>
           <button onclick="switchTab('logwa')" id="tab-logwa" class="tab-btn px-4 py-2.5 rounded-t-xl border-b-2 border-transparent text-emerald-100 hover:bg-emeraldDeep-800 whitespace-nowrap transition">
             💬 Log WhatsApp
+          </button>
+          <button onclick="switchTab('panduan')" id="tab-panduan" class="tab-btn px-4 py-2.5 rounded-t-xl border-b-2 border-transparent text-emerald-100 hover:bg-emeraldDeep-800 whitespace-nowrap transition">
+            📘 Panduan & SOP
           </button>
         </nav>
       </div>
@@ -400,8 +399,7 @@
 
         <div class="flex flex-wrap items-center justify-between text-xs text-slate-500 px-1 gap-2">
           <span id="tableResultCount">Menampilkan 0 siswa</span>
-          <span>Rincian <strong>PMB</strong>, <strong>DU per jenjang</strong>, dan <strong>periode SPP</strong>
-          </span>
+          <span>Rincian <strong>PMB</strong>, <strong>DU per jenjang</strong>, dan <strong>periode SPP</strong></span>
         </div>
 
         <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
@@ -504,6 +502,97 @@
               </thead>
               <tbody id="logWaTableBody" class="divide-y divide-slate-100"></tbody>
             </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: PANDUAN & SOP OPERASIONAL -->
+      <section id="view-panduan" class="hidden space-y-5">
+        <div class="bg-emeraldDeep-900 text-white rounded-2xl p-6 shadow-md border border-emeraldDeep-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-warmGold-500 text-emeraldDeep-950 uppercase tracking-wider">Dokumen Internal Staf</span>
+            <h2 class="text-lg sm:text-xl font-extrabold mt-2 tracking-tight">📘 Standar Operasional Prosedur (SOP) Aplikasi AMANAH</h2>
+            <p class="text-xs text-emerald-200 mt-1">Panduan penggunaan dashboard, rekonsiliasi pembayaran, pemulihan kesalahan verifikasi, & siklus tahun ajaran baru.</p>
+          </div>
+          <div class="shrink-0">
+            <button onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold text-white transition">
+              🖨️ Cetak Halaman SOP
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs space-y-3">
+          <h3 class="text-sm font-extrabold text-emeraldDeep-900">1. Pembagian Peran & Hak Akses Pengguna</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+            <div class="p-4 rounded-xl bg-emeraldDeep-50/70 border border-emeraldDeep-200 space-y-1.5">
+              <div class="font-extrabold text-emeraldDeep-950">💼 Admin Keuangan (Akses Penuh)</div>
+              <p class="text-slate-600 leading-relaxed">Import Excel Yayasan, upload mutasi CSV VA Bank Muamalat, verifikasi transfer wali murid, menambah siswa mutasi, blast WA H-5/H+7, dan cetak Surat Silaturahmi PDF.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200 space-y-1.5">
+              <div class="font-extrabold text-amber-950">👩‍🏫 Wali Kelas (Kelas Ampuan)</div>
+              <p class="text-slate-600 leading-relaxed">Memantau amanah khusus siswa di kelas ampuan, mencatat komitmen waktu penyelesaian orang tua di kolom Catatan Wali, mengirim WA personal, serta mencetak Surat Silaturahmi.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+              <div class="font-extrabold text-slate-900">🎓 Kepala Sekolah (Eksekutif)</div>
+              <p class="text-slate-600 leading-relaxed">Memantau grafik komposisi amanah 11 kelas (7A–9D), rasio pelunasan per rombel, serta memantau daftar prioritas undangan silaturahmi (≥ 2 bulan SPP).</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs space-y-3 text-xs">
+            <h3 class="text-sm font-extrabold text-emeraldDeep-900">2. Alur Kerja Rutin Admin Keuangan</h3>
+            <ol class="list-decimal pl-4 space-y-2.5 text-slate-700 leading-relaxed">
+              <li><strong>Import Excel Yayasan (Awal Bulan):</strong> Masuk ke tab <em>Verifikasi, Excel Yayasan & CSV</em> → klik <strong>Upload File Excel Laporan Yayasan</strong> → pilih file export Kelas 7, 8, & 9 sekaligus → atur <em>Cut-Off Bulan</em> → klik <strong>Sinkronkan</strong>.</li>
+              <li><strong>Upload Mutasi CSV Bank Muamalat (Harian/Mingguan):</strong> Unduh mutasi VA <code>750179...</code> dari portal Bank Muamalat → unggah di menu <strong>Upload CSV Bank Muamalat</strong> untuk memotong saldo amanah siswa secara otomatis.</li>
+              <li><strong>Verifikasi Konfirmasi Wali Murid:</strong> Cek angka lencana kuning pada tab Verifikasi → klik <strong>Lihat Foto Bukti</strong> atau cek nomor resi dengan mutasi rekening koran sekolah → klik <strong>✓ Verifikasi</strong> hanya jika dana sudah dipastikan masuk.</li>
+              <li><strong>Pengingat WA Santun (Tgl 5 & Tgl 17):</strong> Gunakan tombol <strong>Blast WA H-5</strong> (tanggal 5) atau <strong>Blast WA H+7</strong> (tanggal 17) pada tab Data Siswa untuk mengirimkan pengingat beserta tautan Kartu Digital HP.</li>
+            </ol>
+          </div>
+
+          <div class="bg-rose-50/60 rounded-2xl p-5 border border-rose-200 space-y-3 text-xs">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-rose-700 text-white font-bold text-[10px]">DARURAT & KOREKSI</span>
+              <h3 class="text-sm font-extrabold text-rose-950">3. Solusi Jika Admin Salah Klik "Verifikasi"</h3>
+            </div>
+            <p class="text-slate-700 leading-relaxed">Jika tombol <strong>✓ Verifikasi</strong> terlanjur diklik padahal dana belum masuk ke rekening sekolah, lakukan 3 langkah pemulihan berikut:</p>
+            <ol class="list-decimal pl-4 space-y-2 text-slate-800 leading-relaxed">
+              <li><strong>Koreksi Sheet <code>Transaksi</code> di Google Sheets:</strong> Buka file Google Sheets database AMANAH → masuk ke tab <strong>Transaksi</strong> → cari baris transaksi yang salah verifikasi → ubah kolom <strong>Status</strong> dari <code>Terverifikasi</code> menjadi <code>Ditolak</code> (atau <code>Menunggu Verifikasi</code>).</li>
+              <li><strong>Kembalikan Saldo di Sheet <code>Siswa</code>:</strong> Buka tab <strong>Siswa</strong> → cari nama siswa terkait → kembalikan nominal saldo pada kolom <code>Sisa_PMB</code>, <code>Sisa_DU</code>, atau <code>SPP_Tunggak_Nominal</code> (atau unggah ulang file Excel Yayasan terbaru agar nominal otomatis tersinkron kembali).</li>
+              <li><strong>Refresh Dashboard:</strong> Kembali ke website AMANAH lalu klik tombol <strong>↻ Refresh Data</strong> di pojok kanan atas agar tampilan dashboard dan Kartu Digital wali murid langsung terbarui.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs space-y-3 text-xs">
+            <h3 class="text-sm font-extrabold text-emeraldDeep-900">4. Siklus Pergantian Tahun Ajaran Baru</h3>
+            <ul class="list-disc pl-4 space-y-2 text-slate-700 leading-relaxed">
+              <li><strong>Lulusan Kelas 9 yang Sudah Lunas:</strong> Ubah kolom <code>Kelas</code> di Google Sheets menjadi <code>LULUS</code> atau pindahkan ke sheet arsip agar tidak terhitung di grafik aktif.</li>
+              <li><strong>Lulusan Kelas 9 yang Masih Ada Sisa Amanah:</strong> <strong>Jangan dihapus!</strong> Ubah kolom <code>Kelas</code> menjadi <code>ALUMNI</code>. Nomor VA Muamalat dan tautan Kartu Digital mereka tetap aktif untuk pelunasan.</li>
+              <li><strong>Kenaikan Kelas 8 & 9 serta Siswa Kelas 7 Baru:</strong> Unggah file Excel Yayasan tahun ajaran baru lewat menu <strong>Import Excel Yayasan</strong>. Sistem otomatis memperbarui kelas siswa lama dan membuatkan <strong>Token Kartu acak & VA baru</strong> untuk seluruh siswa kelas 7 baru.</li>
+            </ul>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs space-y-3 text-xs">
+            <h3 class="text-sm font-extrabold text-emeraldDeep-900">5. Matriks Jadwal Operasional Bulanan</h3>
+            <div class="overflow-x-auto border border-slate-200 rounded-xl">
+              <table class="w-full text-left border-collapse text-[11px]">
+                <thead class="bg-emeraldDeep-50 text-emeraldDeep-900 uppercase">
+                  <tr>
+                    <th class="py-2 px-3 font-bold">Waktu</th>
+                    <th class="py-2 px-3 font-bold">Agenda Utama</th>
+                    <th class="py-2 px-3 font-bold">Pelaksana</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-slate-700">
+                  <tr><td class="py-2 px-3 font-bold">Tgl 1–3</td><td class="py-2 px-3">Import Laporan Excel Yayasan bulan berjalan</td><td class="py-2 px-3">Admin Keuangan</td></tr>
+                  <tr><td class="py-2 px-3 font-bold">Tgl 5</td><td class="py-2 px-3">Blast Pengingat WA H-5 sebelum jatuh tempo</td><td class="py-2 px-3">Admin / Wali Kelas</td></tr>
+                  <tr><td class="py-2 px-3 font-bold">Setiap Hari</td><td class="py-2 px-3">Upload CSV Muamalat & verifikasi foto bukti transfer</td><td class="py-2 px-3">Admin Keuangan</td></tr>
+                  <tr><td class="py-2 px-3 font-bold">Tgl 17</td><td class="py-2 px-3">Blast Sapaan WA H+7 & cetak Surat Silaturahmi (≥ 2 bln)</td><td class="py-2 px-3">Admin / Wali Kelas</td></tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       </section>
@@ -679,7 +768,7 @@
             <input type="text" id="newVa" readonly placeholder="Kosong jika beasiswa/tanpa VA" class="w-full border border-emeraldDeep-200 rounded-lg px-2.5 py-1.5 font-mono bg-slate-100 text-slate-700" />
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-emeraldDeep-900 mb-1">Token Kartu HP (Auto)</label>
+            <label class="block text-[11px] font-bold text-emeraldDeep-900 mb-1">Token Kartu Acak (Auto)</label>
             <input type="text" id="newToken" required class="w-full border border-emeraldDeep-200 rounded-lg px-2.5 py-1.5 font-mono font-bold text-emeraldDeep-900 bg-white" />
           </div>
         </div>
@@ -898,25 +987,26 @@
     const API_URL = 'https://script.google.com/macros/s/AKfycbzWujVm71CsQYf45v1V0ZArXWNsSsKU80i3eOtVrHbALboODo8lwiLZaJGVz0glNaY0Fw/exec';
     const ALL_CLASSES = ['7A', '7B', '7C', '8A', '8B', '8C', '8D', '9A', '9B', '9C', '9D'];
 
-    const FALLBACK_SISWA = [
-      { NIS: '3139632256', NIS_Yayasan: '2627400019', Nama_Siswa: "Abdul Kadir Ba'Agil", Kelas: '7A', Nama_Wali: 'SALEH', No_WA: '', No_VA: '7501792627400019', Token_Kartu: '7a-abdul-s422', Tarif_SPP: 1070000, Tarif_PMB_Awal: 14730000, Sisa_PMB: 0, Tarif_DU_Awal: 0, Sisa_DU_Kls7: 0, Sisa_DU_Kls8: 0, Sisa_DU_Kls9: 0, SPP_Tunggak_Nominal: 1070000, Jumlah_Bln_SPP: 1, Daftar_Bulan_SPP: "Des '26", Catatan_WaliKelas: "Amanah SPP 1 bln (Des '26)" },
-      { NIS: '3136062929', NIS_Yayasan: '2627400048', Nama_Siswa: 'Hamzah Saeed Ali Barahmah', Kelas: '7A', Nama_Wali: 'SAEED ALI', No_WA: '', No_VA: '7501792627400048', Token_Kartu: '7a-hamzah-s519', Tarif_SPP: 1070000, Tarif_PMB_Awal: 14730000, Sisa_PMB: 12430000, Tarif_DU_Awal: 0, Sisa_DU_Kls7: 0, Sisa_DU_Kls8: 0, Sisa_DU_Kls9: 0, SPP_Tunggak_Nominal: 5350000, Jumlah_Bln_SPP: 5, Daftar_Bulan_SPP: "Agt '26, Sep '26, Okt '26, Nov '26, Des '26", Catatan_WaliKelas: "Amanah PMB Rp12.430.000 + SPP 5 bln (Agt '26 s.d. Des '26)" }
-    ];
+    // Data dummy dikosongkan demi keamanan produksi
+    const FALLBACK_SISWA = [];
 
     let state = {
       user: null,
+      sessionToken: '',
       activeTab: 'ringkasan',
       quickFilter: 'ALL',
       isLiveConnected: false,
       lastUpdated: '',
-      siswa: [...FALLBACK_SISWA],
+      siswa: [],
       transaksi: [],
       logWA: [],
       selectedWaStudent: null,
       selectedPdfStudent: null,
       parsedCsvRecords: [],
       uploadedYayasanFiles: [],
-      parsedYayasanRecords: []
+      parsedYayasanRecords: [],
+      activeCardToken: '',
+      activeCardPin: ''
     };
 
     let stackedChart = null;
@@ -931,10 +1021,6 @@
       parent.appendChild(fallback);
     }
 
-    /**
-     * Format daftar bulan SPP:
-     * Jika > 3 bulan diubah menjadi rentang "Bulan Awal s.d. Bulan Akhir"
-     */
     function formatPeriodeBulan(daftarBulanStr, jumlahBln) {
       const raw = String(daftarBulanStr || '').trim();
       if (!raw) return jumlahBln > 0 ? `${jumlahBln} Bulan` : '-';
@@ -958,7 +1044,7 @@
     }
 
     // =========================================================================
-    // 1. INISIALISASI & DETEKSI PARAMETER URL (?token=... / ?verify=1)
+    // 1. INISIALISASI & ROUTING HALAMAN (PUBLIK / KARTU WALI / PORTAL STAF)
     // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
       const now = new Date();
@@ -969,19 +1055,39 @@
       const urlParams = new URLSearchParams(window.location.search);
       const isVerify = urlParams.get('verify');
       const tokenParam = urlParams.get('token');
+      const portalParam = urlParams.get('portal');
 
       if (isVerify === '1') {
         showQrVerificationPage(urlParams);
       } else if (tokenParam) {
         initParentCardMode(tokenParam.trim().toLowerCase());
-      } else {
-        const savedUser = sessionStorage.getItem('amanah_staff_session');
-        if (savedUser) {
-          state.user = JSON.parse(savedUser);
-          enterStaffDashboard();
-        } else {
-          document.getElementById('staffLoginShell').classList.remove('hidden');
+      } else if (portalParam === 'staf') {
+        const savedSession = sessionStorage.getItem('amanah_staff_session');
+        if (savedSession) {
+          const parsed = JSON.parse(savedSession);
+          if (parsed && parsed.user && parsed.sessionToken) {
+            state.user = parsed.user;
+            state.sessionToken = parsed.sessionToken;
+            enterStaffDashboard();
+            return;
+          }
         }
+        document.getElementById('staffLoginShell').classList.remove('hidden');
+      } else {
+        // Jika sudah login staf aktif di tab ini, langsung buka dashboard; jika belum, tampilkan landing page netral
+        const savedSession = sessionStorage.getItem('amanah_staff_session');
+        if (savedSession) {
+          const parsed = JSON.parse(savedSession);
+          if (parsed && parsed.user && parsed.sessionToken) {
+            state.user = parsed.user;
+            state.sessionToken = parsed.sessionToken;
+            enterStaffDashboard();
+            return;
+          }
+        }
+        const pub = document.getElementById('publicLandingShell');
+        pub.classList.remove('hidden');
+        pub.classList.add('flex');
       }
     });
 
@@ -1026,46 +1132,118 @@
     }
 
     // =========================================================================
-    // 2. MODE KARTU DIGITAL WALI MURID (?token=...)
-    //    - Progress Bar di Posisi Atas
-    //    - Tanggal Pembaruan Data Terakhir
-    //    - Rentang Bulan (> 3 bulan) & Diksi Halus Tanpa Kata "Tunggakan"
+    // 2. MODE KARTU DIGITAL WALI MURID (2-STEP: TOKEN + 4 DIGIT TERAKHIR NISN)
     // =========================================================================
     async function initParentCardMode(token) {
+      state.activeCardToken = token;
       document.getElementById('parentCardShell').classList.remove('hidden');
       document.getElementById('parentCardShell').classList.add('flex');
 
+      // Cek apakah PIN untuk token ini sudah terverifikasi di sesi browser saat ini
+      const cachedPin = sessionStorage.getItem(`amanah_card_pin_${token}`);
+      if (cachedPin) {
+        await verifyAndLoadParentCard(token, cachedPin, true);
+        return;
+      }
+
       try {
-        const res = await fetch(`${API_URL}?action=getKartuByToken&token=${encodeURIComponent(token)}`);
+        const res = await fetch(`${API_URL}?action=getKartuPreview&token=${encodeURIComponent(token)}`);
         const data = await res.json();
+
+        if (data.status === 'need_pin' && data.preview) {
+          renderParentPinGate(data.preview);
+        } else {
+          document.getElementById('parentCardContent').innerHTML = `
+            <div class="bg-white rounded-3xl p-7 text-center shadow-xl border border-rose-100 space-y-3">
+              <div class="text-3xl">⚠️</div>
+              <h2 class="font-bold text-slate-800 text-base">Tautan Kartu Tidak Ditemukan</h2>
+              <p class="text-xs text-slate-500">${data.message || 'Pastikan Anda membuka tautan lengkap terbaru yang dikirimkan oleh bagian Administrasi Keuangan SMP Al-Irsyad Surabaya.'}</p>
+            </div>
+          `;
+        }
+      } catch (err) {
+        document.getElementById('parentCardContent').innerHTML = `
+          <div class="bg-white rounded-3xl p-7 text-center shadow-xl space-y-2">
+            <p class="font-bold text-rose-700 text-sm">Gagal terhubung ke server sekolah.</p>
+            <p class="text-xs text-slate-500">Periksa koneksi internet Anda lalu muat ulang halaman ini.</p>
+          </div>
+        `;
+      }
+    }
+
+    function renderParentPinGate(preview) {
+      document.getElementById('parentCardContent').innerHTML = `
+        <div class="bg-white rounded-3xl shadow-xl overflow-hidden border border-slate-100">
+          <div class="bg-emeraldDeep-900 text-white p-6 text-center space-y-1.5">
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-warmGold-500 text-emeraldDeep-950 uppercase tracking-wider">Verifikasi Privasi Wali Murid</span>
+            <h2 class="text-lg font-extrabold tracking-tight pt-1">${preview.Nama_Siswa}</h2>
+            <p class="text-xs text-emerald-200">Kelas ${preview.Kelas}</p>
+          </div>
+
+          <form onsubmit="submitParentPinUnlock(event)" class="p-6 space-y-4 text-center">
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Demi menjaga kerahasiaan data administrasi keluarga, silakan masukkan <strong>4 digit terakhir NISN</strong> (atau 4 digit terakhir NIS Yayasan) ananda untuk membuka rincian Kartu Digital.
+            </p>
+
+            <div>
+              <input type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" id="parentPinInput" required placeholder="••••" class="w-44 mx-auto text-center text-2xl font-mono font-extrabold tracking-[0.5em] px-4 py-3 rounded-2xl border-2 border-emeraldDeep-300 bg-slate-50 focus:bg-white focus:outline-none focus:border-emeraldDeep-800" />
+            </div>
+
+            <button type="submit" id="btnUnlockCard" class="w-full py-3 rounded-xl bg-emeraldDeep-900 hover:bg-emeraldDeep-800 text-white font-extrabold text-xs shadow-md transition">
+              🔓 Buka Kartu Digital Ananda
+            </button>
+          </form>
+        </div>
+      `;
+      setTimeout(() => {
+        const inp = document.getElementById('parentPinInput');
+        if (inp) inp.focus();
+      }, 150);
+    }
+
+    async function submitParentPinUnlock(e) {
+      e.preventDefault();
+      const pinVal = document.getElementById('parentPinInput').value.trim();
+      if (pinVal.length !== 4) {
+        showToast('Masukkan tepat 4 digit angka terakhir NISN / NIS.', 'error');
+        return;
+      }
+      await verifyAndLoadParentCard(state.activeCardToken, pinVal, false);
+    }
+
+    async function verifyAndLoadParentCard(token, pin4, isSilentAuto) {
+      const btn = document.getElementById('btnUnlockCard');
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Memeriksa Kode Verifikasi...';
+      }
+
+      try {
+        const res = await fetch(`${API_URL}?action=verifyKartuPin&token=${encodeURIComponent(token)}&pin=${encodeURIComponent(pin4)}`);
+        const data = await res.json();
+
         if (data.status === 'success' && data.siswa) {
+          state.activeCardPin = pin4;
+          sessionStorage.setItem(`amanah_card_pin_${token}`, pin4);
           const lastUpd = data.lastUpdated || getFallbackLastUpdated();
           renderParentCard(normalizeSiswaRow(data.siswa), data.riwayatTransaksi || [], lastUpd);
         } else {
-          const localSiswa = FALLBACK_SISWA.find(s => s.Token_Kartu.toLowerCase() === token);
-          if (localSiswa) {
-            renderParentCard(localSiswa, [], getFallbackLastUpdated());
+          sessionStorage.removeItem(`amanah_card_pin_${token}`);
+          if (isSilentAuto) {
+            initParentCardMode(token);
           } else {
-            document.getElementById('parentCardContent').innerHTML = `
-              <div class="bg-white rounded-3xl p-7 text-center shadow-xl border border-rose-100 space-y-3">
-                <div class="text-3xl">⚠️</div>
-                <h2 class="font-bold text-slate-800 text-base">Tautan Kartu Tidak Ditemukan</h2>
-                <p class="text-xs text-slate-500">${data.message || 'Pastikan Anda membuka tautan lengkap yang dikirimkan oleh bagian Administrasi Keuangan SMP Al-Irsyad Surabaya.'}</p>
-              </div>
-            `;
+            showToast(data.message || '4 digit terakhir NISN / NIS tidak sesuai.', 'error');
+            if (btn) {
+              btn.disabled = false;
+              btn.textContent = '🔓 Buka Kartu Digital Ananda';
+            }
           }
         }
       } catch (err) {
-        const localSiswa = FALLBACK_SISWA.find(s => s.Token_Kartu.toLowerCase() === token);
-        if (localSiswa) {
-          renderParentCard(localSiswa, [], getFallbackLastUpdated());
-        } else {
-          document.getElementById('parentCardContent').innerHTML = `
-            <div class="bg-white rounded-3xl p-7 text-center shadow-xl space-y-2">
-              <p class="font-bold text-rose-700 text-sm">Gagal terhubung ke server sekolah.</p>
-              <p class="text-xs text-slate-500">Periksa koneksi internet Anda lalu muat ulang halaman ini.</p>
-            </div>
-          `;
+        showToast('Gagal terhubung ke server sekolah.', 'error');
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = '🔓 Buka Kartu Digital Ananda';
         }
       }
     }
@@ -1075,18 +1253,15 @@
       const total = getTotalTagihan(s);
       const grade = s.Kelas.charAt(0);
 
-      // Kalkulasi Progres Uang Pangkal (PMB)
       const pmbAwal = Math.max(s.Tarif_PMB_Awal, s.Sisa_PMB);
       const pmbTerbayar = Math.max(0, pmbAwal - s.Sisa_PMB);
       const pmbPct = pmbAwal > 0 ? Math.min(100, Math.round((pmbTerbayar / pmbAwal) * 100)) : 100;
 
-      // Kalkulasi Progres Daftar Ulang / Kegiatan (DU)
       const sisaDuBerjalan = grade === '7' ? s.Sisa_DU_Kls7 : (grade === '8' ? s.Sisa_DU_Kls8 : s.Sisa_DU_Kls9);
       const duAwal = Math.max(s.Tarif_DU_Awal, sisaDuBerjalan);
       const duTerbayar = Math.max(0, duAwal - sisaDuBerjalan);
       const duPct = duAwal > 0 ? Math.min(100, Math.round((duTerbayar / duAwal) * 100)) : 100;
 
-      // Rincian Amanah Belum Terpenuhi (Tanpa kata "Tunggakan")
       let unpaidItemsHtml = '';
       if (s.Sisa_PMB > 0) {
         unpaidItemsHtml += `
@@ -1217,7 +1392,7 @@
               ` : ''}
             </div>
 
-            <!-- 2. RINCIAN TOTAL AMANAH ADMINISTRASI (BAHASA HALUS) -->
+            <!-- 2. RINCIAN TOTAL AMANAH ADMINISTRASI -->
             <div class="p-4 rounded-2xl ${total > 0 ? 'bg-amber-50/70 border border-amber-200' : 'bg-emerald-50 border border-emerald-200'}">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-xs font-bold text-slate-600">Total Amanah Belum Terpenuhi</span>
@@ -1235,8 +1410,7 @@
             <!-- 3. NOMOR VIRTUAL ACCOUNT BANK MUAMALAT -->
             <div class="p-4 rounded-2xl bg-emeraldDeep-50 border border-emeraldDeep-200">
               <div class="flex items-center justify-between">
-                <span class="text-[11px] font-extrabold text-emeraldDeep-900 uppercase tracking-wider">VA Bank Muamalat
-                </span>
+                <span class="text-[11px] font-extrabold text-emeraldDeep-900 uppercase tracking-wider">VA Bank Muamalat</span>
               </div>
               ${s.No_VA ? `
                 <div class="flex items-center justify-between gap-2 mt-2">
@@ -1250,7 +1424,7 @@
               `}
             </div>
 
-            <!-- 4. FORM KONFIRMASI PEMBAYARAN -->
+            <!-- 4. FORM KONFIRMASI PEMBAYARAN (NOMOR RESI + UNGGAH FOTO BUKTI TRANSFER) -->
             <form onsubmit="submitParentPaymentConfirm(event, '${s.NIS}', '${escapeHtml(s.Nama_Siswa)}', '${s.Token_Kartu}')" class="p-4 rounded-2xl border border-slate-200 bg-slate-50/60 space-y-3">
               <h3 class="text-xs font-extrabold text-emeraldDeep-900">📤 Konfirmasi Transfer Mandiri</h3>
               <p class="text-[11px] text-slate-500 leading-relaxed">Sudah menunaikan amanah via M-Banking/ATM? Masukkan nomor resi atau unggah foto bukti transfer agar segera diverifikasi Admin Keuangan 1 x 24 Jam.</p>
@@ -1315,7 +1489,6 @@
       reader.onload = function(evt) {
         const img = new Image();
         img.onload = function() {
-          // Kompresi otomatis lebar maks 900px agar upload cepat di HP wali murid
           const canvas = document.createElement('canvas');
           const maxW = 900;
           const scale = img.width > maxW ? maxW / img.width : 1;
@@ -1361,6 +1534,8 @@
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
             action: 'konfirmasiBayarWali',
+            token: token,
+            pin: state.activeCardPin,
             data: {
               NIS: nis,
               Nama_Siswa: namaSiswa,
@@ -1376,7 +1551,7 @@
         if (result.status === 'success') {
           showToast('Jazakumullahu khairan! Konfirmasi & bukti pembayaran berhasil dikirim ke Administrasi Sekolah.');
           clearParentReceiptPhoto();
-          initParentCardMode(token);
+          verifyAndLoadParentCard(token, state.activeCardPin, true);
         } else {
           showToast(result.message || 'Gagal mengirim konfirmasi.', 'error');
         }
@@ -1387,64 +1562,72 @@
         btn.textContent = 'Kirim Konfirmasi Pembayaran';
       }
     }
-    
+
     // =========================================================================
-    // 3. GERBANG LOGIN STAF & SINKRONISASI GOOGLE SHEETS LIVE
+    // 3. GERBANG LOGIN STAF (EMAIL + PIN STAF) & SESSION TOKEN SERVER
     // =========================================================================
     async function handleStaffLogin(e) {
       e.preventDefault();
       const email = document.getElementById('loginEmailInput').value.trim().toLowerCase();
+      const pin = document.getElementById('loginPinInput').value.trim();
       const btn = document.getElementById('btnLoginSubmit');
       btn.disabled = true;
-      btn.innerHTML = '<span>Memeriksa Akun...</span>';
+      btn.innerHTML = '<span>Memverifikasi Kredensial...</span>';
 
       try {
-        const res = await fetch(`${API_URL}?action=loginUser&email=${encodeURIComponent(email)}`);
+        const res = await fetch(`${API_URL}?action=loginUser&email=${encodeURIComponent(email)}&pin=${encodeURIComponent(pin)}`);
         const data = await res.json();
-        if (data.status === 'success' && data.user) {
+        if (data.status === 'success' && data.user && data.sessionToken) {
           state.user = {
             Email: data.user.Email,
-            Nama_User: data.user.Nama || data.user.Nama_User || email,
-            Role: String(data.user.Role || 'ADMIN').toUpperCase(),
+            Nama_User: data.user.Nama || email,
+            Role: String(data.user.Role || 'WALIKELAS').toUpperCase(),
             Kelas_Ampuan: String(data.user.Kelas_Ampuan || 'ALL').toUpperCase()
           };
-          sessionStorage.setItem('amanah_staff_session', JSON.stringify(state.user));
+          state.sessionToken = data.sessionToken;
+          sessionStorage.setItem('amanah_staff_session', JSON.stringify({
+            user: state.user,
+            sessionToken: state.sessionToken
+          }));
+          document.getElementById('loginPinInput').value = '';
           enterStaffDashboard();
         } else {
-          showToast(data.message || 'Email tidak terdaftar pada sheet Pengguna.', 'error');
+          showToast(data.message || 'Email atau PIN Staf tidak sesuai.', 'error');
         }
       } catch (err) {
-        showToast('Gagal menghubungi server Google Apps Script. Gunakan Akses Cepat di bawah jika offline.', 'error');
+        showToast('Gagal menghubungi server Google Apps Script. Periksa koneksi internet Anda.', 'error');
       } finally {
         btn.disabled = false;
         btn.innerHTML = '<span>Masuk ke Dashboard</span><span>→</span>';
       }
     }
 
-    function quickLogin(role, kelas, namaUser) {
-      state.user = {
-        Email: `${role.toLowerCase()}@smpalirsyadsurabaya.sch.id`,
-        Nama_User: namaUser,
-        Role: role,
-        Kelas_Ampuan: kelas
-      };
-      sessionStorage.setItem('amanah_staff_session', JSON.stringify(state.user));
-      enterStaffDashboard();
-    }
-
-    function quickLoginWali() {
-      const cls = document.getElementById('quickWaliClassSelect').value;
-      quickLogin('WALIKELAS', cls, `Wali Kelas ${cls}`);
-    }
-
-    function logoutStaff() {
+    async function logoutStaff() {
+      const tok = state.sessionToken;
       sessionStorage.removeItem('amanah_staff_session');
       state.user = null;
+      state.sessionToken = '';
+      state.siswa = [];
+      state.transaksi = [];
+      state.logWA = [];
+
       document.getElementById('dashboardShell').classList.add('hidden');
       document.getElementById('staffLoginShell').classList.remove('hidden');
+
+      if (tok) {
+        try {
+          await fetch(`${API_URL}?action=logoutUser&sessionToken=${encodeURIComponent(tok)}`);
+        } catch (e) {}
+      }
+    }
+
+    function handleUnauthorizedSession(msg) {
+      showToast(msg || 'Sesi login Anda telah berakhir. Silakan masuk kembali.', 'error');
+      logoutStaff();
     }
 
     function enterStaffDashboard() {
+      document.getElementById('publicLandingShell').classList.add('hidden');
       document.getElementById('staffLoginShell').classList.add('hidden');
       document.getElementById('dashboardShell').classList.remove('hidden');
 
@@ -1479,17 +1662,24 @@
     }
 
     async function syncLiveFromSheets(showNotif = true) {
+      if (!state.sessionToken) {
+        handleUnauthorizedSession();
+        return;
+      }
+
       const dot = document.getElementById('liveStatusDot');
       const txt = document.getElementById('liveStatusText');
       dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-ping';
       txt.textContent = 'Menyinkronkan Google Sheets...';
 
-      const role = state.user ? state.user.Role : 'ADMIN';
-      const kelas = state.user ? state.user.Kelas_Ampuan : 'ALL';
-
       try {
-        const res = await fetch(`${API_URL}?action=getDashboardData&role=${encodeURIComponent(role)}&kelas=${encodeURIComponent(kelas)}`);
+        const res = await fetch(`${API_URL}?action=getDashboardData&sessionToken=${encodeURIComponent(state.sessionToken)}`);
         const data = await res.json();
+
+        if (data.status === 'unauthorized') {
+          handleUnauthorizedSession(data.message);
+          return;
+        }
 
         if (data.status === 'success' && Array.isArray(data.siswa)) {
           state.isLiveConnected = true;
@@ -1507,9 +1697,9 @@
       } catch (err) {
         state.isLiveConnected = false;
         state.lastUpdated = getFallbackLastUpdated();
-        dot.className = 'w-2 h-2 rounded-full bg-amber-400';
-        txt.textContent = 'Mode Cadangan Lokal (Cek Koneksi)';
-        if (showNotif) showToast('Menggunakan data cadangan lokal karena gagal menjangkau API.', 'error');
+        dot.className = 'w-2 h-2 rounded-full bg-rose-400';
+        txt.textContent = 'Koneksi Terputus (Klik Refresh)';
+        if (showNotif) showToast('Gagal menjangkau server Google Sheets.', 'error');
       }
 
       updatePendingTrxBadge();
@@ -1549,7 +1739,7 @@
     // =========================================================================
     function switchTab(tab) {
       state.activeTab = tab;
-      ['ringkasan', 'siswa', 'transaksi', 'logwa'].forEach(t => {
+      ['ringkasan', 'siswa', 'transaksi', 'logwa', 'panduan'].forEach(t => {
         const view = document.getElementById('view-' + t);
         const btn = document.getElementById('tab-' + t);
         if (t === tab) {
@@ -1848,7 +2038,7 @@
     }
 
     // =========================================================================
-    // 6. AKSI WHATSAPP (H-5 & H+7 — BAHASA HALUS & SOPAN) + LOGGING
+    // 6. AKSI WHATSAPP (H-5 & H+7) + LOGGING
     // =========================================================================
     function getParentCardUrl(token) {
       const baseUrl = window.location.origin + window.location.pathname;
@@ -1888,6 +2078,7 @@ ${infoVA}
 
 Rincian dan progres pelunasan dapat Bapak/Ibu pantau secara langsung melalui Kartu Digital Siswa pada tautan berikut:
 ${linkKartu}
+_(Masukkan 4 digit terakhir NISN ananda untuk membuka kartu)_
 
 Apabila Bapak/Ibu telah melakukan pembayaran sebelum pesan ini diterima, kami ucapkan terima kasih banyak dan mohon berkenan mengabaikan informasi ini. Jika terdapat hal yang perlu didiskusikan terkait administrasi, kami sangat terbuka untuk berkomunikasi dengan Bapak/Ibu.
 
@@ -1907,6 +2098,7 @@ ${infoVA}
 
 Bapak/Ibu dapat melihat detail serta mengunggah bukti transaksi melalui Kartu Digital Siswa berikut:
 ${linkKartu}
+_(Masukkan 4 digit terakhir NISN ananda untuk membuka kartu)_
 
 Kami memahami bahwa setiap keluarga memiliki kondisi dan dinamika masing-masing. Apabila Bapak/Ibu menemui kendala atau membutuhkan penyesuaian waktu penyelesaian amanah tersebut, kami sangat terbuka untuk berkomunikasi dan mencari solusi terbaik bersama pihak sekolah. Namun jika pembayaran sudah dilakukan, mohon berkenan mengonfirmasikan bukti transaksi agar data pada kartu digital dapat segera kami perbarui.
 
@@ -1957,17 +2149,20 @@ _Administrasi Keuangan SMP Al-Irsyad Surabaya_`;
       }
 
       try {
-        await fetch(API_URL, {
+        const res = await fetch(API_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
             action: 'catatLogWA',
+            sessionToken: state.sessionToken,
             nis: s.NIS,
             jenisPesan: type,
             noWA: phone || '-',
             statusKirim: openWaWeb ? 'Terkirim via WA' : 'Dicatat Manual'
           })
         });
+        const data = await res.json();
+        if (data.status === 'unauthorized') return handleUnauthorizedSession(data.message);
         showToast(`Log pengiriman WA (${type}) untuk ${s.Nama_Siswa} tersimpan.`);
         syncLiveFromSheets(false);
       } catch (err) {
@@ -1988,11 +2183,13 @@ _Administrasi Keuangan SMP Al-Irsyad Surabaya_`;
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
             action: 'kirimWAMassal',
+            sessionToken: state.sessionToken,
             jenisPesan: jenisPesan,
             kelasFilter: clsFilter
           })
         });
         const data = await res.json();
+        if (data.status === 'unauthorized') return handleUnauthorizedSession(data.message);
         if (data.status === 'success') {
           showToast(data.message || `Blast WA ${jenisPesan} selesai diproses.`);
           syncLiveFromSheets(false);
@@ -2005,7 +2202,7 @@ _Administrasi Keuangan SMP Al-Irsyad Surabaya_`;
     }
 
     // =========================================================================
-    // 7. GENERATOR SURAT SILATURAHMI RESMI PDF (RENTANG BULAN & TANPA KATA TUNGGAKAN)
+    // 7. GENERATOR SURAT SILATURAHMI RESMI PDF
     // =========================================================================
     function terbilangSederhana(n) {
       const angka = ['', 'satu', 'dua', 'tiga', 'empat', 'lima', 'enam', 'tujuh', 'delapan', 'sembilan', 'sepuluh', 'sebelas', 'dua belas'];
@@ -2496,8 +2693,9 @@ _Administrasi Keuangan SMP Al-Irsyad Surabaya_`;
       btn.textContent = 'Menyimpan ke Drive...';
 
       try {
-        const res = await fetch(`${API_URL}?action=generateSuratPDF&nis=${encodeURIComponent(s.NIS_Yayasan || s.NIS)}&noSurat=${encodeURIComponent(noSurat)}&tglUndangan=${encodeURIComponent(jadwal)}`);
+        const res = await fetch(`${API_URL}?action=generateSuratPDF&sessionToken=${encodeURIComponent(state.sessionToken)}&nis=${encodeURIComponent(s.NIS_Yayasan || s.NIS)}&noSurat=${encodeURIComponent(noSurat)}&tglUndangan=${encodeURIComponent(jadwal)}`);
         const data = await res.json();
+        if (data.status === 'unauthorized') return handleUnauthorizedSession(data.message);
         if (data.status === 'success' && data.downloadUrl) {
           showToast('Surat PDF berhasil dibuat di Google Drive!');
           window.open(data.downloadUrl, '_blank');
@@ -2526,12 +2724,12 @@ _Administrasi Keuangan SMP Al-Irsyad Surabaya_`;
 
     function previewAutoToken() {
       const nisYys = document.getElementById('newNisYayasan').value.trim();
-      const kelas = document.getElementById('newKelas').value.toLowerCase();
-      const nama = document.getElementById('newNama').value.trim();
-      const firstWord = nama.replace(/[^a-zA-Z\s]/g, '').trim().split(/\s+/)[0].toLowerCase() || 'siswa';
-      const rand = Math.floor(100 + Math.random() * 900);
+      // Hasilkan token acak kriptografi 16 karakter
+      const randHex = Array.from(crypto.getRandomValues(new Uint8Array(8)))
+        .map(b => b.toString(16).padStart(2, '0'))
+        .join('');
 
-      document.getElementById('newToken').value = `${kelas}-${firstWord}-s${rand}`;
+      document.getElementById('newToken').value = `amn-${randHex}`;
       document.getElementById('newVa').value = nisYys ? `750179${nisYys}` : '';
     }
 
@@ -2566,9 +2764,14 @@ _Administrasi Keuangan SMP Al-Irsyad Surabaya_`;
         const res = await fetch(API_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'addSiswa', data: payloadData })
+          body: JSON.stringify({
+            action: 'addSiswa',
+            sessionToken: state.sessionToken,
+            data: payloadData
+          })
         });
         const result = await res.json();
+        if (result.status === 'unauthorized') return handleUnauthorizedSession(result.message);
         if (result.status === 'success') {
           showToast(`Siswa ${payloadData.Nama_Siswa} berhasil ditambahkan dengan token ${result.token || payloadData.Token_Kartu}!`);
           closeModal('siswaModal');
@@ -2607,9 +2810,15 @@ _Administrasi Keuangan SMP Al-Irsyad Surabaya_`;
         const res = await fetch(API_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'updateCatatan', nis: nis, catatan: catatan })
+          body: JSON.stringify({
+            action: 'updateCatatan',
+            sessionToken: state.sessionToken,
+            nis: nis,
+            catatan: catatan
+          })
         });
         const data = await res.json();
+        if (data.status === 'unauthorized') return handleUnauthorizedSession(data.message);
         if (data.status === 'success') {
           showToast('Catatan wali kelas berhasil diperbarui.');
           closeModal('catatanModal');
@@ -2761,10 +2970,12 @@ _Administrasi Keuangan SMP Al-Irsyad Surabaya_`;
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
             action: 'importCsvMuamalat',
+            sessionToken: state.sessionToken,
             records: validRecords
           })
         });
         const data = await res.json();
+        if (data.status === 'unauthorized') return handleUnauthorizedSession(data.message);
         if (data.status === 'success') {
           showToast(data.message || `${validRecords.length} pembayaran VA Muamalat berhasil diperbarui!`);
           closeModal('csvMuamalatModal');
@@ -3034,11 +3245,13 @@ _Administrasi Keuangan SMP Al-Irsyad Surabaya_`;
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
             action: 'importLaporanYayasan',
+            sessionToken: state.sessionToken,
             cutOffLabel: cutOffVal,
             records: payloadRecords
           })
         });
         const data = await res.json();
+        if (data.status === 'unauthorized') return handleUnauthorizedSession(data.message);
         if (data.status === 'success') {
           showToast(data.message || `Berhasil menyinkronkan ${payloadRecords.length} data administrasi siswa dari Excel Yayasan!`);
           closeModal('excelYayasanModal');
@@ -3055,7 +3268,7 @@ _Administrasi Keuangan SMP Al-Irsyad Surabaya_`;
     }
 
     // =========================================================================
-    // 11. VERIFIKASI TRANSAKSI & LOG WA TABLES
+    // 11. VERIFIKASI TRANSAKSI (DENGAN LINK FOTO BUKTI) & LOG WA TABLES
     // =========================================================================
     function updatePendingTrxBadge() {
       const pending = state.transaksi.filter(t => String(t.Status) === 'Menunggu Verifikasi').length;
@@ -3073,6 +3286,17 @@ _Administrasi Keuangan SMP Al-Irsyad Surabaya_`;
 
       tbody.innerHTML = state.transaksi.map(t => {
         const isPending = String(t.Status) === 'Menunggu Verifikasi';
+        const buktiRaw = String(t.Bukti_URL || '');
+        let buktiHtml = buktiRaw || '-';
+
+        if (buktiRaw.includes('http')) {
+          const urlMatch = buktiRaw.match(/https?:\/\/[^\s)]+/);
+          const cleanUrl = urlMatch ? urlMatch[0] : '#';
+          const labelTeks = buktiRaw.replace(cleanUrl, '').replace(/[()]/g, '').trim();
+          buktiHtml = `${labelTeks ? `<div class="font-mono text-[11px] font-bold text-slate-800 mb-1">${labelTeks}</div>` : ''}
+                       <a href="${cleanUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emeraldDeep-50 text-emeraldDeep-900 border border-emeraldDeep-200 font-bold text-[10px] hover:bg-emeraldDeep-100">🖼️ Lihat Foto Bukti ↗</a>`;
+        }
+
         return `
           <tr class="hover:bg-slate-50 transition">
             <td class="py-3 px-4">
@@ -3087,7 +3311,7 @@ _Administrasi Keuangan SMP Al-Irsyad Surabaya_`;
             <td class="py-3 px-4">
               <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-semibold text-[11px]">${t.Metode || '-'}</span>
             </td>
-            <td class="py-3 px-4 text-slate-600 max-w-xs">${t.Bukti_URL || '-'}</td>
+            <td class="py-3 px-4 text-slate-600 max-w-xs">${buktiHtml}</td>
             <td class="py-3 px-4 text-center">
               <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${isPending ? 'bg-amber-100 text-amber-800' : (t.Status === 'Terverifikasi' ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800')}">
                 ${t.Status}
@@ -3114,11 +3338,13 @@ _Administrasi Keuangan SMP Al-Irsyad Surabaya_`;
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
             action: 'verifikasiTransaksi',
+            sessionToken: state.sessionToken,
             idTransaksi: idTrx,
             statusBaru: statusBaru
           })
         });
         const data = await res.json();
+        if (data.status === 'unauthorized') return handleUnauthorizedSession(data.message);
         if (data.status === 'success') {
           showToast(data.message || 'Transaksi berhasil diverifikasi & memperbarui catatan amanah siswa.');
           syncLiveFromSheets(false);
