@@ -3089,18 +3089,26 @@ _SMP Al-Irsyad Surabaya_`;
     }
 
     // =========================================================================
-    // 10. PARSER EXCEL LAPORAN YAYASAN (.XLS / .XLSX MULTI-FILE)
+    // 10. PARSER EXCEL LAPORAN YAYASAN (FILTER KHUSUS SISWA YANG BERUBAH)
     // =========================================================================
+    let showAllYayasanPreview = false;
+
     function openExcelYayasanModal() {
       document.getElementById('yayasanExcelFilesInput').value = '';
       state.uploadedYayasanFiles = [];
       state.parsedYayasanRecords = [];
+      showAllYayasanPreview = false;
       document.getElementById('yayasanParseSummary').textContent = 'Belum ada file dipilih';
       document.getElementById('yayasanPreviewTableBody').innerHTML = `<tr><td colspan="6" class="py-6 text-center text-slate-400">Silakan pilih file Excel export dari website yayasan di atas.</td></tr>`;
 
       const modal = document.getElementById('excelYayasanModal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+    }
+
+    function toggleYayasanPreviewFilter() {
+      showAllYayasanPreview = !showAllYayasanPreview;
+      renderYayasanPreviewTable();
     }
 
     async function handleYayasanExcelFiles(e) {
@@ -3118,7 +3126,20 @@ _SMP Al-Irsyad Surabaya_`;
         const wb = XLSX.read(buf, { type: 'array' });
         const sheetName = wb.SheetNames.includes('Export') ? 'Export' : wb.SheetNames[0];
         const rows = XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { header: 1, defval: '' });
-        state.uploadedYayasanFiles.push({ name: file.name, rows });
+
+        // Simpan juga versi Base64 agar bisa diarsipkan ke Google Drive saat sinkronisasi
+        const base64Data = await new Promise((resolve) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result || '').split(',')[1] || '');
+          reader.readAsDataURL(file);
+        });
+
+        state.uploadedYayasanFiles.push({
+          name: file.name,
+          mimeType: file.type || 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+          base64: base64Data,
+          rows
+        });
       }
       reparseStoredYayasanFiles();
     }
@@ -3129,6 +3150,42 @@ _SMP Al-Irsyad Surabaya_`;
         .replace(/[^A-Z0-9\s]/g, ' ')
         .replace(/\s+/g, ' ')
         .trim();
+    }
+
+    function detectStudentChange(excelRec, dbSiswa) {
+      if (!dbSiswa) {
+        return {
+          hasChanged: true,
+          changeType: 'BARU',
+          summaryText: 'Siswa Baru (Belum ada di DB)',
+          deltaTotal: excelRec.Sisa_PMB + excelRec.Sisa_DU_Kls7 + excelRec.Sisa_DU_Kls8 + excelRec.Sisa_DU_Kls9 + excelRec.SPP_Tunggak_Nominal
+        };
+      }
+
+      const diffs = [];
+      const dPmb = excelRec.Sisa_PMB - Number(dbSiswa.Sisa_PMB || 0);
+      const dDu7 = excelRec.Sisa_DU_Kls7 - Number(dbSiswa.Sisa_DU_Kls7 || 0);
+      const dDu8 = excelRec.Sisa_DU_Kls8 - Number(dbSiswa.Sisa_DU_Kls8 || 0);
+      const dDu9 = excelRec.Sisa_DU_Kls9 - Number(dbSiswa.Sisa_DU_Kls9 || 0);
+      const dSpp = excelRec.SPP_Tunggak_Nominal - Number(dbSiswa.SPP_Tunggak_Nominal || 0);
+      const kelasBerubah = excelRec.Kelas !== String(dbSiswa.Kelas || '').toUpperCase();
+
+      if (kelasBerubah) diffs.push(`Kelas: ${dbSiswa.Kelas} → ${excelRec.Kelas}`);
+      if (dPmb !== 0) diffs.push(`PMB ${dPmb < 0 ? 'berkurang' : 'bertambah'} ${formatRupiah(Math.abs(dPmb))}`);
+      if (dDu7 !== 0) diffs.push(`DU Kls 7 ${dDu7 < 0 ? 'berkurang' : 'bertambah'} ${formatRupiah(Math.abs(dDu7))}`);
+      if (dDu8 !== 0) diffs.push(`DU Kls 8 ${dDu8 < 0 ? 'berkurang' : 'bertambah'} ${formatRupiah(Math.abs(dDu8))}`);
+      if (dDu9 !== 0) diffs.push(`DU Kls 9 ${dDu9 < 0 ? 'berkurang' : 'bertambah'} ${formatRupiah(Math.abs(dDu9))}`);
+      if (dSpp !== 0) diffs.push(`SPP ${dSpp < 0 ? 'berkurang' : 'bertambah'} ${formatRupiah(Math.abs(dSpp))}`);
+
+      const deltaTotal = dPmb + dDu7 + dDu8 + dDu9 + dSpp;
+      const hasChanged = diffs.length > 0;
+
+      return {
+        hasChanged,
+        changeType: !hasChanged ? 'SAMA' : (deltaTotal < 0 ? 'BAYAR' : (deltaTotal > 0 ? 'TAMBAH' : 'INFO')),
+        summaryText: hasChanged ? diffs.join(' • ') : 'Tidak ada perubahan nominal',
+        deltaTotal
+      };
     }
 
     function reparseStoredYayasanFiles() {
@@ -3252,7 +3309,7 @@ _SMP Al-Irsyad Surabaya_`;
 
             const kelasFinal = kelasRaw || (matchedSiswa ? matchedSiswa.Kelas : '7A');
 
-            allRecords.push({
+            const recObj = {
               NIS_Yayasan: nisYys,
               Nama_Siswa: nama,
               Kelas: kelasFinal,
@@ -3264,66 +3321,92 @@ _SMP Al-Irsyad Surabaya_`;
               Jumlah_Bln_SPP: sppBulanList.length,
               Daftar_Bulan_SPP: sppBulanList.join(', '),
               matchedSiswa
-            });
+            };
+
+            recObj.changeInfo = detectStudentChange(recObj, matchedSiswa);
+            allRecords.push(recObj);
           }
         }
       });
 
       state.parsedYayasanRecords = allRecords;
+      renderYayasanPreviewTable();
+    }
 
+    function renderYayasanPreviewTable() {
+      const allRecords = state.parsedYayasanRecords;
       const summaryEl = document.getElementById('yayasanParseSummary');
       const tbody = document.getElementById('yayasanPreviewTableBody');
-      const matchedCount = allRecords.filter(r => r.matchedSiswa).length;
 
-      summaryEl.textContent = `${allRecords.length} siswa terbaca (${matchedCount} cocok dengan DB, ${allRecords.length - matchedCount} data baru)`;
+      const changedRecords = allRecords.filter(r => r.changeInfo && r.changeInfo.hasChanged);
+      const displayedRecords = showAllYayasanPreview ? allRecords : changedRecords;
+
+      summaryEl.innerHTML = `
+        <span>Ditemukan <strong class="text-rose-700">${changedRecords.length} siswa berubah</strong> dari total ${allRecords.length} siswa</span>
+        <button type="button" onclick="toggleYayasanPreviewFilter()" class="ml-2 px-2.5 py-0.5 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 font-bold text-[10px] transition">
+          ${showAllYayasanPreview ? '🔍 Filter: Hanya yang Berubah' : `👁️ Lihat Semua (${allRecords.length})`}
+        </button>
+      `;
 
       if (allRecords.length === 0) {
         tbody.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-amber-700">Tidak ditemukan baris siswa dengan kolom NIS & Nama pada file Excel yang dipilih.</td></tr>`;
         return;
       }
 
-      tbody.innerHTML = allRecords.map(r => {
+      if (displayedRecords.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-emerald-700 font-semibold">✓ Seluruh ${allRecords.length} data siswa di Excel sudah sama persis dengan database saat ini (tidak ada perubahan nominal).</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = displayedRecords.map(r => {
         const totalDu = r.Sisa_DU_Kls7 + r.Sisa_DU_Kls8 + r.Sisa_DU_Kls9;
         const periodeSpp = formatPeriodeBulan(r.Daftar_Bulan_SPP, r.Jumlah_Bln_SPP);
+        const ci = r.changeInfo;
+
+        let badgeHtml = `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600">Tetap</span>`;
+        if (ci.changeType === 'BAYAR') {
+          badgeHtml = `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800">✓ Ada Pembayaran</span>`;
+        } else if (ci.changeType === 'TAMBAH') {
+          badgeHtml = `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-800">+ Tagihan Baru</span>`;
+        } else if (ci.changeType === 'BARU') {
+          badgeHtml = `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-sky-100 text-sky-800">Siswa Baru</span>`;
+        }
+
         return `
-          <tr class="${r.matchedSiswa ? 'bg-emerald-50/30' : 'bg-amber-50/40'}">
+          <tr class="${ci.changeType === 'BAYAR' ? 'bg-emerald-50/50' : (ci.hasChanged ? 'bg-amber-50/40' : '')}">
             <td class="py-2 px-3 font-mono">${r.NIS_Yayasan || '-'}</td>
             <td class="py-2 px-3">
-              <div class="font-bold text-slate-900">${r.Nama_Siswa}</div>
-              <div class="text-[10px] text-slate-500">Kelas ${r.Kelas}</div>
+              <div class="font-bold text-slate-900">${r.Nama_Siswa} <span class="text-[10px] font-normal text-slate-500">(${r.Kelas})</span></div>
+              <div class="text-[10px] font-semibold ${ci.changeType === 'BAYAR' ? 'text-emerald-700' : 'text-amber-800'} mt-0.5">${ci.summaryText}</div>
             </td>
             <td class="py-2 px-3 text-right font-semibold ${r.Sisa_PMB > 0 ? 'text-rose-700' : 'text-slate-400'}">${formatRupiah(r.Sisa_PMB)}</td>
-            <td class="py-2 px-3 text-right font-semibold ${totalDu > 0 ? 'text-amber-700' : 'text-slate-400'}">
-              ${formatRupiah(totalDu)}
-              <div class="text-[9px] text-slate-500">7:${(r.Sisa_DU_Kls7/1000)}k | 8:${(r.Sisa_DU_Kls8/1000)}k | 9:${(r.Sisa_DU_Kls9/1000)}k</div>
-            </td>
+            <td class="py-2 px-3 text-right font-semibold ${totalDu > 0 ? 'text-amber-700' : 'text-slate-400'}">${formatRupiah(totalDu)}</td>
             <td class="py-2 px-3 text-right">
               <div class="font-bold text-slate-800">${formatRupiah(r.SPP_Tunggak_Nominal)}</div>
               <div class="text-[9px] text-amber-800">${periodeSpp !== '-' ? `${periodeSpp} (${r.Jumlah_Bln_SPP} bln)` : 'Terpenuhi'}</div>
             </td>
-            <td class="py-2 px-3 text-center">
-              ${r.matchedSiswa
-                ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">Update DB</span>'
-                : '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">Data Baru</span>'}
-            </td>
+            <td class="py-2 px-3 text-center">${badgeHtml}</td>
           </tr>
         `;
       }).join('');
     }
 
     async function submitYayasanExcelBatch() {
-      if (state.parsedYayasanRecords.length === 0) {
+      const changedRecords = state.parsedYayasanRecords.filter(r => r.changeInfo && r.changeInfo.hasChanged);
+      const targetRecords = changedRecords.length > 0 ? changedRecords : state.parsedYayasanRecords;
+
+      if (targetRecords.length === 0) {
         showToast('Belum ada data Excel Yayasan yang siap disinkronkan.', 'error');
         return;
       }
 
       const btn = document.getElementById('btnSubmitYayasanExcel');
       btn.disabled = true;
-      btn.textContent = 'Menyinkronkan ke Google Sheets...';
+      btn.textContent = `Menyinkronkan ${targetRecords.length} data berubah...`;
 
       const cutOffVal = document.getElementById('yayasanCutOffMonth').value || '';
 
-      const payloadRecords = state.parsedYayasanRecords.map(r => ({
+      const payloadRecords = targetRecords.map(r => ({
         nisYayasan: r.NIS_Yayasan,
         namaSiswa: r.Nama_Siswa,
         kelas: r.Kelas,
@@ -3336,6 +3419,13 @@ _SMP Al-Irsyad Surabaya_`;
         daftarBulanSpp: r.Daftar_Bulan_SPP
       }));
 
+      // Lampirkan file fisik Excel agar ikut tersimpan di Google Drive
+      const archiveFiles = state.uploadedYayasanFiles.map(f => ({
+        fileName: f.name,
+        mimeType: f.mimeType,
+        base64: f.base64
+      }));
+
       try {
         const res = await fetch(API_URL, {
           method: 'POST',
@@ -3344,13 +3434,14 @@ _SMP Al-Irsyad Surabaya_`;
             action: 'importLaporanYayasan',
             sessionToken: state.sessionToken,
             cutOffLabel: cutOffVal,
-            records: payloadRecords
+            records: payloadRecords,
+            archiveFiles: archiveFiles
           })
         });
         const data = await res.json();
         if (data.status === 'unauthorized') return handleUnauthorizedSession(data.message);
         if (data.status === 'success') {
-          showToast(data.message || `Berhasil menyinkronkan ${payloadRecords.length} data administrasi siswa dari Excel Yayasan!`);
+          showToast(data.message || `Berhasil memperbarui ${payloadRecords.length} siswa yang berubah!`);
           closeModal('excelYayasanModal');
           syncLiveFromSheets(false);
         } else {
