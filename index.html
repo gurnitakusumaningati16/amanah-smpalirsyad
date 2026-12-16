@@ -1297,8 +1297,8 @@
         unpaidItemsHtml += `
           <div class="flex items-start justify-between gap-2 py-2.5 border-b border-slate-200/70">
             <div>
-              <div class="font-bold text-slate-800">Uang Pangkal (PMB)</div>
-              <div class="text-[10px] text-slate-500">Amanah Uang Pangkal belum terpenuhi</div>
+              <div class="font-bold text-slate-800">Uang Pangkal / PMB (Kls 7)</div>
+              <div class="text-[10px] text-slate-500">Paket PMB Kls 7 (sudah include SPP bulan Juli)</div>
             </div>
             <span class="font-extrabold text-rose-700 shrink-0">${formatRupiah(s.Sisa_PMB)}</span>
           </div>`;
@@ -1307,8 +1307,8 @@
         unpaidItemsHtml += `
           <div class="flex items-start justify-between gap-2 py-2.5 border-b border-slate-200/70">
             <div>
-              <div class="font-bold text-slate-800">Daftar Ulang / Kegiatan Kls 7</div>
-              <div class="text-[10px] text-amber-700 font-semibold">Amanah jenjang Kelas 7 (Tahun lalu)</div>
+              <div class="font-bold text-slate-800">Amanah Jenjang Kelas 7</div>
+              <div class="text-[10px] text-amber-700 font-semibold">Sisa administrasi jenjang Kelas 7</div>
             </div>
             <span class="font-extrabold text-amber-700 shrink-0">${formatRupiah(s.Sisa_DU_Kls7)}</span>
           </div>`;
@@ -1317,8 +1317,8 @@
         unpaidItemsHtml += `
           <div class="flex items-start justify-between gap-2 py-2.5 border-b border-slate-200/70">
             <div>
-              <div class="font-bold text-slate-800">Daftar Ulang / Kegiatan Kls 8</div>
-              <div class="text-[10px] text-amber-700 font-semibold">${grade === '9' ? 'Amanah jenjang Kelas 8 (Tahun lalu)' : 'Amanah tahun berjalan'}</div>
+              <div class="font-bold text-slate-800">Daftar Ulang (DU) Kelas 8</div>
+              <div class="text-[10px] text-amber-700 font-semibold">Sudah include SPP bulan Juli awal tahun ajaran</div>
             </div>
             <span class="font-extrabold text-amber-700 shrink-0">${formatRupiah(s.Sisa_DU_Kls8)}</span>
           </div>`;
@@ -1327,12 +1327,13 @@
         unpaidItemsHtml += `
           <div class="flex items-start justify-between gap-2 py-2.5 border-b border-slate-200/70">
             <div>
-              <div class="font-bold text-slate-800">Daftar Ulang / Kegiatan Kls 9</div>
-              <div class="text-[10px] text-slate-500">Amanah tahun berjalan</div>
+              <div class="font-bold text-slate-800">Daftar Ulang (DU) Kelas 9</div>
+              <div class="text-[10px] text-emeraldDeep-800 font-semibold">Sudah include SPP bulan Juli awal ajaran &amp; Juni tahun berikutnya</div>
             </div>
             <span class="font-extrabold text-amber-700 shrink-0">${formatRupiah(s.Sisa_DU_Kls9)}</span>
           </div>`;
       }
+      
       if (s.SPP_Tunggak_Nominal > 0) {
         const arrBulan = s.Daftar_Bulan_SPP
           ? s.Daftar_Bulan_SPP.split(',').map(b => b.trim()).filter(Boolean)
@@ -3192,7 +3193,13 @@ _SMP Al-Irsyad Surabaya_`;
       if (state.uploadedYayasanFiles.length === 0) return;
 
       const cutOffVal = document.getElementById('yayasanCutOffMonth').value || '2026-12';
+      const cutOffParts = cutOffVal.split('-');
+      const cutOffYear = Number(cutOffParts[0]) || 2026;
+      const cutOffMonth = Number(cutOffParts[1]) || 12;
       const cutOffYm = Number(cutOffVal.replace('-', ''));
+
+      // Tahun awal tahun ajaran berjalan (Juli–Des = tahun sama; Jan–Jun = tahun sebelumnya)
+      const currentSchoolStartYear = cutOffMonth >= 7 ? cutOffYear : (cutOffYear - 1);
 
       const bulanMap = {
         '01': 'Jan', '02': 'Feb', '03': 'Mar', '04': 'Apr',
@@ -3231,6 +3238,7 @@ _SMP Al-Irsyad Surabaya_`;
               colMap[c] = { type: 'META', key: v1 };
             } else if (v1 !== '' || v2 !== '') {
               if (/^\d{4}$/.test(v1)) lastYear = v1;
+              const colYearNum = Number(lastYear) || 0;
               const labelUpper = (v1 + ' ' + v2).toUpperCase();
 
               if (/^\d{2}$/.test(v2) && lastYear) {
@@ -3243,13 +3251,9 @@ _SMP Al-Irsyad Surabaya_`;
                   label: `${blnNama} '${thnSingkat}`
                 };
               } else if (labelUpper.includes('PMB') || labelUpper.includes('PANGKAL')) {
-                colMap[c] = { type: 'PMB' };
+                colMap[c] = { type: 'PMB', colYear: colYearNum };
               } else if (labelUpper.includes('DU') || labelUpper.includes('DAFTAR ULANG') || labelUpper.includes('KEGIATAN')) {
-                let targetGrade = 'CURRENT';
-                if (labelUpper.includes('7') || labelUpper.includes('VII')) targetGrade = '7';
-                else if (labelUpper.includes('8') || labelUpper.includes('VIII')) targetGrade = '8';
-                else if (labelUpper.includes('9') || labelUpper.includes('IX')) targetGrade = '9';
-                colMap[c] = { type: 'DU', grade: targetGrade };
+                colMap[c] = { type: 'YEARLY_DU_OR_PMB', colYear: colYearNum, labelUpper };
               }
             }
           }
@@ -3261,39 +3265,18 @@ _SMP Al-Irsyad Surabaya_`;
             let nisYys = '';
             let nama = '';
             let kelasRaw = '';
-            let sisaPmb = 0;
-            let du7 = 0, du8 = 0, du9 = 0;
-            let sppNominal = 0;
-            let sppBulanList = [];
 
+            // 1. Baca identitas (NIS, Nama, Kelas) terlebih dahulu
             Object.keys(colMap).forEach(cIdxStr => {
               const cIdx = Number(cIdxStr);
               const meta = colMap[cIdx];
               const cellVal = row[cIdx];
-
               if (meta.type === 'META') {
                 if (meta.key === 'NIS') nisYys = String(cellVal || '').replace(/[^0-9]/g, '').trim();
                 if (meta.key === 'Nama') nama = String(cellVal || '').trim();
                 if (meta.key === 'Kelas' || meta.key === 'Kelompok') {
                   const kStr = String(cellVal || '').toUpperCase().replace(/\s+/g, '');
                   if (/^[789][A-D]$/.test(kStr)) kelasRaw = kStr;
-                }
-              } else {
-                const numVal = Number(String(cellVal || '0').replace(/[^0-9.-]/g, '')) || 0;
-                if (numVal <= 0) return;
-
-                if (meta.type === 'PMB') {
-                  sisaPmb += numVal;
-                } else if (meta.type === 'DU') {
-                  const g = meta.grade === 'CURRENT' ? (kelasRaw ? kelasRaw.charAt(0) : '7') : meta.grade;
-                  if (g === '7') du7 += numVal;
-                  else if (g === '8') du8 += numVal;
-                  else if (g === '9') du9 += numVal;
-                } else if (meta.type === 'SPP') {
-                  if (meta.ym <= cutOffYm) {
-                    sppNominal += numVal;
-                    sppBulanList.push(meta.label);
-                  }
                 }
               }
             });
@@ -3308,6 +3291,53 @@ _SMP Al-Irsyad Surabaya_`;
             );
 
             const kelasFinal = kelasRaw || (matchedSiswa ? matchedSiswa.Kelas : '7A');
+            const gradeNum = Number(kelasFinal.charAt(0)) || 7; // 7, 8, atau 9
+
+            // Hitung tahun masuk siswa saat kelas 7 secara dinamis
+            // Contoh TA 2026/2027: Kls 9 -> 2024 | Kls 8 -> 2025 | Kls 7 -> 2026
+            const entryYearKls7 = currentSchoolStartYear - (gradeNum - 7);
+
+            let sisaPmb = 0;
+            let du7 = 0, du8 = 0, du9 = 0;
+            let sppNominal = 0;
+            let sppBulanList = [];
+
+            // 2. Petakan nominal berdasarkan aturan paket PMB & DU per jenjang
+            Object.keys(colMap).forEach(cIdxStr => {
+              const cIdx = Number(cIdxStr);
+              const meta = colMap[cIdx];
+              if (meta.type === 'META') return;
+
+              const cellVal = row[cIdx];
+              const numVal = Number(String(cellVal || '0').replace(/[^0-9.-]/g, '')) || 0;
+              if (numVal <= 0) return;
+
+              if (meta.type === 'PMB') {
+                // PMB hanya ada di Kls 7; jika muncul di Kls 8/9 berarti masih ada sisa kekurangan PMB
+                sisaPmb += numVal;
+              } else if (meta.type === 'YEARLY_DU_OR_PMB') {
+                const yr = meta.colYear;
+                if (yr > 0) {
+                  const yearOffset = yr - entryYearKls7; // 0 = Thn Masuk (PMB Kls 7), 1 = DU Kls 8, 2 = DU Kls 9
+                  if (yearOffset <= 0) {
+                    sisaPmb += numVal;
+                  } else if (yearOffset === 1) {
+                    du8 += numVal;
+                  } else if (yearOffset >= 2) {
+                    du9 += numVal;
+                  }
+                } else {
+                  if (gradeNum === 7) sisaPmb += numVal;
+                  else if (gradeNum === 8) du8 += numVal;
+                  else du9 += numVal;
+                }
+              } else if (meta.type === 'SPP') {
+                if (meta.ym <= cutOffYm) {
+                  sppNominal += numVal;
+                  sppBulanList.push(meta.label);
+                }
+              }
+            });
 
             const recObj = {
               NIS_Yayasan: nisYys,
