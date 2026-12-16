@@ -1333,7 +1333,7 @@
             <span class="font-extrabold text-amber-700 shrink-0">${formatRupiah(s.Sisa_DU_Kls9)}</span>
           </div>`;
       }
-      
+
       if (s.SPP_Tunggak_Nominal > 0) {
         const arrBulan = s.Daftar_Bulan_SPP
           ? s.Daftar_Bulan_SPP.split(',').map(b => b.trim()).filter(Boolean)
@@ -3234,14 +3234,35 @@ _SMP Al-Irsyad Surabaya_`;
           for (let c = 0; c < maxCols; c++) {
             const v1 = String(h1[c] || '').trim();
             const v2 = String(h2[c] || '').trim();
-            if (['No', 'Jenjang', 'Kelas', 'Kelompok', 'NIS', 'Nama', 'Total'].includes(v1)) {
-              colMap[c] = { type: 'META', key: v1 };
-            } else if (v1 !== '' || v2 !== '') {
+
+            // Abaikan kolom identitas & kolom subtotal "Total" (termasuk subtotal 2025 Total)
+            if (['No', 'Jenjang', 'Kelas', 'Kelompok', 'NIS', 'Nama', 'Total'].includes(v1) || v2 === 'Total') {
+              if (['No', 'Jenjang', 'Kelas', 'Kelompok', 'NIS', 'Nama'].includes(v1)) {
+                colMap[c] = { type: 'META', key: v1 };
+              }
+              continue;
+            }
+
+            if (v1 !== '' || v2 !== '') {
               if (/^\d{4}$/.test(v1)) lastYear = v1;
               const colYearNum = Number(lastYear) || 0;
               const labelUpper = (v1 + ' ' + v2).toUpperCase();
 
-              if (/^\d{2}$/.test(v2) && lastYear) {
+              // Kasus 1: Header atas 6 digit YYYYMM (misal v1 = "202612", v2 = "SPP")
+              if (/^\d{6}$/.test(v1) && v2.toUpperCase() === 'SPP') {
+                const yrStr = v1.slice(0, 4);
+                const moStr = v1.slice(4, 6);
+                const ymNum = Number(v1);
+                const blnNama = bulanMap[moStr] || moStr;
+                const thnSingkat = yrStr.slice(-2);
+                colMap[c] = {
+                  type: 'SPP',
+                  ym: ymNum,
+                  label: `${blnNama} '${thnSingkat}`
+                };
+              }
+              // Kasus 2: Header atas 4 digit tahun & bawah 2 digit bulan
+              else if (/^\d{2}$/.test(v2) && lastYear) {
                 const ymNum = Number(`${lastYear}${v2}`);
                 const blnNama = bulanMap[v2] || v2;
                 const thnSingkat = lastYear.slice(-2);
@@ -3250,9 +3271,13 @@ _SMP Al-Irsyad Surabaya_`;
                   ym: ymNum,
                   label: `${blnNama} '${thnSingkat}`
                 };
-              } else if (labelUpper.includes('PMB') || labelUpper.includes('PANGKAL')) {
+              }
+              // Kasus 3: Kolom PMB / Uang Pangkal
+              else if (labelUpper.includes('PMB') || labelUpper.includes('PANGKAL')) {
                 colMap[c] = { type: 'PMB', colYear: colYearNum };
-              } else if (labelUpper.includes('DU') || labelUpper.includes('DAFTAR ULANG') || labelUpper.includes('KEGIATAN')) {
+              }
+              // Kasus 4: Kolom DU / Daftar Ulang per tahun ajaran
+              else if (labelUpper.includes('DU') || labelUpper.includes('DAFTAR ULANG') || labelUpper.includes('KEGIATAN')) {
                 colMap[c] = { type: 'YEARLY_DU_OR_PMB', colYear: colYearNum, labelUpper };
               }
             }
