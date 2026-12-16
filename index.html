@@ -1752,6 +1752,9 @@
         No_WA: String(r.No_WA || '').trim(),
         No_VA: noVa,
         Token_Kartu: String(r.Token_Kartu || '').trim().toLowerCase(),
+        OTP_Kartu: String(r.OTP_Kartu || '').trim(),
+        OTP_Expiry_Text: String(r.OTP_Expiry_Text || '').trim(),
+        OTP_Is_Expired: Boolean(r.OTP_Is_Expired),
         Tarif_SPP: Number(r.Tarif_SPP || 0),
         Tarif_PMB_Awal: Number(r.Tarif_PMB_Awal || 0),
         Sisa_PMB: Number(r.Sisa_PMB || 0),
@@ -2037,6 +2040,21 @@
                   Salin
                 </button>
               </div>
+              ${!isKepsek ? `
+                <div class="flex items-center gap-1.5 mt-1.5 pt-1 border-t border-slate-100">
+                  <span class="text-[10px] font-mono font-extrabold px-1.5 py-0.5 rounded ${s.OTP_Kartu && !s.OTP_Is_Expired ? 'bg-amber-50 text-amber-900 border border-amber-200' : 'bg-slate-100 text-slate-500'}" title="${s.OTP_Expiry_Text ? 'Berlaku s.d. ' + s.OTP_Expiry_Text : 'Belum ada OTP aktif'}">
+                    🔑 ${s.OTP_Kartu || '------'}
+                  </span>
+                  ${s.OTP_Kartu ? `
+                    <button type="button" onclick="copyToClipboard('${s.OTP_Kartu}', 'Kode OTP ${s.OTP_Kartu} disalin!')" title="Salin Kode OTP 6 Digit" class="text-[10px] text-amber-800 hover:text-amber-950 font-bold">
+                      Salin
+                    </button>
+                  ` : ''}
+                  <button type="button" onclick="regenerateSingleOtp('${s.NIS_Yayasan || s.NIS}')" title="Buat Kode OTP 6 Digit Baru (2x24 jam)" class="text-[10px] text-emeraldDeep-700 hover:text-emeraldDeep-950 font-bold ml-0.5">
+                    ↻
+                  </button>
+                </div>
+              ` : ''}
             </td>
             <td class="py-3 px-3 text-right ${s.Sisa_PMB > 0 ? 'text-rose-700 font-bold' : 'text-slate-400'}">
               ${formatRupiah(s.Sisa_PMB)}
@@ -2175,6 +2193,31 @@ _Admin Keuangan SMP Al-Irsyad Surabaya_`;
       } catch (err) {
         state.selectedWaOtp = 'Gagal memuat';
         refreshWaPreview();
+      }
+    }
+
+    async function regenerateSingleOtp(nis) {
+      showToast('Membuat kode OTP 6 digit baru...');
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'generateOtpWa',
+            sessionToken: state.sessionToken,
+            nis: nis
+          })
+        });
+        const data = await res.json();
+        if (data.status === 'unauthorized') return handleUnauthorizedSession(data.message);
+        if (data.status === 'success' && data.otp) {
+          showToast(`Kode OTP baru (${data.otp}) aktif s.d. ${data.expiryText}.`);
+          syncLiveFromSheets(false);
+        } else {
+          showToast(data.message || 'Gagal membuat kode OTP baru.', 'error');
+        }
+      } catch (err) {
+        showToast('Gagal menghubungi server untuk memperbarui OTP.', 'error');
       }
     }
 
