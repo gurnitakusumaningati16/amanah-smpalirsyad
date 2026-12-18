@@ -3754,8 +3754,7 @@ _SMP Al-Irsyad Surabaya_`;
       modal.classList.remove('hidden');
       modal.classList.add('flex');
     }
-
-    function buildPerjanjianHtml(rangkapLabel) {
+function buildPerjanjianHtml(rangkapLabel) {
       const s = activePerjanjianSiswa;
       const noSurat = document.getElementById('prjNoSurat').value.trim();
       const namaWali = document.getElementById('prjNamaWali').value.trim();
@@ -3771,72 +3770,120 @@ _SMP Al-Irsyad Surabaya_`;
       const startLabel = `${bulanNames[(mStart || 1) - 1]} ${yStart}`;
       const endDateObj = new Date(yStart, (mStart - 1) + (tenor - 1), 1);
       const endLabel = `${bulanNames[endDateObj.getMonth()]} ${endDateObj.getFullYear()}`;
+      const logoUrl = `${window.location.origin}${window.location.pathname.replace(/[^/]*$/, '')}logo-spelsyad.png`;
 
       return `
-        <div style="font-family: Georgia, serif; color: #111; line-height: 1.5; page-break-after: always;">
-          <div style="text-align:right; font-size:10px; font-weight:bold; margin-bottom:6px; color:#555;">[ ${rangkapLabel} ]</div>
-          <div style="border-bottom: 3px double #000; padding-bottom: 8px; margin-bottom: 14px; text-align:center;">
-            <div style="font-size:12px; font-weight:bold;">YAYASAN PERGURUAN AL-IRSYAD SURABAYA (YPAS)</div>
-            <div style="font-size:15px; font-weight:bold;">SMP AL-IRSYAD (TERAKREDITASI A)</div>
-            <div style="font-size:10px;">Jl. Sultan Iskandar Muda No. 46 Telp. (031) 3293657 Fax. (031) 3287287 Surabaya – 60155</div>
-            <div style="font-size:10px;">Email: smpalirsyadsurabaya@gmail.com | Website: http://ypas.or.id</div>
-            <div style="display:flex; justify-content:space-between; font-size:9px; font-weight:bold; margin-top:4px;">
-              <span>NSS. 204 0560 08 077</span><span>NPSN. 20532640</span>
-            </div>
+        <div style="font-family: 'Times New Roman', Times, serif; color: #000000; font-size: 11.5pt; line-height: 1.5; page-break-after: always; padding: 10px 18px;">
+          <div style="text-align:right; font-size:9.5pt; font-weight:bold; margin-bottom:6px; color:#1B4332;">[ ${rangkapLabel} ]</div>
+
+          <!-- KOP SURAT RESMI YPAS (IDENTIK DENGAN SURAT SILATURAHMI) -->
+          <div style="border-bottom: 4px double #000000; padding-bottom: 6px; margin-bottom: 14px;">
+            <table style="width: 100%; border-collapse: collapse;">
+              <tr>
+                <td style="width: 16%; text-align: center; vertical-align: middle;">
+                  <img src="${logoUrl}" alt="Logo YPAS" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" style="max-height: 70px; max-width: 78px; object-fit: contain; margin: 0 auto; display: block;" />
+                  <div style="display:none; font-family: Georgia, serif; color:#059669; font-weight:bold; line-height:1.1;">
+                    <div style="font-size:20pt; letter-spacing:-1px;">YPAS</div>
+                    <div style="font-size:6.5pt;">SMP AL-IRSYAD<br/>SURABAYA</div>
+                  </div>
+                </td>
+                <td style="width: 84%; text-align: center; vertical-align: middle; line-height: 1.25;">
+                  <div style="font-size: 12pt; font-weight: bold;">YAYASAN PERGURUAN AL-IRSYAD SURABAYA (YPAS)</div>
+                  <div style="font-size: 15pt; font-weight: bold; margin: 2px 0;">SMP AL-IRSYAD (TERAKREDITASI A)</div>
+                  <div style="font-size: 9pt; font-weight: bold;">Jl. Sultan Iskandar Muda No. 46 Telp. (031) 3293657 Fax. (031) 3287287 Surabaya – 60155</div>
+                  <div style="font-size: 9pt; font-weight: bold;">
+                    Email : <span style="color: #0000EE; text-decoration: underline;">smpalirsyadsurabaya@gmail.com</span>, Website : <span style="color: #0000EE; text-decoration: underline;">http://ypas.or.id</span>
+                  </div>
+                </td>
+              </tr>
+            </table>
+            <table style="width: 100%; font-size: 9.5pt; font-weight: bold; margin-top: 4px;">
+              <tr>
+                <td style="text-align: left; padding-left: 8px;">NSS. 204 0560 08 077</td>
+                <td style="text-align: right; padding-right: 8px;">NPSN. 20532640</td>
+              </tr>
+            </table>
           </div>
 
-          <div style="display:flex; justify-content:space-between; font-size:11px; margin-bottom:12px;">
-            <div>
-              <div>Nomor &nbsp;&nbsp;&nbsp;: ${noSurat}</div>
-              <div>Lampiran : -</div>
-              <div>Perihal &nbsp;&nbsp;: <strong>Surat Kesepakatan &amp; Komitmen Penyelesaian Amanah Pendidikan</strong></div>
-            </div>
-            <div>Surabaya, ${tglIndo}</div>
-          </div>
-
-          <p style="font-size:11px;"><em>Assalamu’alaikum Warahmatullahi Wabarakatuh,</em></p>
-          <p style="font-size:11px; text-align:justify;">
-            Dengan memohon rahmat dan rida Allah SWT, serta sebagai wujud kebersamaan dalam mendukung kelancaran pendidikan Ananda, saya yang bertanda tangan di bawah ini:
-          </p>
-          <table style="font-size:11px; margin:8px 0 10px 16px;">
-            <tr><td style="width:170px;">Nama Orang Tua / Wali</td><td>: <strong>${namaWali}</strong></td></tr>
-            <tr><td>Orang Tua / Wali dari</td><td>: Ananda <strong>${s.Nama_Siswa}</strong> (Kelas ${s.Kelas} / NIS ${s.NIS_Yayasan || s.NIS})</td></tr>
+          <table style="width: 100%; font-size: 11pt; margin-bottom: 14px; border-collapse: collapse;">
+            <tr>
+              <td style="width: 13%;">Nomor</td>
+              <td style="width: 2%;">:</td>
+              <td style="width: 50%;">${noSurat}</td>
+              <td style="text-align: right;">Surabaya, ${tglIndo}</td>
+            </tr>
+            <tr>
+              <td>Lampiran</td>
+              <td>:</td>
+              <td colspan="2">-</td>
+            </tr>
+            <tr>
+              <td>Perihal</td>
+              <td>:</td>
+              <td colspan="2"><strong>Surat Kesepakatan &amp; Komitmen Penyelesaian Amanah Pendidikan</strong></td>
+            </tr>
           </table>
 
-          <p style="font-size:11px; text-align:justify;">
+          <p style="margin: 0 0 8px 0;"><em>Assalamu’alaikum Warahmatullahi Wabarakatuh,</em></p>
+          <p style="margin: 0 0 10px 0; text-align: justify;">
+            Dengan memohon rahmat dan rida Allah SWT, serta sebagai wujud kebersamaan dalam mendukung kelancaran pendidikan Ananda, saya yang bertanda tangan di bawah ini:
+          </p>
+
+          <table style="font-size: 11.5pt; margin: 6px 0 12px 18px; border-collapse: collapse;">
+            <tr><td style="width: 185px; padding: 2px 0;">Nama Orang Tua / Wali</td><td style="padding: 2px 0;">: <strong>${namaWali}</strong></td></tr>
+            <tr><td style="padding: 2px 0;">Orang Tua / Wali dari</td><td style="padding: 2px 0;">: Ananda <strong>${s.Nama_Siswa}</strong> (Kelas ${s.Kelas} / NIS ${s.NIS_Yayasan || s.NIS})</td></tr>
+          </table>
+
+          <p style="margin: 0 0 10px 0; text-align: justify;">
             Berdasarkan hasil silaturahmi dan musyawarah yang telah dilaksanakan bersama pihak sekolah, dengan penuh kesadaran dan iktikad baik saya menyampaikan komitmen penyelesaian amanah administrasi pendidikan Ananda dengan rincian sebagai berikut:
           </p>
 
-          <table style="width:100%; border-collapse:collapse; font-size:11px; margin:10px 0;">
-            <tr><th style="border:1px solid #333; padding:6px; text-align:left; background:#f3f4f6;">Uraian</th><th style="border:1px solid #333; padding:6px; text-align:left; background:#f3f4f6;">Rincian Kesepakatan</th></tr>
-            <tr><td style="border:1px solid #333; padding:6px;">Total Amanah yang Diangsur</td><td style="border:1px solid #333; padding:6px;"><strong>${formatRupiah(totalPokok)}</strong></td></tr>
-            <tr><td style="border:1px solid #333; padding:6px;">Jangka Waktu Penyelesaian</td><td style="border:1px solid #333; padding:6px;"><strong>${tenor} Bulan</strong> (${startLabel} s.d. ${endLabel})</td></tr>
-            <tr><td style="border:1px solid #333; padding:6px;">Nominal Angsuran per Bulan</td><td style="border:1px solid #333; padding:6px;"><strong>${formatRupiah(angsuran)} / bulan</strong></td></tr>
-            <tr><td style="border:1px solid #333; padding:6px;">Batas Waktu Pembayaran</td><td style="border:1px solid #333; padding:6px;">Setiap <strong>Tanggal ${tglTempo}</strong> bulan berjalan</td></tr>
+          <table style="width: 100%; border-collapse: collapse; font-size: 11pt; margin: 10px 0 14px 0;">
+            <tr style="background-color: #F0F9F4;">
+              <th style="border: 1px solid #1B4332; padding: 7px 10px; text-align: left; color: #1B4332;">Uraian</th>
+              <th style="border: 1px solid #1B4332; padding: 7px 10px; text-align: left; color: #1B4332;">Rincian Kesepakatan</th>
+            </tr>
+            <tr>
+              <td style="border: 1px solid #475569; padding: 7px 10px;">Total Amanah yang Diangsur</td>
+              <td style="border: 1px solid #475569; padding: 7px 10px;"><strong>${formatRupiah(totalPokok)}</strong></td>
+            </tr>
+            <tr>
+              <td style="border: 1px solid #475569; padding: 7px 10px;">Jangka Waktu Penyelesaian</td>
+              <td style="border: 1px solid #475569; padding: 7px 10px;"><strong>${tenor} Bulan</strong> (${startLabel} s.d. ${endLabel})</td>
+            </tr>
+            <tr>
+              <td style="border: 1px solid #475569; padding: 7px 10px;">Nominal Angsuran per Bulan</td>
+              <td style="border: 1px solid #475569; padding: 7px 10px;"><strong>${formatRupiah(angsuran)} / bulan</strong></td>
+            </tr>
+            <tr>
+              <td style="border: 1px solid #475569; padding: 7px 10px;">Batas Waktu Pembayaran</td>
+              <td style="border: 1px solid #475569; padding: 7px 10px;">Setiap <strong>Tanggal ${tglTempo}</strong> bulan berjalan</td>
+            </tr>
           </table>
 
-          <p style="font-size:10.5px; text-align:justify; font-style:italic;">
-            Catatan Bersama: Apabila pada bulan tertentu pembayaran yang diterima belum memenuhi nominal kesepakatan di atas, maka selisihnya akan digabungkan dengan tagihan angsuran pada bulan berikutnya agar penyelesaian amanah tetap tuntas sesuai jadwal yang telah disepakati. Komitmen angsuran ini terpisah dari kewajiban SPP berjalan bulan bersangkutan.
-          </p>
+          <!-- KOTAK CATATAN PENTING (DI-BOLD & SELARAS SURAT SILATURAHMI) -->
+          <div style="background-color: #F0F9F4; border: 1.5px solid #86EFAC; border-radius: 6px; padding: 10px 14px; margin: 12px 0 14px 0; font-size: 11pt; color: #0F291E; text-align: justify;">
+            <strong>Catatan Bersama: Apabila pada bulan tertentu pembayaran yang diterima belum memenuhi nominal kesepakatan di atas, maka selisihnya akan digabungkan dengan tagihan angsuran pada bulan berikutnya agar penyelesaian amanah tetap tuntas sesuai jadwal yang telah disepakati. Komitmen angsuran ini terpisah dari kewajiban SPP berjalan bulan bersangkutan.</strong>
+          </div>
 
-          <p style="font-size:11px; text-align:justify;">
+          <p style="margin: 0 0 8px 0; text-align: justify;">
             Demikian surat kesepakatan ini dibuat dengan penuh tanggung jawab dan semangat saling membantu demi kenyamanan proses belajar Ananda. Atas perhatian dan kerja sama yang baik, kami ucapkan terima kasih.
           </p>
-          <p style="font-size:11px;"><em>Wassalamu’alaikum Warahmatullahi Wabarakatuh.</em></p>
+          <p style="margin: 0 0 18px 0;"><em>Wassalamu’alaikum Warahmatullahi Wabarakatuh.</em></p>
 
-          <table style="width:100%; font-size:11px; margin-top:24px; text-align:center;">
+          <table style="width: 100%; font-size: 11.5pt; margin-top: 26px; text-align: center;">
             <tr>
-              <td style="width:50%;">
+              <td style="width: 50%;">
                 Mengetahui,<br>
                 Kepala SMP Al-Irsyad Surabaya,
                 <br><br><br><br>
-                <strong>( Dody Sukindro, S.Pd. )</strong>
+                <strong style="text-decoration: underline;">( Dody Sukindro, S.Pd. )</strong>
               </td>
-              <td style="width:50%;">
+              <td style="width: 50%;">
                 Yang Membuat Pernyataan,<br>
                 Orang Tua / Wali Murid,
                 <br><br><br><br>
-                <strong>( ${namaWali} )</strong>
+                <strong style="text-decoration: underline;">( ${namaWali} )</strong>
               </td>
             </tr>
           </table>
@@ -3850,12 +3897,36 @@ _SMP Al-Irsyad Surabaya_`;
     }
 
     function printPerjanjian3Rangkap() {
+      const s = activePerjanjianSiswa;
+      const safeNama = String(s.Nama_Siswa || 'Siswa').trim().replace(/\s+/g, '_');
+      const docTitle = `Surat_Perjanjian_${s.Kelas}_${safeNama}`;
+
       const html3 =
         buildPerjanjianHtml('RANGKAP 1: ARSIP YAYASAN') +
         buildPerjanjianHtml('RANGKAP 2: ARSIP SEKOLAH') +
         buildPerjanjianHtml('RANGKAP 3: WALI MURID');
+
       const win = window.open('', '_blank', 'width=850,height=1000');
-      win.document.write(`<html><head><title>Cetak Surat Perjanjian 3 Rangkap</title></head><body style="padding:20px;">${html3}<script>window.onload=()=>window.print();<\/script></body></html>`);
+      win.document.write(`
+        <html>
+        <head>
+          <title>${docTitle}</title>
+          <style>
+            @page { size: 215mm 330mm; margin: 12mm 14mm; }
+            body { margin: 0; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+          </style>
+        </head>
+        <body>
+          ${html3}
+          <script>
+            window.onload = function() {
+              document.title = '${docTitle}';
+              setTimeout(() => window.print(), 300);
+            };
+          <\/script>
+        </body>
+        </html>
+      `);
       win.document.close();
     }
 
