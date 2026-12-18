@@ -3590,7 +3590,10 @@ _SMP Al-Irsyad Surabaya_`;
               <div class="text-[11px] text-slate-500">${formatDateTime(t.Tanggal)}</div>
             </td>
             <td class="py-3 px-4">
-              <div class="font-bold text-slate-900">${t.Nama_Siswa || '-'}</div>
+              <div class="font-bold text-slate-900">
+                ${t.Nama_Siswa || '-'}
+                ${t.Kelas ? `<span class="ml-1 inline-block text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-700">${t.Kelas}</span>` : ''}
+              </div>
               <div class="text-[11px] text-slate-500 font-mono">NIS: ${t.NIS}</div>
             </td>
             <td class="py-3 px-4 text-right font-extrabold text-emeraldDeep-900">${formatRupiah(t.Nominal)}</td>
