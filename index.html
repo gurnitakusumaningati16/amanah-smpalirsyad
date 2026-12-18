@@ -466,7 +466,7 @@
             <div>
               <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-900 uppercase">Rekonsiliasi Pembayaran Masuk</span>
               <h3 class="text-base font-bold text-emeraldDeep-900 mt-2">💳 Upload Mutasi CSV VA Bank Muamalat</h3>
-              <p class="text-xs text-slate-600 mt-1 leading-relaxed">Unggah laporan mutasi <strong>CSV Bank Muamalat</strong> (`750179...`) untuk mencocokkan pembayaran secara otomatis dan memperbarui catatan amanah siswa di Google Sheets.</p>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">Unggah laporan mutasi <strong>CSV Bank Muamalat</strong> (`751079...`) untuk mencocokkan pembayaran secara otomatis dan memperbarui catatan amanah siswa di Google Sheets.</p>
             </div>
             <div id="adminCsvButtonWrap">
               <button onclick="openCsvMuamalatModal()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-emeraldDeep-900 hover:bg-emeraldDeep-800 text-white text-xs font-bold shadow-sm transition">
@@ -565,7 +565,7 @@
             <h3 class="text-sm font-extrabold text-emeraldDeep-900">2. Alur Kerja Rutin Admin Keuangan</h3>
             <ol class="list-decimal pl-4 space-y-2.5 text-slate-700 leading-relaxed">
               <li><strong>Import Excel Yayasan (Awal Bulan):</strong> Masuk ke tab <em>Verifikasi, Excel Yayasan & CSV</em> → klik <strong>Upload File Excel Laporan Yayasan</strong> → pilih file export Kelas 7, 8, & 9 sekaligus → atur <em>Cut-Off Bulan</em> → klik <strong>Sinkronkan</strong>.</li>
-              <li><strong>Upload Mutasi CSV Bank Muamalat (Harian/Mingguan):</strong> Unduh mutasi VA <code>750179...</code> dari portal Bank Muamalat → unggah di menu <strong>Upload CSV Bank Muamalat</strong> untuk memotong saldo amanah siswa secara otomatis.</li>
+              <li><strong>Upload Mutasi CSV Bank Muamalat (Harian/Mingguan):</strong> Unduh mutasi VA <code>751079...</code> dari portal Bank Muamalat → unggah di menu <strong>Upload CSV Bank Muamalat</strong> untuk memotong saldo amanah siswa secara otomatis.</li>
               <li><strong>Verifikasi Konfirmasi Wali Murid:</strong> Cek angka lencana kuning pada tab Verifikasi → klik <strong>Lihat Foto Bukti</strong> atau cek nomor resi dengan mutasi rekening koran sekolah → klik <strong>✓ Verifikasi</strong> hanya jika dana sudah dipastikan masuk.</li>
               <li><strong>Pengingat WA Santun (Tgl 5 & Tgl 17):</strong> Gunakan tombol <strong>Blast WA H-5</strong> (tanggal 5) atau <strong>Blast WA H+7</strong> (tanggal 17) pada tab Data Siswa untuk mengirimkan pengingat beserta tautan Kartu Digital HP.</li>
             </ol>
@@ -788,7 +788,7 @@
 
         <div class="grid grid-cols-2 gap-3 p-3 rounded-xl bg-emeraldDeep-50 border border-emeraldDeep-100">
           <div>
-            <label class="block text-[11px] font-bold text-emeraldDeep-900 mb-1">No. VA Muamalat (Auto 750179+NIS YPS)</label>
+            <label class="block text-[11px] font-bold text-emeraldDeep-900 mb-1">No. VA Muamalat (Auto 751079+NIS YPS)</label>
             <input type="text" id="newVa" readonly placeholder="Kosong jika beasiswa/tanpa VA" class="w-full border border-emeraldDeep-200 rounded-lg px-2.5 py-1.5 font-mono bg-slate-100 text-slate-700" />
           </div>
           <div>
@@ -891,7 +891,7 @@
       <div class="bg-emeraldDeep-900 text-white px-6 py-4 flex items-center justify-between shrink-0">
         <div>
           <h3 class="font-bold text-base">📂 Upload & Rekonsiliasi CSV Bank Muamalat</h3>
-          <p class="text-xs text-emerald-200">Otomatis mencocokkan Nomor VA Muamalat (750179...) & memperbarui catatan amanah</p>
+          <p class="text-xs text-emerald-200">Otomatis mencocokkan Nomor VA Muamalat (751079...) & memperbarui catatan amanah</p>
         </div>
         <button onclick="closeModal('csvMuamalatModal')" class="text-emerald-200 hover:text-white text-xl font-bold">&times;</button>
       </div>
@@ -900,7 +900,7 @@
         <div class="p-4 rounded-xl bg-emeraldDeep-50 border border-dashed border-emeraldDeep-400 space-y-2">
           <label class="block font-bold text-emeraldDeep-900">1. Pilih File CSV Laporan Mutasi VA Bank Muamalat (.csv):</label>
           <input type="file" id="csvFileInput" accept=".csv,.txt" onchange="handleCsvFileUpload(event)" class="block w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-emeraldDeep-900 file:text-white hover:file:bg-emeraldDeep-800 cursor-pointer" />
-          <p class="text-[11px] text-slate-500">Mendukung pemisah koma (<code>,</code>) maupun titik koma (<code>;</code>). Sistem otomatis mencocokkan 16 digit No. VA (<code>750179...</code>) atau 10 digit NIS Yayasan.</p>
+          <p class="text-[11px] text-slate-500">Mendukung pemisah koma (<code>,</code>) maupun titik koma (<code>;</code>). Sistem otomatis mencocokkan 16 digit No. VA (<code>751079...</code>) atau 10 digit NIS Yayasan.</p>
         </div>
 
         <div>
@@ -908,7 +908,7 @@
             <label class="font-bold text-slate-700">2. Isi Data CSV:</label>
             <button type="button" onclick="loadSampleCsvMuamalat()" class="text-[11px] font-bold text-emeraldDeep-700 hover:underline">Isi Contoh Format CSV</button>
           </div>
-          <textarea id="csvRawTextarea" rows="5" oninput="parseCsvMuamalatPreview()" placeholder="Tanggal,No_VA,Nama_Pengirim,Nominal,Referensi&#10;2026-12-15 08:30:00,7501792627400019,Abdul Kadir Ba'Agil,1070000,TRF-MUAMALAT-001" class="w-full border border-slate-300 rounded-xl p-3 font-mono text-[11px] bg-slate-50 focus:bg-white focus:outline-none focus:border-emeraldDeep-700"></textarea>
+          <textarea id="csvRawTextarea" rows="5" oninput="parseCsvMuamalatPreview()" placeholder="Tanggal,No_VA,Nama_Pengirim,Nominal,Referensi&#10;2026-12-15 08:30:00,7510792627400230,Anita,1070000,TRF-MUAMALAT-001" class="w-full border border-slate-300 rounded-xl p-3 font-mono text-[11px] bg-slate-50 focus:bg-white focus:outline-none focus:border-emeraldDeep-700"></textarea>
         </div>
 
         <div class="space-y-2">
@@ -1745,7 +1745,7 @@
     function normalizeSiswaRow(r) {
       const nisYys = String(r.NIS_Yayasan || '').trim();
       let noVa = String(r.No_VA || '').trim();
-      if (!noVa && nisYys) noVa = '750179' + nisYys;
+      if (!noVa && nisYys) noVa = '751079' + nisYys;
 
       return {
         NIS: String(r.NIS || '').trim(),
@@ -2880,7 +2880,7 @@ _SMP Al-Irsyad Surabaya_`;
         .join('');
 
       document.getElementById('newToken').value = `amn-${randHex}`;
-      document.getElementById('newVa').value = nisYys ? `750179${nisYys}` : '';
+      document.getElementById('newVa').value = nisYys ? `751079${nisYys}` : '';
     }
 
     async function submitAddSiswa(e) {
@@ -2998,8 +2998,8 @@ _SMP Al-Irsyad Surabaya_`;
     function loadSampleCsvMuamalat() {
       const sample = [
         'Tanggal,No_VA,Nama_Siswa,Nominal,Referensi',
-        '2026-12-15 08:15:00,7501792627400019,Abdul Kadir BaAgil,1070000,VA-MUAMALAT-8821',
-        '2026-12-15 09:42:00,7501792627400035,Abdullah Khalid Alamudi,2140000,VA-MUAMALAT-8822'
+        '2026-12-15 08:15:00,7510792627400230,Anita,1070000,VA-MUAMALAT-8821',
+        '2026-12-15 09:42:00,7510792627400233,Doni,2140000,VA-MUAMALAT-8822'
       ].join('\n');
       document.getElementById('csvRawTextarea').value = sample;
       parseCsvMuamalatPreview();
@@ -3056,7 +3056,7 @@ _SMP Al-Irsyad Surabaya_`;
         if (index === 0 && (!noVA || nominal === 0)) return;
         if (!noVA || nominal <= 0) return;
 
-        const nis10 = noVA.startsWith('750179') ? noVA.slice(6) : noVA;
+        const nis10 = noVA.startsWith('751079') ? noVA.slice(6) : noVA;
         const matchedSiswa = state.siswa.find(s => {
           const sVa = String(s.No_VA || '').replace(/[^0-9]/g, '');
           const sNisYys = String(s.NIS_Yayasan || '').replace(/[^0-9]/g, '');
