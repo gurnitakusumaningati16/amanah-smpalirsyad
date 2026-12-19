@@ -1811,8 +1811,15 @@
     }
 
     function isPriorityForPDF(s) {
-      return (Number(s.Jumlah_Bln_SPP) || 0) >= 2 || (Number(s.Sisa_DU_Kls7) || 0) > 0 || (Number(s.Sisa_DU_Kls8) > 0 && s.Kelas.startsWith('9'));
-    }
+  const blnSpp = Number(s.Jumlah_Bln_SPP) || 0;
+  const tunggakanPmbDu = (Number(s.Sisa_PMB) || 0) + getTotalSisaDu(s);
+  return (
+    blnSpp >= 2 ||
+    tunggakanPmbDu >= 2000000 ||
+    (Number(s.Sisa_DU_Kls7) || 0) > 0 ||
+    (Number(s.Sisa_DU_Kls8) > 0 && s.Kelas.startsWith('9'))
+  );
+}
 
     function renderOverview() {
       const masuk = state.keuanganMasuk || { hariIni: 0, bulanIni: 0, bulanLabel: '' };
@@ -2018,10 +2025,15 @@
 
         let statusBadge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">${s.No_VA ? 'Terpenuhi' : 'Terpenuhi / Beasiswa'}</span>`;
         if (prio) {
-          statusBadge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-100 text-rose-800">${s.Jumlah_Bln_SPP >= 2 ? `SPP ${s.Jumlah_Bln_SPP} Bln` : 'Amanah Jenjang'}</span>`;
-        } else if (tot > 0) {
-          statusBadge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">${s.Jumlah_Bln_SPP > 0 ? `SPP ${s.Jumlah_Bln_SPP} Bln` : 'Amanah PMB/DU'}</span>`;
-        }
+          const tunggakanPmbDu = (Number(s.Sisa_PMB) || 0) + getTotalSisaDu(s);
+          let labelPrio = 'Amanah Jenjang';
+          if (s.Jumlah_Bln_SPP >= 2) {
+          labelPrio = `SPP ${s.Jumlah_Bln_SPP} Bln`;
+          } else if (tunggakanPmbDu >= 2000000) {
+          labelPrio = 'PMB/DU ≥ 2 Jt';
+          }
+          statusBadge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-100 text-rose-800">${labelPrio}</span>`;
+          }
 
         return `
           <tr class="hover:bg-slate-50/90 transition ${prio ? 'bg-rose-50/25' : ''}">
@@ -2415,9 +2427,15 @@ _Admin Keuangan SMP Al-Irsyad Surabaya_`;
       const blnNunggak = Number(s.Jumlah_Bln_SPP || 0);
       const tglSurat = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
 
-      const keteranganDurasi = blnNunggak >= 2
-        ? `selama <strong>${terbilangSederhana(blnNunggak)} bulan</strong>`
-        : `dari jenjang sebelumnya / amanah berjalan`;
+      const tunggakanPmbDu = (Number(s.Sisa_PMB) || 0) + getTotalSisaDu(s);
+      let keteranganDurasi = 'dari jenjang sebelumnya / amanah berjalan';
+      if (blnNunggak >= 2 && tunggakanPmbDu >= 2000000) {
+      keteranganDurasi = `selama <strong>${terbilangSederhana(blnNunggak)} bulan</strong> serta amanah PMB/DU`;
+      } else if (blnNunggak >= 2) {
+      keteranganDurasi = `selama <strong>${terbilangSederhana(blnNunggak)} bulan</strong>`;
+      } else if (tunggakanPmbDu >= 2000000) {
+      keteranganDurasi = `terkait <strong>amanah PMB / Daftar Ulang</strong>`;
+      }
 
       const teksMenemuiWali = `Kepala SMP Al-Irsyad Surabaya`;
 
@@ -2651,7 +2669,17 @@ _Admin Keuangan SMP Al-Irsyad Surabaya_`;
       doc.text(linesP1, marginL, y, { align: 'justify', maxWidth: contentW });
       y += linesP1.length * 5 + 3.5;
 
-      const durasiTxt = blnNunggak >= 2 ? `selama ${terbilangSederhana(blnNunggak)} bulan` : 'dari jenjang sebelumnya / amanah berjalan';
+      // --- UPDATE LOGIKA DURASI (SPP >= 2 BULAN / PMB+DU >= 2 JUTA) ---
+      const tunggakanPmbDu = (Number(s.Sisa_PMB) || 0) + getTotalSisaDu(s);
+      let durasiTxt = 'dari jenjang sebelumnya / amanah berjalan';
+      if (blnNunggak >= 2 && tunggakanPmbDu >= 2000000) {
+        durasiTxt = `selama ${terbilangSederhana(blnNunggak)} bulan serta amanah PMB/DU`;
+      } else if (blnNunggak >= 2) {
+        durasiTxt = `selama ${terbilangSederhana(blnNunggak)} bulan`;
+      } else if (tunggakanPmbDu >= 2000000) {
+        durasiTxt = 'terkait amanah PMB / Daftar Ulang';
+      }
+
       const vaTxt = s.No_VA ? ` (No. Virtual Account Bank Muamalat: ${s.No_VA})` : '';
       const p2 = `Sehubungan dengan kelancaran proses pendidikan dan pemenuhan hak belajar Ananda ${s.Nama_Siswa}${vaTxt}, bersama surat ini kami bermaksud mengundang Bapak/Ibu untuk hadir bersilaturahmi dan bermusyawarah dengan pihak sekolah. Berdasarkan catatan bagian administrasi keuangan kami per tanggal ${tglSurat}, terdapat amanah biaya pendidikan Ananda yang belum terpenuhi ${durasiTxt} dengan rincian sebagai berikut:`;
       const linesP2 = doc.splitTextToSize(p2, contentW);
@@ -2701,9 +2729,8 @@ _Admin Keuangan SMP Al-Irsyad Surabaya_`;
       doc.text(formatRupiah(total), pageW - marginR - 3, y + 5.4, { align: 'right' });
       y += headerH + 6;
 
-      const teksMenemui = waliKelasName
-        ? `Wali Kelas ${s.Kelas} (${waliKelasName}) & Koordinator Administrasi Keuangan`
-        : `Wali Kelas ${s.Kelas} & Koordinator Administrasi Keuangan`;
+      // --- UPDATE TEKS MENEMUI ---
+      const teksMenemui = `Kepala SMP Al-Irsyad Surabaya`;
 
       const boxIntro = 'Kami sangat memahami bahwa setiap keluarga memiliki dinamika dan ujian rezeki masing-masing. Oleh karena itu, kami mengundang Bapak/Ibu untuk bermusyawarah menyusun rencana penyelesaian yang paling ringan pada:';
       const linesIntro = doc.splitTextToSize(boxIntro, contentW - 8);
