@@ -3534,6 +3534,20 @@ _SMP Al-Irsyad Surabaya_`;
         return;
       }
 
+      // --- PROTEKSI ANTI UPLOAD FILE EXCEL LAMA ---
+      const tambahRecords = targetRecords.filter(r => r.changeInfo && r.changeInfo.changeType === 'TAMBAH');
+      if (tambahRecords.length > 0) {
+        const yakinLanjut = confirm(
+          `⚠️ PERINGATAN: Ditemukan ${tambahRecords.length} siswa dengan nominal tagihan BERTAMBAH dibanding database saat ini.\n\n` +
+          `Pastikan Anda tidak salah mengunggah file Excel lama atau salah memilih Batas Bulan (Cut-Off).\n\n` +
+          `Apakah Anda yakin ingin tetap melanjutkan sinkronisasi?`
+        );
+        if (!yakinLanjut) {
+          showToast('Sinkronisasi dibatalkan demi keamanan data.', 'error');
+          return;
+        }
+      }
+
       const btn = document.getElementById('btnSubmitYayasanExcel');
       btn.disabled = true;
       btn.textContent = `Menyinkronkan ${targetRecords.length} data berubah...`;
@@ -3588,7 +3602,7 @@ _SMP Al-Irsyad Surabaya_`;
         btn.textContent = 'Sinkronkan & Update ke Google Sheets';
       }
     }
-
+    
     // =========================================================================
     // 11. VERIFIKASI TRANSAKSI (DENGAN LINK FOTO BUKTI) & LOG WA TABLES
     // =========================================================================
