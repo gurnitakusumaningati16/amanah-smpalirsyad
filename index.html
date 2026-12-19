@@ -1661,39 +1661,40 @@
     }
 
     function enterStaffDashboard() {
-      document.getElementById('publicLandingShell').classList.add('hidden');
-      document.getElementById('staffLoginShell').classList.add('hidden');
-      document.getElementById('dashboardShell').classList.remove('hidden');
+  document.getElementById('publicLandingShell').classList.add('hidden');
+  document.getElementById('staffLoginShell').classList.add('hidden');
+  document.getElementById('dashboardShell').classList.remove('hidden');
 
-      const u = state.user;
-      const roleLabels = {
-        ADMIN: 'Admin Keuangan (Akses Penuh 11 Kelas)',
-        KEPSEK: 'Kepala Sekolah (Pantauan Eksekutif)',
-        WALIKELAS: `Wali Kelas ${u.Kelas_Ampuan} (Rekaman Kelas Ampuan)`
-      };
-      document.getElementById('headerUserSubtitle').textContent = `${u.Nama_User} • ${roleLabels[u.Role] || u.Role}`;
+  const u = state.user;
+  const roleLabels = {
+    ADMIN: 'Admin Keuangan (Akses Penuh 11 Kelas)',
+    KEPSEK: 'Kepala Sekolah (Pantauan Eksekutif)',
+    WALIKELAS: `Wali Kelas ${u.Kelas_Ampuan} (Rekaman Kelas Ampuan)`
+  };
+  document.getElementById('headerUserSubtitle').textContent = `${u.Nama_User} • ${roleLabels[u.Role] || u.Role}`;
 
-      const isAdmin = u.Role === 'ADMIN';
-      const isWali = u.Role === 'WALIKELAS';
+  const isAdmin = u.Role === 'ADMIN';
+  const isWali = u.Role === 'WALIKELAS';
+  const canUploadYayasan = (u.Role === 'ADMIN' || u.Role === 'KEPSEK'); // <-- TAMBAHKAN INI
 
-      document.getElementById('btnOpenAddSiswa').classList.toggle('hidden', !isAdmin);
-      document.getElementById('btnQuickUploadYayasan').classList.toggle('hidden', !isAdmin);
-      document.getElementById('adminYayasanBtnWrap').classList.toggle('hidden', !isAdmin);
-      document.getElementById('adminCsvButtonWrap').classList.toggle('hidden', !isAdmin);
-      document.getElementById('btnBulkH5').classList.toggle('hidden', u.Role === 'KEPSEK');
-      document.getElementById('btnBulkH7').classList.toggle('hidden', u.Role === 'KEPSEK');
+  document.getElementById('btnOpenAddSiswa').classList.toggle('hidden', !isAdmin);
+  document.getElementById('btnQuickUploadYayasan').classList.toggle('hidden', !canUploadYayasan); // <-- DIUBAH
+  document.getElementById('adminYayasanBtnWrap').classList.toggle('hidden', !canUploadYayasan);   // <-- DIUBAH
+  document.getElementById('adminCsvButtonWrap').classList.toggle('hidden', !isAdmin);
+  document.getElementById('btnBulkH5').classList.toggle('hidden', u.Role === 'KEPSEK');
+  document.getElementById('btnBulkH7').classList.toggle('hidden', u.Role === 'KEPSEK');
 
-      const classSelect = document.getElementById('classFilterSelect');
-      if (isWali) {
-        classSelect.value = u.Kelas_Ampuan;
-        classSelect.disabled = true;
-      } else {
-        classSelect.value = 'ALL';
-        classSelect.disabled = false;
-      }
+  const classSelect = document.getElementById('classFilterSelect');
+  if (isWali) {
+    classSelect.value = u.Kelas_Ampuan;
+    classSelect.disabled = true;
+  } else {
+    classSelect.value = 'ALL';
+    classSelect.disabled = false;
+  }
 
-      syncLiveFromSheets(false);
-    }
+  syncLiveFromSheets(false);
+}
 
     async function syncLiveFromSheets(showNotif = true) {
       if (!state.sessionToken) {
