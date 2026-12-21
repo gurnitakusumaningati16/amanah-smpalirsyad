@@ -3837,10 +3837,6 @@ function buildPerjanjianHtml(rangkapLabel) {
               <td style="border: 1px solid #475569; padding: 7px 10px;"><strong>${formatRupiah(totalPokok)}</strong></td>
             </tr>
             <tr>
-              <td style="border: 1px solid #475569; padding: 7px 10px;">Skema Pembayaran</td>
-              <td style="border: 1px solid #475569; padding: 7px 10px;"><strong>Fleksibel (Cicilan bebas sesuai kemampuan hingga lunas)</strong></td>
-            </tr>
-            <tr>
               <td style="border: 1px solid #475569; padding: 7px 10px;">Batas Akhir Pelunasan</td>
               <td style="border: 1px solid #475569; padding: 7px 10px;">Paling lambat <strong>${tglTempo} ${startLabel}</strong></td>
             </tr>
@@ -3865,8 +3861,12 @@ function buildPerjanjianHtml(rangkapLabel) {
           `;
 
       const catatanBersamaHtml = isFlex
-        ? `<strong>Catatan Bersama: Orang tua/wali diberikan keleluasaan untuk menunaikan amanah secara bertahap dengan nominal sesuai kemampuan tanpa batasan cicilan bulanan tetap, dengan komitmen seluruh sisa amanah telah terpenuhi paling lambat pada tanggal batas akhir yang telah disepakati. Komitmen ini terpisah dari kewajiban SPP berjalan bulan bersangkutan.</strong>`
-        : `<strong>Catatan Bersama: Apabila pada bulan tertentu pembayaran yang diterima belum memenuhi nominal kesepakatan di atas, maka selisihnya akan digabungkan dengan tagihan angsuran pada bulan berikutnya agar penyelesaian amanah tetap tuntas sesuai jadwal yang telah disepakati. Sebaliknya, apabila pembayaran melebihi nominal kesepakatan, maka kelebihannya otomatis menjadi pengurang kewajiban angsuran pada bulan berikutnya. Komitmen angsuran ini terpisah dari kewajiban SPP berjalan bulan bersangkutan.</strong>`;
+        ? `<p style="font-size: 10pt; font-style: italic; color: #334155; margin: -6px 0 14px 0;">*Kewajiban di atas terpisah dari pembayaran SPP rutin bulan berjalan.</p>`
+        : `
+          <div style="background-color: #F0F9F4; border: 1.5px solid #86EFAC; border-radius: 6px; padding: 10px 14px; margin: 12px 0 14px 0; font-size: 11pt; color: #0F291E; text-align: justify;">
+            <strong>Catatan Bersama: Apabila pada bulan tertentu pembayaran yang diterima belum memenuhi nominal kesepakatan di atas, maka selisihnya akan digabungkan dengan tagihan angsuran pada bulan berikutnya agar penyelesaian amanah tetap tuntas sesuai jadwal yang telah disepakati. Sebaliknya, apabila pembayaran melebihi nominal kesepakatan, maka kelebihannya otomatis menjadi pengurang kewajiban angsuran pada bulan berikutnya. Komitmen angsuran ini terpisah dari kewajiban SPP berjalan bulan bersangkutan.</strong>
+          </div>
+        `;
 
       return `
         <div style="font-family: 'Times New Roman', Times, serif; color: #000000; font-size: 11.5pt; line-height: 1.5; page-break-after: always; padding: 10px 18px;">
@@ -3933,9 +3933,7 @@ function buildPerjanjianHtml(rangkapLabel) {
             ${barisKesepakatanHtml}
           </table>
 
-          <div style="background-color: #F0F9F4; border: 1.5px solid #86EFAC; border-radius: 6px; padding: 10px 14px; margin: 12px 0 14px 0; font-size: 11pt; color: #0F291E; text-align: justify;">
-            ${catatanBersamaHtml}
-          </div>
+          ${catatanBersamaHtml}
 
           <p style="margin: 0 0 8px 0; text-align: justify;">
             Demikian surat kesepakatan ini dibuat dengan penuh tanggung jawab dan semangat saling membantu demi kenyamanan proses belajar Ananda. Atas perhatian dan kerja sama yang baik, kami ucapkan terima kasih.
@@ -3961,7 +3959,7 @@ function buildPerjanjianHtml(rangkapLabel) {
         </div>
       `;
     }
-
+    
     function updatePerjanjianPreview() {
       if (!activePerjanjianSiswa) return;
       document.getElementById('perjanjianPreviewArea').innerHTML = buildPerjanjianHtml('RANGKAP 1: ARSIP YAYASAN');
