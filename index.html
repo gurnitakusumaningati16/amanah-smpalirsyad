@@ -3795,8 +3795,25 @@ _SMP Al-Irsyad Surabaya_`;
       modal.classList.remove('hidden');
       modal.classList.add('flex');
     }
+    
+    function togglePerjanjianSkema() {
+      const skema = document.getElementById('prjSkema').value;
+      const isFlex = skema === 'FLEKSIBEL';
+      document.getElementById('prjTenorWrap').classList.toggle('hidden', isFlex);
+      document.getElementById('prjBulanLabel').textContent = isFlex ? 'Bulan Batas Akhir Pelunasan:' : 'Mulai Bulan:';
+      document.getElementById('prjTempoLabel').textContent = isFlex ? 'Tanggal Batas Akhir:' : 'Tgl Jatuh Tempo Tiap Bulan:';
+      if (isFlex) {
+        document.getElementById('prjMulaiBulan').value = '2027-04';
+        document.getElementById('prjTglTempo').value = '30';
+      }
+      updatePerjanjianPreview();
+    }
+
 function buildPerjanjianHtml(rangkapLabel) {
       const s = activePerjanjianSiswa;
+      const skema = document.getElementById('prjSkema')?.value || 'CICILAN';
+      const isFlex = skema === 'FLEKSIBEL';
+
       const noSurat = document.getElementById('prjNoSurat').value.trim();
       const namaWali = document.getElementById('prjNamaWali').value.trim();
       const totalPokok = Number(document.getElementById('prjTotalPokok').value || 0);
@@ -3813,11 +3830,48 @@ function buildPerjanjianHtml(rangkapLabel) {
       const endLabel = `${bulanNames[endDateObj.getMonth()]} ${endDateObj.getFullYear()}`;
       const logoUrl = `${window.location.origin}${window.location.pathname.replace(/[^/]*$/, '')}logo-spelsyad.png`;
 
+      const barisKesepakatanHtml = isFlex
+        ? `
+            <tr>
+              <td style="border: 1px solid #475569; padding: 7px 10px;">Total Amanah yang Diselesaikan</td>
+              <td style="border: 1px solid #475569; padding: 7px 10px;"><strong>${formatRupiah(totalPokok)}</strong></td>
+            </tr>
+            <tr>
+              <td style="border: 1px solid #475569; padding: 7px 10px;">Skema Pembayaran</td>
+              <td style="border: 1px solid #475569; padding: 7px 10px;"><strong>Fleksibel (Cicilan bebas sesuai kemampuan hingga lunas)</strong></td>
+            </tr>
+            <tr>
+              <td style="border: 1px solid #475569; padding: 7px 10px;">Batas Akhir Pelunasan</td>
+              <td style="border: 1px solid #475569; padding: 7px 10px;">Paling lambat <strong>${tglTempo} ${startLabel}</strong></td>
+            </tr>
+          `
+        : `
+            <tr>
+              <td style="border: 1px solid #475569; padding: 7px 10px;">Total Amanah yang Diangsur</td>
+              <td style="border: 1px solid #475569; padding: 7px 10px;"><strong>${formatRupiah(totalPokok)}</strong></td>
+            </tr>
+            <tr>
+              <td style="border: 1px solid #475569; padding: 7px 10px;">Jangka Waktu Penyelesaian</td>
+              <td style="border: 1px solid #475569; padding: 7px 10px;"><strong>${tenor} Bulan</strong> (${startLabel} s.d. ${endLabel})</td>
+            </tr>
+            <tr>
+              <td style="border: 1px solid #475569; padding: 7px 10px;">Nominal Angsuran per Bulan</td>
+              <td style="border: 1px solid #475569; padding: 7px 10px;"><strong>${formatRupiah(angsuran)} / bulan</strong></td>
+            </tr>
+            <tr>
+              <td style="border: 1px solid #475569; padding: 7px 10px;">Batas Waktu Pembayaran</td>
+              <td style="border: 1px solid #475569; padding: 7px 10px;">Setiap <strong>Tanggal ${tglTempo}</strong> bulan berjalan</td>
+            </tr>
+          `;
+
+      const catatanBersamaHtml = isFlex
+        ? `<strong>Catatan Bersama: Orang tua/wali diberikan keleluasaan untuk menunaikan amanah secara bertahap dengan nominal sesuai kemampuan tanpa batasan cicilan bulanan tetap, dengan komitmen seluruh sisa amanah telah terpenuhi paling lambat pada tanggal batas akhir yang telah disepakati. Komitmen ini terpisah dari kewajiban SPP berjalan bulan bersangkutan.</strong>`
+        : `<strong>Catatan Bersama: Apabila pada bulan tertentu pembayaran yang diterima belum memenuhi nominal kesepakatan di atas, maka selisihnya akan digabungkan dengan tagihan angsuran pada bulan berikutnya agar penyelesaian amanah tetap tuntas sesuai jadwal yang telah disepakati. Sebaliknya, apabila pembayaran melebihi nominal kesepakatan, maka kelebihannya otomatis menjadi pengurang kewajiban angsuran pada bulan berikutnya. Komitmen angsuran ini terpisah dari kewajiban SPP berjalan bulan bersangkutan.</strong>`;
+
       return `
         <div style="font-family: 'Times New Roman', Times, serif; color: #000000; font-size: 11.5pt; line-height: 1.5; page-break-after: always; padding: 10px 18px;">
           <div style="text-align:right; font-size:9.5pt; font-weight:bold; margin-bottom:6px; color:#1B4332;">[ ${rangkapLabel} ]</div>
 
-          <!-- KOP SURAT RESMI YPAS (IDENTIK DENGAN SURAT SILATURAHMI) -->
           <div style="border-bottom: 4px double #000000; padding-bottom: 6px; margin-bottom: 14px;">
             <table style="width: 100%; border-collapse: collapse;">
               <tr>
@@ -3853,16 +3907,8 @@ function buildPerjanjianHtml(rangkapLabel) {
               <td style="width: 50%;">${noSurat}</td>
               <td style="text-align: right;">Surabaya, ${tglIndo}</td>
             </tr>
-            <tr>
-              <td>Lampiran</td>
-              <td>:</td>
-              <td colspan="2">-</td>
-            </tr>
-            <tr>
-              <td>Perihal</td>
-              <td>:</td>
-              <td colspan="2"><strong>Surat Kesepakatan &amp; Komitmen Penyelesaian Amanah Pendidikan</strong></td>
-            </tr>
+            <tr><td>Lampiran</td><td>:</td><td colspan="2">-</td></tr>
+            <tr><td>Perihal</td><td>:</td><td colspan="2"><strong>Surat Kesepakatan &amp; Komitmen Penyelesaian Amanah Pendidikan</strong></td></tr>
           </table>
 
           <p style="margin: 0 0 8px 0;"><em>Assalamu’alaikum Warahmatullahi Wabarakatuh,</em></p>
@@ -3884,27 +3930,11 @@ function buildPerjanjianHtml(rangkapLabel) {
               <th style="border: 1px solid #1B4332; padding: 7px 10px; text-align: left; color: #1B4332;">Uraian</th>
               <th style="border: 1px solid #1B4332; padding: 7px 10px; text-align: left; color: #1B4332;">Rincian Kesepakatan</th>
             </tr>
-            <tr>
-              <td style="border: 1px solid #475569; padding: 7px 10px;">Total Amanah yang Diangsur</td>
-              <td style="border: 1px solid #475569; padding: 7px 10px;"><strong>${formatRupiah(totalPokok)}</strong></td>
-            </tr>
-            <tr>
-              <td style="border: 1px solid #475569; padding: 7px 10px;">Jangka Waktu Penyelesaian</td>
-              <td style="border: 1px solid #475569; padding: 7px 10px;"><strong>${tenor} Bulan</strong> (${startLabel} s.d. ${endLabel})</td>
-            </tr>
-            <tr>
-              <td style="border: 1px solid #475569; padding: 7px 10px;">Nominal Angsuran per Bulan</td>
-              <td style="border: 1px solid #475569; padding: 7px 10px;"><strong>${formatRupiah(angsuran)} / bulan</strong></td>
-            </tr>
-            <tr>
-              <td style="border: 1px solid #475569; padding: 7px 10px;">Batas Waktu Pembayaran</td>
-              <td style="border: 1px solid #475569; padding: 7px 10px;">Setiap <strong>Tanggal ${tglTempo}</strong> bulan berjalan</td>
-            </tr>
+            ${barisKesepakatanHtml}
           </table>
 
-          <!-- KOTAK CATATAN PENTING (DI-BOLD & SELARAS SURAT SILATURAHMI) -->
           <div style="background-color: #F0F9F4; border: 1.5px solid #86EFAC; border-radius: 6px; padding: 10px 14px; margin: 12px 0 14px 0; font-size: 11pt; color: #0F291E; text-align: justify;">
-            <strong>Catatan Bersama: Apabila pada bulan tertentu pembayaran yang diterima belum memenuhi nominal kesepakatan di atas, maka selisihnya akan digabungkan dengan tagihan angsuran pada bulan berikutnya agar penyelesaian amanah tetap tuntas sesuai jadwal yang telah disepakati. Sebaliknya, apabila pembayaran melebihi nominal kesepakatan, maka kelebihannya otomatis menjadi pengurang kewajiban angsuran pada bulan berikutnya. Komitmen angsuran ini terpisah dari kewajiban SPP berjalan bulan bersangkutan.</strong>
+            ${catatanBersamaHtml}
           </div>
 
           <p style="margin: 0 0 8px 0; text-align: justify;">
@@ -3977,6 +4007,9 @@ function buildPerjanjianHtml(rangkapLabel) {
       btn.disabled = true;
       btn.textContent = 'Menyimpan ke Tab Perjanjian...';
 
+      const skema = document.getElementById('prjSkema')?.value || 'CICILAN';
+      const tenorVal = skema === 'FLEKSIBEL' ? 0 : Math.max(1, Number(document.getElementById('prjTenor').value || 1));
+
       try {
         const res = await fetch(API_URL, {
           method: 'POST',
@@ -3990,7 +4023,7 @@ function buildPerjanjianHtml(rangkapLabel) {
             kelas: activePerjanjianSiswa.Kelas,
             namaWali: document.getElementById('prjNamaWali').value.trim(),
             totalPokok: Number(document.getElementById('prjTotalPokok').value || 0),
-            tenorBulan: Number(document.getElementById('prjTenor').value || 1),
+            tenorBulan: tenorVal,
             tglJatuhTempo: Number(document.getElementById('prjTglTempo').value || 10),
             mulaiBulan: document.getElementById('prjMulaiBulan').value || '2027-01'
           })
@@ -4009,7 +4042,7 @@ function buildPerjanjianHtml(rangkapLabel) {
         btn.textContent = '💾 Simpan ke Tab Perjanjian';
       }
     }
-    
+
      function buildKartuPerjanjianCard(nis) {
       const prj = (state.perjanjian || []).find(p =>
         String(p.NIS || '').trim() === String(nis || '').trim() &&
@@ -4017,10 +4050,54 @@ function buildPerjanjianHtml(rangkapLabel) {
       );
       if (!prj) return '';
 
+      const tenor = Number(prj.Tenor_Bulan || 0);
+      const totalPokok = Number(prj.Total_Pokok || 0);
+      const sisaPokok = Number(prj.Sisa_Pokok !== undefined && prj.Sisa_Pokok !== '' ? prj.Sisa_Pokok : totalPokok);
+      const sudahBayar = Math.max(0, totalPokok - sisaPokok);
+      const pct = totalPokok > 0 ? Math.min(100, Math.round((sudahBayar / totalPokok) * 100)) : 0;
+      const tglTempo = prj.Tgl_Jatuh_Tempo || 10;
+
+      // JIKA SKEMA FLEKSIBEL / BATAS AKHIR (Tenor_Bulan === 0)
+      if (tenor === 0) {
+        const bulanNames = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+        const rawYm = String(prj.Mulai_Bulan || '').trim();
+        let labelBatasAkhir = `${tglTempo} ${rawYm}`;
+        if (/^\d{4}-\d{2}$/.test(rawYm)) {
+          const [y, m] = rawYm.split('-').map(Number);
+          labelBatasAkhir = `${tglTempo} ${bulanNames[(m || 1) - 1]} ${y}`;
+        }
+
+        return `
+          <div class="mt-3 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs">
+            <div class="flex items-center justify-between font-bold text-amber-900 mb-1.5">
+              <span>🤝 Komitmen Pelunasan Amanah</span>
+              <span class="text-[10px] font-mono bg-amber-100 px-2 py-0.5 rounded">${prj.No_Surat}</span>
+            </div>
+            <div class="space-y-1 text-slate-700">
+              <div class="flex justify-between"><span>Skema:</span><strong class="text-emeraldDeep-900">Fleksibel (Batas Akhir)</strong></div>
+              <div class="flex justify-between"><span>Total Komitmen Awal:</span><strong>${formatRupiah(totalPokok)}</strong></div>
+              <div class="flex justify-between text-emerald-700"><span>Sudah Terbayar:</span><strong>${formatRupiah(sudahBayar)}</strong></div>
+              <div class="flex justify-between border-t border-amber-200 pt-1 text-amber-950 font-extrabold">
+                <span>Sisa Amanah:</span><span>${formatRupiah(sisaPokok)}</span>
+              </div>
+              <div class="pt-1.5">
+                <div class="w-full h-2 bg-amber-200/70 rounded-full overflow-hidden">
+                  <div class="h-full bg-emerald-600 rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+                </div>
+                <div class="flex justify-between text-[10px] text-amber-900 mt-1">
+                  <span>Batas akhir: <strong>${labelBatasAkhir}</strong></span>
+                  <span class="font-bold">${pct}% Lunas</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // JIKA SKEMA CICILAN TETAP (Opsi A)
       const angsuran = Number(prj.Angsuran_Per_Bulan || 0);
       const kurangLalu = Number(prj.Tunggakan_Akumulasi || 0);
       const totalTargetBulanIni = Math.max(0, angsuran + kurangLalu);
-      const tglTempo = prj.Tgl_Jatuh_Tempo || 10;
 
       let barisSelisih = '';
       if (kurangLalu > 0) {
@@ -4042,7 +4119,7 @@ function buildPerjanjianHtml(rangkapLabel) {
               <span>Target Angsuran Bulan Ini:</span><span>${formatRupiah(totalTargetBulanIni)}</span>
             </div>
             <div class="text-[10px] text-amber-800 pt-1">
-              Jatuh tempo setiap <strong>tanggal ${tglTempo}</strong> • Sisa pokok: <strong>${formatRupiah(prj.Sisa_Pokok || prj.Total_Pokok)}</strong>
+              Jatuh tempo setiap <strong>tanggal ${tglTempo}</strong> • Sisa pokok: <strong>${formatRupiah(sisaPokok)}</strong>
             </div>
           </div>
         </div>
@@ -4052,52 +4129,59 @@ function buildPerjanjianHtml(rangkapLabel) {
   </script>
   
   <!-- MODAL SURAT PERJANJIAN PELUNASAN (3 RANGKAP) -->
-<div id="perjanjianModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4 overflow-y-auto">
-  <div class="bg-white rounded-2xl max-w-4xl w-full shadow-2xl overflow-hidden my-8">
-    <div class="bg-emeraldDeep-900 text-white px-5 py-4 flex items-center justify-between">
-      <div>
-        <h3 class="text-sm font-bold">🤝 Surat Kesepakatan & Komitmen Penyelesaian Amanah</h3>
-        <p class="text-[11px] text-emerald-200">Kop Resmi YPAS • Opsi A (Akumulasi Kekurangan) • Siap Cetak 3 Rangkap</p>
-      </div>
-      <button onclick="closeModal('perjanjianModal')" class="text-white/80 hover:text-white text-lg font-bold">✕</button>
-    </div>
-
-    <div class="p-5 space-y-4 max-h-[80vh] overflow-y-auto">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs">
+  <div id="perjanjianModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-4xl w-full shadow-2xl overflow-hidden my-8">
+      <div class="bg-emeraldDeep-900 text-white px-5 py-4 flex items-center justify-between">
         <div>
-          <label class="font-bold text-slate-700">Nomor Surat Resmi:</label>
-          <input id="prjNoSurat" type="text" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300" value="421.3/036/SMP-AI/XII/2026">
+          <h3 class="text-sm font-bold">🤝 Surat Kesepakatan & Komitmen Penyelesaian Amanah</h3>
+          <p class="text-[11px] text-emerald-200">Kop Resmi YPAS • Opsi A (Akumulasi) & Fleksibel • Siap Cetak 3 Rangkap</p>
         </div>
-        <div>
-          <label class="font-bold text-slate-700">Nama Wali Murid:</label>
-          <input id="prjNamaWali" type="text" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300" placeholder="Bapak/Ibu ...">
-        </div>
-        <div>
-          <label class="font-bold text-slate-700">Total Sisa Amanah (Rp):</label>
-          <input id="prjTotalPokok" type="number" oninput="updatePerjanjianPreview()" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300 font-bold">
-        </div>
-        <div>
-          <label class="font-bold text-slate-700">Lama Angsuran (Bulan):</label>
-          <input id="prjTenor" type="number" min="1" max="36" value="4" oninput="updatePerjanjianPreview()" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300">
-        </div>
-        <div>
-          <label class="font-bold text-slate-700">Mulai Bulan:</label>
-          <input id="prjMulaiBulan" type="month" value="2027-01" onchange="updatePerjanjianPreview()" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300">
-        </div>
-        <div>
-          <label class="font-bold text-slate-700">Tgl Jatuh Tempo Tiap Bulan:</label>
-          <input id="prjTglTempo" type="number" min="1" max="28" value="10" oninput="updatePerjanjianPreview()" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300">
-        </div>
+        <button onclick="closeModal('perjanjianModal')" class="text-white/80 hover:text-white text-lg font-bold">✕</button>
       </div>
 
-      <div class="flex flex-wrap gap-2">
-        <button id="btnSimpanPerjanjian" onclick="savePerjanjianToSheets()" class="px-4 py-2 rounded-xl bg-emeraldDeep-900 hover:bg-emeraldDeep-800 text-white text-xs font-bold">
-          💾 Simpan ke Tab Perjanjian
-        </button>
-        <button onclick="printPerjanjian3Rangkap()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold">
-          🖨️ Cetak 3 Rangkap (Yayasan, Sekolah, Wali)
-        </button>
-      </div>
+      <div class="p-5 space-y-4 max-h-[80vh] overflow-y-auto">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs">
+          <div class="md:col-span-3">
+            <label class="font-bold text-slate-700">Skema Kesepakatan:</label>
+            <select id="prjSkema" onchange="togglePerjanjianSkema()" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300 bg-white font-bold text-emeraldDeep-900">
+              <option value="CICILAN">Cicilan Tetap Bulanan (Opsi A — Akumulasi Kurang/Lebih Bayar)</option>
+              <option value="FLEKSIBEL">Fleksibel / Batas Akhir Saja (Tanpa Nominal Bulanan Pasti)</option>
+            </select>
+          </div>
+          <div>
+            <label class="font-bold text-slate-700">Nomor Surat Resmi:</label>
+            <input id="prjNoSurat" type="text" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300" value="421.3/036/SMP-AI/XII/2026">
+          </div>
+          <div>
+            <label class="font-bold text-slate-700">Nama Wali Murid:</label>
+            <input id="prjNamaWali" type="text" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300" placeholder="Bapak/Ibu ...">
+          </div>
+          <div>
+            <label class="font-bold text-slate-700">Total Sisa Amanah (Rp):</label>
+            <input id="prjTotalPokok" type="number" oninput="updatePerjanjianPreview()" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300 font-bold">
+          </div>
+          <div id="prjTenorWrap">
+            <label class="font-bold text-slate-700">Lama Angsuran (Bulan):</label>
+            <input id="prjTenor" type="number" min="1" max="36" value="4" oninput="updatePerjanjianPreview()" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300">
+          </div>
+          <div>
+            <label id="prjBulanLabel" class="font-bold text-slate-700">Mulai Bulan:</label>
+            <input id="prjMulaiBulan" type="month" value="2027-01" onchange="updatePerjanjianPreview()" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300">
+          </div>
+          <div>
+            <label id="prjTempoLabel" class="font-bold text-slate-700">Tgl Jatuh Tempo Tiap Bulan:</label>
+            <input id="prjTglTempo" type="number" min="1" max="28" value="10" oninput="updatePerjanjianPreview()" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300">
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button id="btnSimpanPerjanjian" onclick="savePerjanjianToSheets()" class="px-4 py-2 rounded-xl bg-emeraldDeep-900 hover:bg-emeraldDeep-800 text-white text-xs font-bold">
+            💾 Simpan ke Tab Perjanjian
+          </button>
+          <button onclick="printPerjanjian3Rangkap()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold">
+            🖨️ Cetak 3 Rangkap (Yayasan, Sekolah, Wali)
+          </button>
+        </div>
 
       <!-- Pratinjau Surat -->
       <div id="perjanjianPreviewArea" class="border border-slate-300 rounded-xl p-6 bg-white text-slate-900 text-xs leading-relaxed"></div>
