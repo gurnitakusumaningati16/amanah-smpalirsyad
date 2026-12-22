@@ -702,7 +702,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
           <div>
             <label class="block text-[11px] font-bold text-emeraldDeep-900 mb-1">Nama Kepala Sekolah (Muncul di QR Digital) *:</label>
-            <input type="text" id="pdfKepsekNameInput" oninput="saveSignerPreference(); updatePdfLetterPreview()" placeholder="Contoh: Dody Sukindro, S.Pd." class="w-full text-xs px-3 py-1.5 rounded-xl border border-emeraldDeep-300 bg-emeraldDeep-50/40 font-bold text-slate-900 focus:bg-white focus:outline-none focus:border-emeraldDeep-700" />
+            <input type="text" id="pdfKepsekNameInput" oninput="saveSignerPreference(); updatePdfLetterPreview()" placeholder="Contoh: Dody Amin Sukindro, S.Pd." class="w-full text-xs px-3 py-1.5 rounded-xl border border-emeraldDeep-300 bg-emeraldDeep-50/40 font-bold text-slate-900 focus:bg-white focus:outline-none focus:border-emeraldDeep-700" />
           </div>
           <div>
             <label class="block text-[11px] font-bold text-slate-700 mb-1">Nama Wali Kelas (Muncul di Surat & Jadwal):</label>
@@ -1133,7 +1133,7 @@
       const kelas = clean(params.get('kelas'));
       const nis = clean(params.get('nis'));
       const tgl = clean(params.get('tgl'));
-      const ttd = clean(params.get('ttd'), 'Dody Sukindro, S.Pd.');
+      const ttd = clean(params.get('ttd'), 'Dody Amin Sukindro, S.Pd.');
 
       document.getElementById('parentCardContent').innerHTML = `
         <div class="bg-white rounded-3xl shadow-xl overflow-hidden border border-emerald-200">
@@ -2382,7 +2382,7 @@ _Admin Keuangan SMP Al-Irsyad Surabaya_`;
       const nisTampil = s.NIS_Yayasan || s.NIS;
       document.getElementById('pdfNoSuratInput').value = `421.3/${String(nisTampil).slice(-3)}/SMP-AI/XII/2026`;
 
-      const savedKepsek = localStorage.getItem('amanah_kepsek_name') || 'Dody Sukindro, S.Pd.';
+      const savedKepsek = localStorage.getItem('amanah_kepsek_name') || 'Dody Amin Sukindro, S.Pd.';
       document.getElementById('pdfKepsekNameInput').value = savedKepsek;
 
       let savedWali = localStorage.getItem(`amanah_walikelas_${s.Kelas}`) || '';
@@ -2432,7 +2432,7 @@ _Admin Keuangan SMP Al-Irsyad Surabaya_`;
       const noSurat = document.getElementById('pdfNoSuratInput').value.trim() || `421.3/${String(nisTampil).slice(-3)}/SMP-AI/XII/2026`;
       const hariTanggal = document.getElementById('pdfHariTanggalInput').value.trim() || 'Rabu, 16 Desember 2026';
       const waktu = document.getElementById('pdfWaktuInput').value.trim() || 'Pukul 09.00 – 11.00 WIB';
-      const kepsekName = document.getElementById('pdfKepsekNameInput').value.trim() || 'Dody Sukindro, S.Pd.';
+      const kepsekName = document.getElementById('pdfKepsekNameInput').value.trim() || 'Dody Amin Sukindro, S.Pd.';
       const waliKelasName = document.getElementById('pdfWaliKelasNameInput').value.trim();
 
       const total = getTotalTagihan(s);
@@ -2582,7 +2582,7 @@ _Admin Keuangan SMP Al-Irsyad Surabaya_`;
       const noSurat = document.getElementById('pdfNoSuratInput').value.trim() || `421.3/${String(nisTampil).slice(-3)}/SMP-AI/XII/2026`;
       const hariTanggal = document.getElementById('pdfHariTanggalInput').value.trim() || 'Rabu, 16 Desember 2026';
       const waktu = document.getElementById('pdfWaktuInput').value.trim() || 'Pukul 09.00 – 11.00 WIB';
-      const kepsekName = document.getElementById('pdfKepsekNameInput').value.trim() || 'Dody Sukindro, S.Pd.';
+      const kepsekName = document.getElementById('pdfKepsekNameInput').value.trim() || 'Dody Amin Sukindro, S.Pd.';
       const waliKelasName = document.getElementById('pdfWaliKelasNameInput').value.trim();
 
       const total = getTotalTagihan(s);
@@ -3987,7 +3987,7 @@ _SMP Al-Irsyad Surabaya_`;
                 Mengetahui,<br>
                 Kepala SMP Al-Irsyad Surabaya,
                 <br><br><br><br>
-                <strong style="text-decoration: underline;">( Dody Sukindro, S.Pd. )</strong>
+                <strong style="text-decoration: underline;">( Dody Amin Sukindro, S.Pd. )</strong>
               </td>
               <td style="width: 50%;">
                 Yang Membuat Pernyataan,<br>
