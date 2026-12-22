@@ -2024,12 +2024,19 @@
           }
         }
 
-        const targetNis = String(s.NIS || '').trim();
-        const targetYys = String(s.NIS_Yayasan || '').trim();
+        const normTxt = (v) => String(v || '').toLowerCase().replace(/\s+/g, ' ').trim();
+        const targetNis = String(s.NIS || '').replace(/[^0-9a-z]/gi, '').toLowerCase();
+        const targetYys = String(s.NIS_Yayasan || '').replace(/[^0-9a-z]/gi, '').toLowerCase();
+        const targetNama = normTxt(s.Nama_Siswa);
+
         const prjAktif = (state.perjanjian || []).find(p => {
-          const pNis = String(p.NIS || '').trim();
-          return ((targetNis && pNis === targetNis) || (targetYys && pNis === targetYys)) &&
-                 String(p.Status || '').trim() === 'Aktif';
+          const pNis = String(p.NIS || '').replace(/[^0-9a-z]/gi, '').toLowerCase();
+          const pNama = normTxt(p.Nama_Siswa);
+          const pStatus = normTxt(p.Status);
+          const statusOk = !pStatus || pStatus === 'aktif' || (!pStatus.includes('diganti') && !pStatus.includes('lunas') && !pStatus.includes('batal'));
+          const nisCocok = (targetNis && pNis === targetNis) || (targetYys && pNis === targetYys);
+          const namaCocok = targetNama && pNama === targetNama;
+          return statusOk && (nisCocok || namaCocok);
         });
         const prjBadgeHtml = prjAktif
           ? `<div class="mt-1"><span class="inline-block px-2 py-0.5 rounded-full text-[9px] font-bold bg-amber-100 text-amber-900 border border-amber-300" title="No. Surat: ${prjAktif.No_Surat}">🤝 Ada Perjanjian</span></div>`
@@ -4090,13 +4097,15 @@ _SMP Al-Irsyad Surabaya_`;
     }
 
      function buildKartuPerjanjianCard(nis, nisYayasan) {
-      const targetNis = String(nis || '').trim();
-      const targetYys = String(nisYayasan || '').trim();
+      const targetNis = String(nis || '').replace(/[^0-9a-z]/gi, '').toLowerCase();
+      const targetYys = String(nisYayasan || '').replace(/[^0-9a-z]/gi, '').toLowerCase();
 
       const prj = (state.perjanjian || []).find(p => {
-        const pNis = String(p.NIS || '').trim();
+        const pNis = String(p.NIS || '').replace(/[^0-9a-z]/gi, '').toLowerCase();
+        const pStatus = String(p.Status || '').toLowerCase().trim();
         const isMatch = (targetNis && pNis === targetNis) || (targetYys && pNis === targetYys);
-        return isMatch && String(p.Status || '').trim() === 'Aktif';
+        const statusOk = !pStatus || pStatus === 'aktif' || (!pStatus.includes('diganti') && !pStatus.includes('lunas') && !pStatus.includes('batal'));
+        return isMatch && statusOk;
       });
       if (!prj) return '';
 
